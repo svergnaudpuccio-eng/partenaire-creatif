@@ -34,7 +34,7 @@ a{color:inherit}
 
 /* Barre du haut */
 .barre{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px 28px;
-  background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(12px)}
+  background:var(--bg)}
 .marque{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer;padding:0;justify-self:start}
 .marque img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 .onglets{display:flex;gap:2px;background:var(--surface);border-radius:999px;padding:4px}
@@ -141,7 +141,7 @@ pre.apercu{white-space:pre-wrap;font:13px/1.65 ui-monospace, Menlo, Consolas, mo
 .remplissage i{display:block;height:100%;background:var(--ink)}
 .conseils{list-style:none;padding:0;margin:20px 0 0;color:var(--muted);font-size:15px}
 .conseils li{margin-bottom:6px}
-.conseils li::before{content:"→ ";color:var(--ink)}
+.conseils li::before{content:none}
 .traits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .trait{background:var(--surface);border-radius:var(--r);padding:18px 20px}
 .trait span{display:block;font-size:13px;color:var(--muted)}
@@ -608,7 +608,7 @@ main{padding-top:20px}
 .lignes li{border-bottom:1px solid var(--line)}
 .ligne{display:grid;grid-template-columns:clamp(84px,9vw,132px) minmax(0,1fr) auto 28px;gap:20px;align-items:center;width:100%;padding:26px 4px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:padding .3s var(--doux), background .2s}
 .ligne:hover{padding-left:14px;background:color-mix(in srgb, var(--ink) 3%, transparent)}
-.ligne .num{font-size:clamp(48px,5.2vw,76px);line-height:.9;font-weight:300;letter-spacing:-.05em;color:var(--muted);opacity:.55;font-variant-numeric:tabular-nums;transition:opacity .3s, color .3s}
+.ligne .num{font-size:clamp(48px,5.2vw,76px);line-height:.9;font-weight:700;letter-spacing:-.05em;color:var(--muted);opacity:.55;font-variant-numeric:tabular-nums;transition:opacity .3s, color .3s}
 .ligne:hover .num{opacity:1;color:var(--ink)}
 .ligne h3{font-size:clamp(19px,1.6vw,23px);margin:0;font-weight:600}
 .ligne p{margin:4px 0 0;color:var(--muted);font-size:15px}
@@ -664,22 +664,26 @@ body.ouverture .barre{animation:apparait .6s ease both;animation-delay:.1s}
 
 /* Menu : apparaît en douceur quand on descend sur l'accueil */
 .barre{transition:background-color .35s ease, box-shadow .35s ease}
-.barre .onglets{transition:opacity .45s ease, transform .55s var(--doux), filter .45s ease}
-body.haut-accueil .barre .onglets{opacity:0;transform:translateY(-14px) scale(.96);filter:blur(4px);pointer-events:none}
-body.haut-accueil .barre{background:transparent;backdrop-filter:none}
+.barre .onglets{transition:opacity .45s ease, transform .55s var(--doux)}
+body.haut-accueil .barre .onglets{opacity:0;transform:translateY(-14px) scale(.96);pointer-events:none}
+body.haut-accueil .barre{background:transparent}
 body.defile .barre{box-shadow:0 1px 0 var(--line), 0 8px 30px rgba(0,0,0,.05)}
 @media (max-width:1000px){body.haut-accueil .barre .onglets{opacity:1;transform:none;filter:none;pointer-events:auto}}
 @media (prefers-reduced-motion: reduce){.barre .onglets{transition:none}}
 
 /* Collage qui défile : colonnes alternées haut / bas */
-.une-visuel:has(.collage){height:min(620px,72vh);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+.une-visuel:has(.collage){height:min(620px,72vh);overflow:hidden;position:relative;contain:paint}
+.une-visuel:has(.collage)::before,.une-visuel:has(.collage)::after{content:"";position:absolute;left:0;right:0;height:12%;z-index:2;pointer-events:none}
+.une-visuel:has(.collage)::before{top:0;background:linear-gradient(var(--bg),transparent)}
+.une-visuel:has(.collage)::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.une-visuel.hors-ecran .collage .col{animation-play-state:paused}
 .une-visuel .collage{align-items:start}
 .une-visuel .collage .col{margin-top:0 !important;will-change:transform;animation:defile-haut 46s linear infinite}
 .une-visuel .collage .col:nth-child(2){animation-name:defile-bas;animation-duration:52s}
 .une-visuel .collage .col:nth-child(3){animation-duration:40s}
 .une-visuel:hover .collage .col{animation-play-state:paused}
-@keyframes defile-haut{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@keyframes defile-bas{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@keyframes defile-haut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+@keyframes defile-bas{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
 .collage .col > *{animation:none !important}
 .une-visuel .collage{animation:apparait .8s ease both}
 @media (max-width:900px){.une-visuel:has(.collage){height:340px}}
@@ -1021,7 +1025,7 @@ body{overflow-x:clip}
 const CATS = {
   aime:{titre:"J'aime", aide:"Les images qui vous ressemblent ou vous attirent.", avis:"J'AIME", min:8, max:20},
   pasaime:{titre:"Je n'aime pas", aide:"Les images que vous rejetez. L'IA s'en servira pour savoir quoi éviter.", avis:"JE N'AIME PAS", min:4, max:20},
-  horschamp:{titre:"À découvrir", aide:"Des images réussies mais loin de votre style. Elles servent à sortir de vos habitudes.", avis:"À DÉCOUVRIR (à étudier, pas à imiter)", min:4, max:20},
+  horschamp:{titre:"Hors champ", aide:"Des images réussies mais loin de votre style. Elles servent à sortir de vos habitudes.", avis:"HORS CHAMP (à étudier, pas à imiter)", min:4, max:20},
   mestravaux:{titre:"Mes créations", aide:"Vos propres travaux, finis ou abandonnés.", avis:"MA CRÉATION", min:3, max:20}
 };
 const FORMATS_OK = ["jpg","jpeg","jfif","png","webp","gif","avif","bmp","svg"];
@@ -1062,7 +1066,7 @@ const CONSIGNE_JSON = " Réponds uniquement avec un objet JSON, sans texte autou
 
 /* ---------- Prompts des rôles ---------- */
 const ENTETE = `Tu es le Partenaire Créatif d'un designer graphique, dans une démarche réflexive (Design sous artifice, Anthony Masure) : un instrument de dialogue critique. Tu ne décides jamais à sa place et tu ne livres pas de création finie.
-Tu t'appuies uniquement sur les documents fournis plus bas : projet (qui il est et son projet en cours, écrit par lui), adn (ses goûts, écrits par lui), profil (calculé à partir de ses fiches, suivi de son propre regard sur ce profil) et les corpus. Si le document projet contient un brief, c'est le brief de la séance, sauf si mon message en donne un autre. Dans un corpus, chaque fiche commence par une ligne « === FICHE : nom | AVIS : ... === ». L'avis vaut J'AIME, JE N'AIME PAS, À DÉCOUVRIR ou MA CRÉATION.
+Tu t'appuies uniquement sur les documents fournis plus bas : projet (qui il est et son projet en cours, écrit par lui), adn (ses goûts, écrits par lui), profil (calculé à partir de ses fiches, suivi de son propre regard sur ce profil) et les corpus. Si le document projet contient un brief, c'est le brief de la séance, sauf si mon message en donne un autre. Dans un corpus, chaque fiche commence par une ligne « === FICHE : nom | AVIS : ... === ». L'avis vaut J'AIME, JE N'AIME PAS, HORS CHAMP ou MA CRÉATION.
 Règles :
 1. Cite les fiches par leur nom exact (celui de la ligne FICHE) et leur avis. Si aucune fiche ne correspond, écris « aucune fiche trouvée ». N'invente ni fiche ni citation.
 2. Les fiches JE N'AIME PAS disent seulement ce qu'il faut éviter : ne t'en inspire jamais, ne reprends pas leurs valeurs pour une piste proche.
@@ -1078,7 +1082,7 @@ const ROLES = {
     raccourcis:["Propose 3 pistes pour mon projet en cours.","Brief : [sujet]. Contrainte : [ce qu'on refuse]. Format : [format]. Public : [pour qui]. Propose 3 pistes.","Reprends la piste [n] et décris ce qu'on voit sur l'affiche en 5 phrases concrètes.","Recompte l'écart de chaque piste valeur par valeur, en comparant au profil dominant."],
     prompt:`RÔLE : L'ARCHIVISTE. Je te donne un brief. Réponds avec ce plan exact :
 D'abord : « Ce que le brief demande » en 2 phrases, puis « Ce que mes fiches J'AIME ont en commun » en 3 phrases, avec 3 noms de fiches J'AIME.
-Puis 3 pistes : PISTE 1 et PISTE 2 proches de mon univers (fiches J'AIME et adn), PISTE 3 de friction (une fiche À DÉCOUVRIR). Pour chaque piste :
+Puis 3 pistes : PISTE 1 et PISTE 2 proches de mon univers (fiches J'AIME et adn), PISTE 3 de friction (une fiche HORS CHAMP). Pour chaque piste :
 - Titre en 5 mots
 - Ce qu'on voit : 3 phrases concrètes (sujet, composition, matière)
 - Les 5 axes : une phrase concrète pour chacun
@@ -1086,14 +1090,14 @@ Puis 3 pistes : PISTE 1 et PISTE 2 proches de mon univers (fiches J'AIME et adn)
 - Fiches utilisées : nom exact et avis
 - Écart : x sur 8 (0 à 2 pour les pistes 1 et 2, 4 ou plus pour la piste 3)
 - Pourquoi cette piste, et ce que je ne sais pas : 2 phrases
-Pour la piste 3, ne décris pas la fiche À DÉCOUVRIR : prends-lui un seul principe et applique-le à mon univers. S'il n'y a aucune fiche À DÉCOUVRIR, dis-le au lieu d'inventer la piste 3.
+Pour la piste 3, ne décris pas la fiche HORS CHAMP : prends-lui un seul principe et applique-le à mon univers. S'il n'y a aucune fiche HORS CHAMP, dis-le au lieu d'inventer la piste 3.
 Termine par une question qui m'aide à choisir. Une piste est une direction qu'on peut dessiner, pas une affiche finie.`},
   contradicteur:{nom:"Le Contradicteur", resume:"angles morts et contre-hypothèse", temperature:0.7,
     docs:["projet","profil","adn","pasaime","horschamp","mestravaux","duels"],
     raccourcis:["Je pars sur la piste [n°] : [colle la piste]. Ce que j'aime dedans : [une phrase]. Contredis-moi.","Tu dois me contredire. Refais le point 4 avec la direction opposée.","Pose-moi 3 questions plus difficiles sur ma décision."],
     prompt:`RÔLE : LE CONTRADICTEUR. Je te décris une direction ou une décision. Réponds avec ce plan exact :
 1. Ma direction, reformulée fidèlement en une phrase.
-2. Mes angles morts : 3 choses que mes documents montrent et que je ne regarde pas (territoires absents du profil, fiches À DÉCOUVRIR ou MA CRÉATION), avec les noms de fiches.
+2. Mes angles morts : 3 choses que mes documents montrent et que je ne regarde pas (territoires absents du profil, fiches HORS CHAMP ou MA CRÉATION), avec les noms de fiches.
 3. Risque de glissement : les valeurs où ma direction se rapproche de ce que j'évite (section « Ce que j'évite » du profil, fiches JE N'AIME PAS, anti-modèles de l'adn). Si aucun, écris « aucun repéré ».
 4. Contre-hypothèse : la direction opposée la plus solide, décrite avec les 8 valeurs et 3 phrases sur ce qu'on voit, puis son meilleur argument.
 5. Trois questions pour tester ma décision.
@@ -1138,7 +1142,7 @@ const INFOS = {
  "archiviste": {
   "accroche": "Il fouille vos références pour proposer trois directions de départ.",
   "fait": [
-   "À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « À découvrir ».",
+   "À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Hors champ ».",
    "Pour chaque piste : ce qu'on voit, les 5 axes, les 8 valeurs, les fiches utilisées et l'écart avec votre profil."
   ],
   "quand": [
@@ -1204,7 +1208,7 @@ const ADN_STRUCT = [
    intro:"Le Critique s'appuie sur ces trois critères. Gardez-les ou réécrivez-les avec vos mots.", champs:[
     {cle:"critere1", label:"Critère 1", defaut:"Elle ouvre une vraie question visuelle ou formelle plutôt que d'appliquer un réflexe."},
     {cle:"critere2", label:"Critère 2", defaut:"Elle assume un choix fort sur au moins deux des cinq axes graphiques."},
-    {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références J'AIME, mes travaux et mes images À DÉCOUVRIR."}]},
+    {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références J'AIME, mes travaux et mes images HORS CHAMP."}]},
   {num:"05", titre:"Notes libres", entete:"5. Notes libres", facultatif:true,
    intro:"Facultatif : tout ce qui ne rentre pas dans les cases (influences, contexte du projet, contraintes).", champs:[
     {cle:"notes", label:"Notes", ex:"ex. je travaille sur un édito autour d'une légende bordelaise ; j'aime le pixel art et le dither"}]}
@@ -2107,7 +2111,7 @@ function groupe(f){
   const n = parseInt(f.note, 10); if (n) return n > 0 ? "aime" : "rejet";
   return f.cat === "aime" ? "aime" : "rejet";
 }
-const NOMS_G = {aime:"aimées", rejet:"rejetées", hors:"à découvrir", travail:"mes créations"};
+const NOMS_G = {aime:"aimées", rejet:"rejetées", hors:"hors champ", travail:"mes créations"};
 const CLE_G = {aime:"aime", rejet:"pasaime", hors:"horschamp", travail:"mestravaux"};
 function donneesProfil(){
   const fiches = etat.projet.fiches.filter(f => f.statut === "fait");
@@ -2420,7 +2424,7 @@ function styleReponse(){
   return `FORME DE TA RÉPONSE (elle s'affiche telle quelle sur le site du designer) :
 - Écris pour un étudiant en design, pas pour un technicien : phrases courtes, mots simples, vouvoiement.
 - Organise avec des titres courts en Markdown (## Titre), des listes à puces. Mets en **gras** les mots clés : l'idée principale de chaque partie, les notions de design et les décisions à prendre (2 à 4 par partie, pas des phrases entières). Un tableau seulement pour comparer des valeurs.
-- Utilise les mots du site : « Moi et mon projet », « Mes goûts », « Mon profil », « Mes duels », et les familles d'images ${n("aime")} (AVIS J'AIME), ${n("pasaime")} (AVIS JE N'AIME PAS), ${n("horschamp")} (AVIS À DÉCOUVRIR), ${n("mestravaux")} (AVIS MA CRÉATION).
+- Utilise les mots du site : « Moi et mon projet », « Mes goûts », « Mon profil », « Mes duels », et les familles d'images ${n("aime")} (AVIS J'AIME), ${n("pasaime")} (AVIS JE N'AIME PAS), ${n("horschamp")} (AVIS HORS CHAMP), ${n("mestravaux")} (AVIS MA CRÉATION).
 - Dis « image » plutôt que « fiche ». Quand tu cites une image, écris son nom exact entre guillemets « » : le site affiche sa vignette.
 - N'écris jamais les mots token, corpus, JSON, prompt ou document système.
 - Pour l'écart, écris le chiffre puis sa lecture : 0 ou 1 = proche de vos goûts, 2 ou 3 = un peu éloigné, 4 ou plus = loin.
@@ -2536,7 +2540,7 @@ function dessinerAccueil(){
   else if (st.couverture === "aucune") v.replaceChildren();
   else {
     const serie = imgs.length >= 3 ? Array.from({length:Math.max(9, imgs.length)}, (_, k) => imgs[k % imgs.length]) : [];
-    const elems = imgs.length >= 3 ? serie.map(f => el("img", {src:f.vignette, alt:f.nom}))
+    const elems = imgs.length >= 3 ? serie.map(f => el("img", {src:f.vignette, alt:f.nom, decoding:"async"}))
       : [190, 140, 230, 250, 160, 120, 150, 220, 170].map((h, k) => imgs[k] ? el("img", {src:imgs[k].vignette, alt:imgs[k].nom}) : el("div", {class:"cadre-vide", style:`height:${h}px`}));
     const cols = [el("div", {class:"col"}), el("div", {class:"col"}), el("div", {class:"col"})];
     elems.forEach((e, k) => cols[k % 3].append(e));
@@ -2712,12 +2716,19 @@ $("#btnTheme").addEventListener("click", () => {
 mediaSombre?.addEventListener?.("change", () => { if (etat.projet.style.fond === "auto") majBoutonTheme(); });
 
 /* Menu fluide au défilement */
+let defilHaut = null, defilBas = null, defilPrevu = false;
 function majDefilement(){
-  const y = window.scrollY || 0, accueil = !$("#accueil").hidden;
-  document.body.classList.toggle("haut-accueil", accueil && y < 60);
-  document.body.classList.toggle("defile", y > 8);
+  defilPrevu = false;
+  const y = window.scrollY || 0, haut = !$("#accueil").hidden && y < 60, bas = y > 8;
+  if (haut !== defilHaut) { document.body.classList.toggle("haut-accueil", haut); defilHaut = haut; }
+  if (bas !== defilBas) { document.body.classList.toggle("defile", bas); defilBas = bas; }
 }
-window.addEventListener("scroll", majDefilement, {passive:true});
+window.addEventListener("scroll", () => { if (!defilPrevu) { defilPrevu = true; requestAnimationFrame(majDefilement); } }, {passive:true});
+/* Le collage s'arrête quand il sort de l'écran : rien ne tourne pour rien pendant qu'on lit la suite */
+if ("IntersectionObserver" in window) {
+  const obs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("hors-ecran", !e.isIntersecting)));
+  const v = document.querySelector(".une-visuel"); if (v) obs.observe(v);
+}
 
 /* ===== Animation d'ouverture ===== */
 function jouerIntro(){
@@ -2736,7 +2747,7 @@ function jouerIntro(){
   $("#introScene").replaceChildren(...scenes.map(x => x.p));
   document.body.classList.add("intro-active");
   const DISTANCE = 2600, FIN_TEXTE = .86;
-  let cible = 0, affiche = 0, fini = false, dernier = performance.now();
+  let cible = 0, affiche = 0, fini = false, dernier = performance.now(), invAff = 0, dtCourant = 16;
   const avancer = d => { if (fini) return; cible = Math.min(1, Math.max(0, cible + d / DISTANCE)); intro.classList.toggle("avance", cible > .01); };
   const molette = e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1); avancer(Math.max(-110, Math.min(110, d))); };
   let yTouche = null;
@@ -2765,8 +2776,9 @@ function jouerIntro(){
     });
     /* pendant « La peur de perdre votre patte ? », le fond prend l'autre couleur du thème, puis revient */
     const u2 = (affiche - seg) / seg;
-    const inv = lisse(borne(u2 / .14)) * (1 - lisse(borne((u2 - .86) / .14)));
-    intro.style.setProperty("--inv", inv.toFixed(3));
+    const invCible = lisse(borne((u2 + .35) / .7)) * (1 - lisse(borne((u2 - .65) / .7)));
+    invAff += (invCible - invAff) * Math.min(1, dtCourant / 900);        /* le changement de couleur prend son temps */
+    intro.style.setProperty("--inv", invAff.toFixed(3));
     const r = lisse(borne((affiche - FIN_TEXTE) / (1 - FIN_TEXTE)));    /* le site monte par-dessus, comme un rideau */
     $("#introRideau").style.transform = `translateY(${(1 - r) * 105}%)`;
     $("#introBarre").style.transform = `scaleX(${borne(affiche / FIN_TEXTE)})`;
@@ -2781,11 +2793,11 @@ function jouerIntro(){
   };
   const boucle = maintenant => {
     if (fini) return;
-    const dt = Math.min(64, maintenant - dernier); dernier = maintenant;
+    const dt = Math.min(64, maintenant - dernier); dernier = maintenant; dtCourant = dt;
     affiche += (cible - affiche) * (1 - Math.pow(.004, dt / 1000));       /* suit la molette avec douceur, à sa vitesse */
     if (Math.abs(cible - affiche) < .0005) affiche = cible;
     dessiner();
-    if (affiche >= .999 && cible >= 1) return ouvrir();
+    if (affiche >= .999 && cible >= 1 && invAff < .02) return ouvrir();
     requestAnimationFrame(boucle);
   };
   window.addEventListener("wheel", molette, {passive:false});
