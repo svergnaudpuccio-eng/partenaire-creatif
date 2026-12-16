@@ -1083,6 +1083,20 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 #demarche .doc-tete p.doc-acces{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;font-size:15px}
 #demarche .doc-acces .btn{text-decoration:none}
 body:has(#accueil:not([hidden])) .pied{display:none}
+
+/* Chaîne et calcul */
+#demarche .chaine{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:0;border-top:1px solid var(--line)}
+#demarche .chaine li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+#demarche .chaine .qui{font-family:ui-monospace, Menlo, Consolas, monospace;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+#demarche .chaine .qui.vous{color:var(--ink);font-weight:700}
+#demarche .chaine b{margin-right:6px}
+.calcul{margin-top:8px}
+.calcul > p{color:var(--muted);max-width:760px;line-height:1.65}
+.calcul .tableau-d{max-height:440px;overflow:auto;margin-top:10px}
+.calcul table{width:100%;border-collapse:collapse;font-size:13px}
+.calcul th{text-align:left;font-weight:600;padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--bg)}
+.calcul td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.calcul tr.ligne-cle td{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -1244,6 +1258,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 <section id="profil" hidden>
   <div class="tete"><h2>Mon profil</h2><p><b>Calculé à partir de vos images.</b> Corrigez une fiche et il change.</p></div>
   <div id="profilVue"></div>
+  <div id="profilCalcul" style="margin-top:28px"></div>
   <div class="evolution" id="evolution"></div>
   <div class="formulaire" id="regardForm" style="margin-top:48px"></div>
   <div class="lien-duels"><div><h3>Vous hésitez entre deux pistes ?</h3><p>Les duels apprennent à l'IA <b>ce que vous choisissez</b> quand il faut trancher.</p></div><button class="btn plein" data-aller="duels">Faire des duels</button></div>
@@ -1310,7 +1325,8 @@ body:has(#accueil:not([hidden])) .pied{display:none}
   <div class="doc">
     <nav class="doc-sommaire" aria-label="Sommaire"><p class="doc-sommaire-titre">Sommaire</p>
       <a href="#d-intention"><i>01</i>Situation et intention</a>
-      <a href="#d-local"><i>02</i>Tutoriel : tout faire en local</a>
+      <a href="#d-comptage"><i>02</i>Le profil : compter, pas deviner</a>
+      <a href="#d-local"><i>03</i>Tutoriel : tout faire en local</a>
       <a href="#d-fichiers"><i>03</i>Fichiers à télécharger</a>
       <a href="#d-services"><i>04</i>Services et choix</a>
       <a href="#d-carnet"><i>05</i>Carnet de recherche</a>
@@ -1333,11 +1349,67 @@ body:has(#accueil:not([hidden])) .pied{display:none}
       </ul>
     </div></article>
 
+    <article class="doc-partie" id="d-comptage"><div>
+      <h3><span class="n">2.</span> Compter plutôt que deviner : comment le profil est calculé</h3>
+      <p>Le cœur de l'outil, c'est le <b>profil graphique</b>. Il n'est <b>pas rédigé par l'IA</b> : il est <b>compté</b> par quelques dizaines de lignes de code simple, à partir de fiches que vous avez vérifiées. L'IA n'intervient qu'avant (pour décrire chaque image) et après (pour discuter du profil avec vous).</p>
+
+      <h4 class="sous-titre">2.1 La chaîne complète</h4>
+      <ol class="chaine">
+        <li><span class="qui">IA</span><span><b>Décrire</b> une image à la fois, avec des cases à choix fermés (8 caractéristiques).</span></li>
+        <li><span class="qui vous">Vous</span><span><b>Vérifier</b> la fiche, corriger, écrire le « pourquoi ».</span></li>
+        <li><span class="qui code">Code</span><span><b>Compter</b> les valeurs dans vos familles d'images : c'est le profil.</span></li>
+        <li><span class="qui">IA</span><span><b>Discuter</b> : les assistants lisent le profil, proposent, contredisent.</span></li>
+        <li><span class="qui vous">Vous</span><span><b>Décider</b> et fabriquer, sans IA.</span></li>
+      </ol>
+
+      <h4 class="sous-titre">2.2 Les règles de comptage</h4>
+      <p>Chaque fiche porte une valeur pour 8 caractéristiques (grille, densité, typographie, graisse, système chromatique, matière, tension, médium). Pour chacune, le code compte les valeurs dans vos images <b>J'aime</b> et <b>Je n'aime pas</b>, puis applique ces règles :</p>
+      <div class="tableau-d"><table>
+        <thead><tr><th>Résultat</th><th>Règle exacte</th></tr></thead>
+        <tbody>
+          <tr><td><b>Profil dominant</b></td><td>la valeur la plus fréquente parmi les images J'aime</td></tr>
+          <tr><td><b>Ma signature</b></td><td>une valeur présente dans au moins 2 images J'aime (sur au moins 3), dont la part chez les J'aime dépasse d'<b>au moins 30 points</b> sa part chez les Je n'aime pas</td></tr>
+          <tr><td><b>Ce que j'évite</b></td><td>l'inverse : au moins 2 images Je n'aime pas, et une part supérieure d'au moins 30 points à celle des J'aime</td></tr>
+          <tr><td><b>Jamais dans ce que j'aime</b></td><td>les valeurs vues dans vos Hors champ, Je n'aime pas ou Mes créations, mais jamais dans vos J'aime : des pistes pour sortir de vos habitudes</td></tr>
+          <tr><td><b>Écart de mes créations</b></td><td>en moyenne, sur combien des 8 caractéristiques vos créations diffèrent de votre profil dominant</td></tr>
+          <tr><td><b>Vide moyen, couleurs, tendances</b></td><td>moyennes et nombres d'apparitions dans les J'aime et les Je n'aime pas</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4 class="sous-titre">2.3 Un exemple, à la main</h4>
+      <p>10 images J'aime et 5 images Je n'aime pas. On regarde la caractéristique <b>Matière</b> :</p>
+      <div class="tableau-d"><table>
+        <thead><tr><th>Valeur</th><th>J'aime</th><th>Je n'aime pas</th><th>Écart</th><th>Résultat</th></tr></thead>
+        <tbody>
+          <tr><td>grain/trame</td><td>7 sur 10 = 70 %</td><td>1 sur 5 = 20 %</td><td>+50 points</td><td><b>signature</b> (≥ 30 points)</td></tr>
+          <tr><td>vectoriel plat</td><td>2 sur 10 = 20 %</td><td>3 sur 5 = 60 %</td><td>−40 points</td><td><b>j'évite</b> (≥ 30 points)</td></tr>
+          <tr><td>photographique</td><td>1 sur 10 = 10 %</td><td>1 sur 5 = 20 %</td><td>−10 points</td><td>rien : pas assez net</td></tr>
+        </tbody>
+      </table></div>
+      <p>Le profil dit donc : « ma signature, c'est le grain et la trame ; j'évite le vectoriel plat ». Chacun peut <b>recompter</b> : les chiffres sont visibles dans l'onglet Profil, sous « Comment ce profil est calculé ».</p>
+
+      <h4 class="sous-titre">2.4 En quoi c'est différent d'une déduction entièrement par l'IA</h4>
+      <p>L'autre façon de faire serait de donner toutes les images à l'IA et de lui demander : « décris mon style ». Voici ce qui change :</p>
+      <div class="tableau-d"><table>
+        <thead><tr><th></th><th>Notre comptage</th><th>Déduction par l'IA</th></tr></thead>
+        <tbody>
+          <tr><td><b>D'où vient le résultat</b></td><td>de fiches que vous avez vérifiées, valeur par valeur</td><td>d'une impression d'ensemble du modèle</td></tr>
+          <tr><td><b>Reproductible</b></td><td>mêmes fiches, même profil, à chaque fois</td><td>la réponse change d'une demande à l'autre</td></tr>
+          <tr><td><b>Vérifiable</b></td><td>chaque ligne se recompte (7 sur 10, 1 sur 5…)</td><td>impossible de savoir sur quoi il s'appuie</td></tr>
+          <tr><td><b>Corrigeable</b></td><td>corriger une fiche change le compte, immédiatement</td><td>il faut reformuler et espérer</td></tr>
+          <tr><td><b>Langage</b></td><td>des valeurs fermées et définies</td><td>des adjectifs vagues ou flatteurs (« audacieux », « moderne »)</td></tr>
+          <tr><td><b>Biais</b></td><td>ceux de vos images et des descriptions, que vous voyez et corrigez</td><td>ceux du modèle, invisibles, et sa tendance à ramener vers un « style IA » moyen</td></tr>
+          <tr><td><b>Ce qu'il sait faire de plus</b></td><td>rien : il ne voit que ce qui est dans les cases</td><td>saisir des nuances que les cases ne disent pas</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Notre choix :</b> la nuance, nous la gardons pour <b>vos mots</b> (le « pourquoi », vos goûts, votre regard sur le profil) et pour la discussion avec les assistants. Le profil, lui, reste un <b>constat que l'on peut recompter</b> : c'est ce qui permet de le contester, et donc de garder la main.</p>
+    </div></article>
+
     <article class="doc-partie" id="d-local"><div>
-      <h3><span class="n">2.</span> Tout faire en local : le tutoriel complet</h3>
+      <h3><span class="n">3.</span> Tout faire en local : le tutoriel complet</h3>
       <p>Ce tutoriel permet de reproduire l'outil <b>entièrement sur votre ordinateur</b> : LM Studio fait tourner le modèle, le site s'ouvre depuis un fichier, et aucune image ni aucun texte ne sort de la machine. Comptez environ <b>30 minutes</b> la première fois, dont le téléchargement du modèle.</p>
 
-      <h4 class="sous-titre">2.1 Le matériel</h4>
+      <h4 class="sous-titre">3.1 Le matériel</h4>
       <div class="tableau-d"><table>
         <thead><tr><th>Élément</th><th>Minimum</th><th>Conseillé (notre configuration)</th></tr></thead>
         <tbody>
@@ -1350,7 +1422,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
       </table></div>
       <p>Sans carte graphique, tout fonctionne, mais sur le processeur : comptez une à plusieurs minutes par image.</p>
 
-      <h4 class="sous-titre">2.2 Récupérer le projet et ranger ses dossiers</h4>
+      <h4 class="sous-titre">3.2 Récupérer le projet et ranger ses dossiers</h4>
       <ol class="pas">
         <li>Téléchargez <a href="partenaire-creatif.zip" download>partenaire-creatif.zip</a>.</li>
         <li>Décompressez-le dans <b>Documents</b> (Windows : clic droit → « Extraire tout… » ; Mac : double-clic).</li>
@@ -1372,7 +1444,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
         <li><b>Nommez vos fichiers sans espaces ni accents</b> : <code>trame-noire.jpg</code>, pas <code>Trame noire (1).jpg</code>. Formats acceptés : JPG, PNG, WebP, GIF, AVIF, BMP, SVG. Les HEIC (iPhone) et TIFF doivent être convertis en JPG.</li>
       </ol>
 
-      <h4 class="sous-titre">2.3 Installer LM Studio</h4>
+      <h4 class="sous-titre">3.3 Installer LM Studio</h4>
       <ol class="pas">
         <li>Téléchargez LM Studio sur <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a> (gratuit) et installez-le.</li>
         <li>Au premier lancement, passez l'écran d'accueil sans télécharger le modèle proposé.</li>
@@ -1380,7 +1452,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
       </ol>
       <figure class="capture" data-src="captures/pas-01-lmstudio.png"><figcaption>LM Studio installé, en mode Power User.</figcaption></figure>
 
-      <h4 class="sous-titre">2.4 Télécharger le bon modèle</h4>
+      <h4 class="sous-titre">3.4 Télécharger le bon modèle</h4>
       <ol class="pas">
         <li>Ouvrez l'onglet de recherche (la loupe) et tapez <code>Qwen3-VL-8B-Instruct</code>.</li>
         <li>Choisissez la version selon votre carte :
@@ -1397,7 +1469,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
       </ol>
       <figure class="capture" data-src="captures/pas-02-modele.png"><figcaption>Le modèle et ses versions dans la recherche de LM Studio.</figcaption></figure>
 
-      <h4 class="sous-titre">2.5 Charger le modèle avec les bons réglages</h4>
+      <h4 class="sous-titre">3.5 Charger le modèle avec les bons réglages</h4>
       <p>En haut de LM Studio, cliquez sur « Select a model to load », choisissez le modèle et ouvrez ses réglages avant de valider :</p>
       <div class="tableau-d"><table>
         <thead><tr><th>Réglage</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
@@ -1412,7 +1484,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
       <p><b>Vérifier :</b> pendant une réponse, ouvrez le Gestionnaire des tâches (Ctrl + Maj + Échap) → Performances → GPU. La mémoire GPU dédiée doit rester sous le maximum de la carte, et la mémoire GPU partagée proche de zéro. Sinon, baissez le Context Length.</p>
       <figure class="capture" data-src="captures/pas-03-chargement.png"><figcaption>Les réglages de chargement.</figcaption></figure>
 
-      <h4 class="sous-titre">2.6 Démarrer le serveur local</h4>
+      <h4 class="sous-titre">3.6 Démarrer le serveur local</h4>
       <ol class="pas">
         <li>Onglet <b>Developer</b> (icône verte à gauche) : passez <b>Status</b> sur <b>Running</b>.</li>
         <li>Ouvrez les réglages du serveur (Settings) :
@@ -1427,7 +1499,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
       </ol>
       <figure class="capture" data-src="captures/pas-04-serveur-cors.png"><figcaption>Le serveur en marche, CORS activé.</figcaption></figure>
 
-      <h4 class="sous-titre">2.7 Ouvrir et régler le site</h4>
+      <h4 class="sous-titre">3.7 Ouvrir et régler le site</h4>
       <ol class="pas">
         <li>Double-cliquez sur <code>partenaire-creatif/index.html</code>. L'adresse commence par <code>file:///</code>. Ajoutez-la aux favoris.</li>
         <li>Accueil → Configuration de l'outil :
@@ -1438,7 +1510,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
           </ul></li>
       </ol>
 
-      <h4 class="sous-titre">2.8 Les réglages utilisés par l'outil</h4>
+      <h4 class="sous-titre">3.8 Les réglages utilisés par l'outil</h4>
       <p>Le site règle seul ces paramètres à chaque demande. Ils sont donnés ici pour la traçabilité, et pour qui voudrait les reproduire dans LM Studio :</p>
       <div class="tableau-d"><table>
         <thead><tr><th>Usage</th><th>Température</th><th>top_p</th><th>Longueur maximale</th></tr></thead>
@@ -1453,7 +1525,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
       </table></div>
       <p>Taille de l'image envoyée au modèle : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite carte ou niveau Léger), 896 px (sans carte). Lecture en deux temps à partir de 12 Go, ou en niveau Approfondi. Les consignes complètes sont dans les fichiers <code>01</code> et <code>04</code> à <code>07</code>.</p>
 
-      <h4 class="sous-titre">2.9 Sauvegarder son travail</h4>
+      <h4 class="sous-titre">3.9 Sauvegarder son travail</h4>
       <ul>
         <li>Vos données restent <b>dans le navigateur</b> de cet ordinateur : gardez le dossier au même endroit et ouvrez-le toujours avec le même navigateur.</li>
         <li>Après chaque séance : Réglages → <b>Exporter mon projet</b>, rangé dans <code>exports/</code> avec la date (<code>exports/2026-12-17-basilic.json</code>).</li>
@@ -1461,7 +1533,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
         <li>Option : Réglages → « Retrouver mon travail sur un autre appareil » → créez <code>exports/partenaire-creatif.json</code> dans un dossier synchronisé : le site y écrit seul à chaque modification.</li>
       </ul>
 
-      <h4 class="sous-titre">2.10 Si ça ne marche pas</h4>
+      <h4 class="sous-titre">3.10 Si ça ne marche pas</h4>
       <div class="tableau-d"><table>
         <thead><tr><th>Ce que vous voyez</th><th>Cause probable</th><th>Que faire</th></tr></thead>
         <tbody>
@@ -1478,7 +1550,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
     </div></article>
 
     <article class="doc-partie" id="d-fichiers"><div>
-      <h3><span class="n">3.</span> Fichiers à télécharger</h3>
+      <h3><span class="n">4.</span> Fichiers à télécharger</h3>
       <ul class="fichiers">
         <li><a href="partenaire-creatif.zip" download><b>Tout le projet</b> (.zip)</a><span>site + fichiers ci-dessous</span></li>
         <li><a href="index.html" download="partenaire-creatif.html"><b>Le site</b> (un seul fichier HTML)</a><span>s'ouvre hors ligne, à côté de LM Studio</span></li>
@@ -1496,7 +1568,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
     </div></article>
 
     <article class="doc-partie" id="d-services"><div>
-      <h3><span class="n">4.</span> Services utilisés et raisons de leur choix</h3>
+      <h3><span class="n">5.</span> Services utilisés et raisons de leur choix</h3>
       <div class="tableau-d"><table>
         <thead><tr><th>Service</th><th>Usage</th><th>Pourquoi</th><th>Éditeur · licence · coût</th></tr></thead>
         <tbody>
@@ -1510,7 +1582,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
     </div></article>
 
     <article class="doc-partie" id="d-carnet"><div>
-      <h3><span class="n">5.</span> Carnet de recherche</h3>
+      <h3><span class="n">6.</span> Carnet de recherche</h3>
       <p>Vingt essais, dans l'ordre où nous les avons faits : nos doutes, nos galères et ce que nous en avons retenu. Pour chaque test, l'<b>outil et les réglages</b> sont notés en petit, et la <b>décision</b> est en fin d'entrée.</p>
       <div class="carnet">
 
@@ -1523,7 +1595,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
         </div></article>
 
     <article class="doc-partie" id="d-critique"><div>
-      <h3><span class="n">6.</span> Analyse critique</h3>
+      <h3><span class="n">7.</span> Analyse critique</h3>
       <div class="deux-d">
         <div><h4>Délégué à l'IA</h4><ul><li>La <b>description</b> des images (vérifiée et corrigée par nous).</li><li>La <b>reformulation</b> : pistes, contradictions, critiques, bilan.</li><li>L'<b>écriture du code</b> du site (Claude).</li></ul></div>
         <div><h4>Pas délégué</h4><ul><li>Le <b>choix</b> des images et le « pourquoi ».</li><li>Le <b>calcul du profil</b> : un comptage, pas une déduction de l'IA.</li><li>La <b>décision</b> de la piste et ce qui passe d'un assistant à l'autre.</li><li>La <b>fabrication</b> et le jugement final.</li></ul></div>
@@ -1535,7 +1607,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
     </div></article>
 
     <article class="doc-partie" id="d-equipe"><div>
-      <h3><span class="n">7.</span> Équipe, contenus générés et licences</h3>
+      <h3><span class="n">8.</span> Équipe, contenus générés et licences</h3>
       <p><b>Charlotte et Elisa</b> : recherches et mise en page de la recherche. <b>Stan</b> : conception et développement de l'outil, tests de LM Studio.<br>L3 Design, Université Bordeaux Montaigne · workshop « Designers du nouveau monde industriel », 10–17 décembre 2026, avec <b>Anthony Ferretti</b>.</p>
       <p><b>Contenus générés.</b> Le code du site et les premiers jets de cette documentation ont été générés avec <b>Claude</b> (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions d'images et les réponses des assistants sont générées par <b>Qwen3-VL-8B-Instruct (Q4_K_M)</b> dans LM Studio ; températures : Cartographe 0,2, Critique 0,3, Archiviste 0,6, Contradicteur 0,7 ; analyse d'image 0,1 (top_p 0,8). Aucune image n'est générée.</p>
       <p><b>Licences.</b> Documentation et fichiers : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Code du site : GPL-3.0 (licence libre).</p>
@@ -2953,8 +3025,31 @@ function dessinerProfil(){
     el("div", {class:"liste-simple"}, el("h3", {text:"Les tendances que vous rejetez"}), d.tendR.length ? el("div", {class:"puces"}, d.tendR.map(([v, n]) => el("span", {text:`${v} · ${n}`}))) : vide("Aucune reconnue pour l'instant."))));
   indexer([...document.querySelectorAll("#profilVue .chiffre, #profilVue .trait")]);
   $("#profilTexte").textContent = calculerProfil();
+  dessinerCalcul(d);
   dessinerEvolution();
 
+}
+
+/* Le calcul du profil, montré avec vos propres chiffres : chacun peut recompter */
+function dessinerCalcul(d){
+  const z = $("#profilCalcul"); if (!z) return;
+  const lignes = [];
+  d.lignes.forEach(l => {
+    if (!l.na && !l.nr) return;
+    const ca = Object.fromEntries(l.aime), cr = Object.fromEntries(l.rejet);
+    const vals = [...new Set([...Object.keys(ca), ...Object.keys(cr)])];
+    vals.forEach(v => {
+      const a = ca[v] || 0, r = cr[v] || 0, pa = l.na ? a / l.na : 0, pr = l.nr ? r / l.nr : 0, ec = Math.round((pa - pr) * 100);
+      const sig = d.sig.some(x => x.nom === l.nom && x.v === v), evi = d.evi.some(x => x.nom === l.nom && x.v === v);
+      lignes.push(el("tr", {class:sig || evi ? "ligne-cle" : ""}, el("td", {text:l.nom}), el("td", {text:v}),
+        el("td", {text:l.na ? `${a}/${l.na} = ${pc(pa)}` : "—"}), el("td", {text:l.nr ? `${r}/${l.nr} = ${pc(pr)}` : "—"}),
+        el("td", {text:(ec > 0 ? "+" : "") + ec + " pts"}), el("td", {text:sig ? "signature" : evi ? "j'évite" : ""})));
+    });
+  });
+  z.replaceChildren(el("details", {class:"calcul"}, el("summary", {text:"Comment ce profil est calculé"}),
+    el("p", {text:"Ce profil n'est **pas écrit par l'IA** : il est **compté** à partir de vos fiches. Pour chaque caractéristique, on compte chaque valeur dans vos images « " + nomCat("aime") + " » et « " + nomCat("pasaime") + " ». Une valeur est votre **signature** si elle apparaît dans au moins 2 images aimées et que sa part chez les aimées dépasse d'**au moins 30 points** sa part chez les rejetées ; l'inverse donne **ce que vous évitez**. Corrigez une fiche : le compte change aussitôt."}),
+    lignes.length ? el("div", {class:"tableau-d"}, el("table", {}, el("thead", {}, el("tr", {}, ["Caractéristique", "Valeur", "Aimées", "Rejetées", "Écart", "Résultat"].map(t => el("th", {text:t})))), el("tbody", {}, lignes)))
+      : el("p", {class:"petit", text:"Les chiffres apparaîtront quand vos images auront été décrites."})));
 }
 
 /* ===== Formulaires ===== */
