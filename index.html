@@ -1185,6 +1185,41 @@ details > summary{min-height:24px}
   .bandeau .rangee{flex-wrap:nowrap;gap:2px}
   .bandeau .btn{white-space:nowrap;padding-inline:10px}
 }
+
+/* ===== Mise en route (après l'intro) ===== */
+.mise-en-route{position:fixed;inset:0;z-index:99;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;clip-path:inset(0 0 0 0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+.mise-en-route[hidden]{display:none}
+.mise-en-route.part{clip-path:inset(0 0 100% 0);pointer-events:none}
+body.mise-active{overflow:hidden}
+.mr-cadre{max-width:880px;margin:0 auto;padding:clamp(48px,9vh,96px) 28px 140px}
+.mr-sur{margin:0 0 10px;font-size:14px;color:var(--muted);letter-spacing:.01em}
+.mr-titre{margin:0;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:600;color:var(--ink)}
+.mr-chapo{margin:18px 0 40px;max-width:46ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--muted)}
+.mr-chapo b{color:var(--ink);font-weight:600}
+.mise-en-route .config{margin:0 !important;background:none;border-radius:0}
+.mise-en-route .config > summary{display:none}
+.mise-en-route .cfg-liste{padding:0}
+.mise-en-route .cfg{border-top:1px solid var(--line)}
+.mise-en-route .cfg-num{font-size:15px;background:var(--surface)}
+.mr-bas{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:16px 28px max(16px,env(safe-area-inset-bottom,0px))}
+body.mr-fige .mise-en-route{overflow:hidden}
+.mise-en-route .reco{background:var(--surface)}
+.mr-bas-in{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.mr-etat{margin:0;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.mr-etat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--err);flex:none}
+.mr-etat.ok{color:var(--ink)}.mr-etat.ok::before{background:var(--ok)}
+#mrEntrer span{display:inline-block;transition:transform .3s var(--doux)}
+#mrEntrer:hover span{transform:translateX(4px)}
+/* L'animation suit celle de l'intro : flou → net, de haut en bas */
+.mise-en-route.joue .mr-sur,.mise-en-route.joue .mr-chapo,.mise-en-route.joue .cfg,.mise-en-route.joue .mr-bas-in{animation:net .9s cubic-bezier(.2,.8,.2,1) both}
+.mise-en-route.joue .mr-sur{animation-delay:.25s}
+.mise-en-route.joue .mr-titre .t-l{animation-delay:calc(var(--i) * 26ms + 320ms)}
+.mise-en-route.joue .mr-chapo{animation-delay:.6s}
+.mise-en-route.joue .cfg{animation-delay:calc(var(--k, 0) * 130ms + .8s)}
+.mise-en-route.joue .mr-bas-in{animation-delay:1.35s}
+.mise-en-route.joue .cfg-num{animation:pop .5s var(--doux) both;animation-delay:calc(var(--k, 0) * 130ms + 1s)}
+@media (max-width:640px){.mr-cadre{padding:40px 16px 150px}.mr-bas{padding:12px 16px max(12px,env(safe-area-inset-bottom,0px))}.mr-bas-in{flex-direction:column;align-items:stretch;gap:10px}.mr-etat{font-size:13px}#mrEntrer{width:100%;justify-content:center}}
+@media (prefers-reduced-motion: reduce){.mise-en-route,.mise-en-route *{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -1196,6 +1231,18 @@ details > summary{min-height:24px}
   </div>
   <button class="intro-passer" id="introPasser">Entrer directement</button>
   <div class="intro-rideau" id="introRideau" aria-hidden="true"></div>
+</div>
+<div class="mise-en-route" id="miseEnRoute" hidden role="dialog" aria-labelledby="mrTitre">
+  <div class="mr-cadre">
+    <p class="mr-sur">Avant de commencer</p>
+    <h2 class="mr-titre" id="mrTitre">Configurer l'outil</h2>
+    <p class="mr-chapo">Quatre réglages, une seule fois. Le site parle ensuite à l'IA installée sur <b>votre</b> ordinateur : rien ne part en ligne.</p>
+    <div class="mr-place" id="mrPlace"></div>
+  </div>
+  <div class="mr-bas"><div class="mr-bas-in">
+    <p class="mr-etat" id="mrEtat"></p>
+    <button class="btn plein grand" id="mrEntrer" type="button">Accéder au site <span aria-hidden="true">→</span></button>
+  </div></div>
 </div>
 <header class="barre">
   <button class="marque" data-aller="accueil"><img id="avatar" alt="" hidden><span id="nomSite">Partenaire Créatif</span></button>
@@ -2837,12 +2884,47 @@ async function tester(auto){
   if (!silencieux) $("#btnTester").classList.remove("attente");
   majStatut(); afficherProblemes();
   if (!silencieux) { dessinerAccueil(); dessinerMachine(); }
-  if (auto === true && etat.connecte && !etat.configTouchee) $("#config").open = false;
+  if (auto === true && etat.connecte && !etat.configTouchee && $("#miseEnRoute").hidden) $("#config").open = false;
   if (auto === true && !etat.connecte) $("#config").open = true;
 }
+
+/* ===== Mise en route : la configuration s'ouvre juste après l'intro, puis on accède au site ===== */
+let configRetour = null;
+function majMiseEnRoute(){
+  const e = $("#mrEtat"); if (!e || $("#miseEnRoute").hidden) return;
+  e.className = "mr-etat" + (etat.connecte ? " ok" : "");
+  e.textContent = etat.connecte ? "IA connectée : tout est prêt." : "IA pas encore connectée. Vous pourrez finir depuis l'accueil.";
+}
+function ouvrirMiseEnRoute(){
+  const m = $("#miseEnRoute"), c = $("#config");
+  if (!m || !c) { animerTitre($("#titreAccueil")); revelerPage($("#accueil")); return; }
+  configRetour = {parent:c.parentNode, suivant:c.nextSibling};
+  $("#mrPlace").append(c); c.open = true;
+  m.hidden = false; m.scrollTop = 0; document.body.classList.add("mise-active", "mr-fige");
+  /* l'élan de la molette de l'intro ne doit pas faire défiler la configuration */
+  setTimeout(() => { m.scrollTop = 0; document.body.classList.remove("mr-fige"); }, 1100);
+  c.querySelectorAll(".cfg").forEach((x, k) => x.style.setProperty("--k", k));
+  animerTitre($("#mrTitre"));
+  void m.offsetWidth; m.classList.add("joue");
+  majMiseEnRoute();
+}
+function fermerMiseEnRoute(){
+  const m = $("#miseEnRoute"), c = $("#config"); if (!m || m.hidden) return;
+  const fin = () => {
+    m.hidden = true; m.classList.remove("joue", "part"); document.body.classList.remove("mise-active");
+    if (configRetour) configRetour.parent.insertBefore(c, configRetour.suivant);
+    c.open = !etat.connecte;
+    window.scrollTo({top:0}); animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fin();
+  m.classList.add("part"); setTimeout(fin, 760);
+}
+$("#mrEntrer").addEventListener("click", fermerMiseEnRoute);
+$("#miseEnRoute").addEventListener("keydown", e => { if (e.key === "Escape") fermerMiseEnRoute(); });
 function majStatut(){
   $("#pastille").className = "pastille " + (etat.connecte ? "ok" : "err");
   $("#statutTexte").textContent = etat.connecte ? "IA connectée" : "IA non connectée";
+  majMiseEnRoute();
   if (typeof afficherProblemes === "function" && $("#diagnostic")) afficherProblemes();
 }
 async function analyser(image, sur){
@@ -4157,7 +4239,7 @@ if ("IntersectionObserver" in window) {
 /* ===== Animation d'ouverture ===== */
 function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); ouvrirMiseEnRoute(); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
   const PHRASES = ["Des pages blanches à longueur de journée\u00A0?", "La peur de perdre votre patte artistique\u00A0?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
   const scenes = PHRASES.map((t, s) => {
@@ -4220,7 +4302,7 @@ function jouerIntro(){
     document.body.classList.remove("intro-active"); document.body.classList.add("ouverture");
     intro.classList.add("part"); setTimeout(() => intro.classList.add("fini"), 420);
     setTimeout(() => document.body.classList.remove("ouverture"), 1600);
-    animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
+    ouvrirMiseEnRoute();
   };
   const boucle = maintenant => {
     if (fini) return;
