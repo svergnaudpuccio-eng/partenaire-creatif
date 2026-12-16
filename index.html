@@ -3167,7 +3167,7 @@ function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
-  const PHRASES = ["Des pages blanches à longueur de journée ?", "La peur de perdre votre patte artistique ?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
+  const PHRASES = ["Des pages blanches à longueur de journée\u00A0?", "La peur de perdre votre patte artistique\u00A0?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
   const scenes = PHRASES.map((t, s) => {
     const lettres = [];
     const p = el("p", {class:"intro-phrase"}, t.split(" ").flatMap((m, k, tout) => {
