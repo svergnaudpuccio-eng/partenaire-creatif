@@ -684,6 +684,20 @@ body.defile .barre{box-shadow:0 1px 0 var(--line), 0 8px 30px rgba(0,0,0,.05)}
 @media (max-width:900px){.une-visuel:has(.collage){height:340px}}
 @media (prefers-reduced-motion: reduce){.une-visuel .collage .col{animation:none}}
 
+/* ===== Ouverture pilotée par la molette ===== */
+.intro-nom span{animation:none !important;transform:none;opacity:.12;will-change:transform,opacity;transition:none}
+.intro-nom{transform-origin:50% 60%;will-change:transform;overflow:visible !important}
+.intro-trait::after{content:none !important}
+.intro-trait i{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;border-radius:2px}
+.intro-aide{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:14px;color:var(--muted);transition:opacity .4s ease}
+.intro.avance .intro-aide{opacity:0}
+.souris{width:18px;height:28px;border:1.6px solid currentColor;border-radius:10px;position:relative;display:inline-block}
+.souris span{position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:currentColor;animation:molette 1.6s ease-in-out infinite}
+@keyframes molette{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}70%{opacity:1;transform:translateY(6px)}100%{opacity:0;transform:translateY(8px)}}
+.intro-passer{position:absolute;bottom:max(24px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px}
+.intro-passer:hover{color:var(--ink)}
+body.intro-active{overflow:hidden}
+
 body{overflow-x:clip}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -707,7 +721,14 @@ body{overflow-x:clip}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><div class="intro-centre"><p class="intro-nom" id="introNom">Partenaire Créatif</p><span class="intro-trait"></span></div></div>
+<div class="intro" id="intro" role="dialog" aria-label="Ouverture du site">
+  <div class="intro-centre">
+    <p class="intro-nom" id="introNom">Partenaire Créatif</p>
+    <span class="intro-trait"><i id="introBarre"></i></span>
+    <p class="intro-aide" id="introAide"><span class="souris" aria-hidden="true"><span></span></span>Faites défiler pour entrer</p>
+  </div>
+  <button class="intro-passer" id="introPasser">Entrer directement</button>
+</div>
 <header class="barre">
   <button class="marque" data-aller="accueil"><img id="avatar" alt="" hidden><span id="nomSite">Partenaire Créatif</span></button>
   <nav class="onglets" role="tablist" aria-label="Sections">
@@ -2685,13 +2706,58 @@ window.addEventListener("scroll", majDefilement, {passive:true});
 /* ===== Animation d'ouverture ===== */
 function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
+  let deja = false; try { deja = sessionStorage.getItem("pc-intro") === "1"; } catch (e) {}
+  if (deja || matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
-  $("#introNom").replaceChildren(...[...nom].map((c, i) => el("span", {style:`--i:${i}`, text:c})));
-  setTimeout(() => { intro.classList.add("part"); document.body.classList.add("ouverture"); }, 1250);
-  setTimeout(() => { intro.classList.add("fini"); }, 2100);
-  setTimeout(() => document.body.classList.remove("ouverture"), 3200);
-  intro.addEventListener("click", () => { intro.classList.add("part"); setTimeout(() => intro.classList.add("fini"), 700); });
+  const lettres = [...nom].map((c, i) => el("span", {text:c}));
+  $("#introNom").replaceChildren(...lettres);
+  document.body.classList.add("intro-active");
+  const DISTANCE = 1100;               /* pixels de molette pour ouvrir */
+  let cible = 0, affiche = 0, vitesse = 0, fini = false, dernier = performance.now();
+  const avancer = d => { if (fini) return; cible = Math.min(1, Math.max(0, cible + d / DISTANCE)); intro.classList.toggle("avance", cible > .02); };
+  const molette = e => { e.preventDefault(); avancer(e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1)); };
+  let yTouche = null;
+  const toucheDebut = e => { yTouche = e.touches[0].clientY; };
+  const toucheMove = e => { if (yTouche == null) return; e.preventDefault(); const y = e.touches[0].clientY; avancer((yTouche - y) * 2.2); yTouche = y; };
+  const clavier = e => { if (["ArrowDown","PageDown"," ","Enter"].includes(e.key)) { e.preventDefault(); avancer(e.key === "Enter" ? DISTANCE : 180); } else if (["ArrowUp","PageUp"].includes(e.key)) { e.preventDefault(); avancer(-180); } };
+  const ouvrir = () => {
+    if (fini) return; fini = true; cible = affiche = 1; dessiner(0);
+    try { sessionStorage.setItem("pc-intro", "1"); } catch (e) {}
+    window.removeEventListener("wheel", molette, {passive:false}); window.removeEventListener("touchstart", toucheDebut); window.removeEventListener("touchmove", toucheMove, {passive:false}); window.removeEventListener("keydown", clavier);
+    setTimeout(() => { intro.classList.add("part"); document.body.classList.remove("intro-active"); document.body.classList.add("ouverture"); }, 180);
+    setTimeout(() => intro.classList.add("fini"), 1000);
+    setTimeout(() => document.body.classList.remove("ouverture"), 2100);
+  };
+  const dessiner = v => {
+    const n = lettres.length;
+    lettres.forEach((l, i) => {
+      const t = Math.min(1, Math.max(0, (affiche * 1.35 - (i / n) * .55) / .45));   /* chaque lettre suit la molette, en léger décalage */
+      const e = 1 - Math.pow(1 - t, 3);
+      l.style.transform = `translateY(${(1 - e) * 18}%)`;
+      l.style.opacity = String(.12 + .88 * e);
+    });
+    const inclinaison = Math.max(-10, Math.min(10, v * 900));                   /* la vitesse de défilement penche le texte */
+    const etirement = 1 + Math.min(.18, Math.abs(v) * 14);
+    $("#introNom").style.transform = `skewY(${-inclinaison * .35}deg) scaleY(${etirement}) translateY(${-affiche * 6}px)`;
+    $("#introNom").style.letterSpacing = `${(-0.04 + Math.min(.06, Math.abs(v) * 3)).toFixed(3)}em`;
+    $("#introBarre").style.transform = `scaleX(${affiche})`;
+  };
+  const boucle = maintenant => {
+    if (fini) return;
+    const dt = Math.min(64, maintenant - dernier); dernier = maintenant;
+    const avant = affiche;
+    affiche += (cible - affiche) * (1 - Math.pow(.0025, dt / 1000));             /* rattrapage doux */
+    vitesse = vitesse * .82 + (affiche - avant) * .18 * (16 / Math.max(1, dt));
+    dessiner(vitesse);
+    if (affiche > .995 && cible >= 1) return ouvrir();
+    requestAnimationFrame(boucle);
+  };
+  window.addEventListener("wheel", molette, {passive:false});
+  window.addEventListener("touchstart", toucheDebut, {passive:true});
+  window.addEventListener("touchmove", toucheMove, {passive:false});
+  window.addEventListener("keydown", clavier);
+  $("#introPasser").addEventListener("click", () => { cible = 1; affiche = Math.max(affiche, .9); });
+  dessiner(0); requestAnimationFrame(boucle);
 }
 
 /* ===== Démarrage ===== */
