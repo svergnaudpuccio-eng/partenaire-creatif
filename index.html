@@ -1118,6 +1118,20 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 #btnReglages svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--fluide)}
 #btnReglages:hover svg{transform:rotate(60deg)}
 #btnReglages.actif{background:var(--ink);color:var(--bg)}
+
+/* Tuto : une colonne, des étapes simples */
+#tuto .doc{display:block}
+#tuto .doc-sommaire{display:none}
+#tuto .doc-corps{max-width:760px}
+#tuto .doc-tete h2{font-size:clamp(34px,4vw,52px)}
+#tuto .doc-tete a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.etape-tuto{padding:26px 0;border-bottom:1px solid var(--line)}
+.etape-tuto:first-of-type{padding-top:6px}
+.etape-tuto h4{font-size:19px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+.etape-tuto h4 span{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.etape-tuto p{margin:0 !important}
+.etape-tuto .capture{margin:16px 0 0}
+.etape-tuto .capture img{border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
 </style>
 </head>
 <body>
@@ -1343,7 +1357,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 
 <!-- TUTO -->
 <section id="tuto" hidden>
-  <header class="doc-tete"><p class="doc-sur">Tutoriel</p><h2>Prendre en main Partenaire Créatif</h2><p>Le parcours sur le site, puis l'installation complète en local, avec tous les réglages.</p></header>
+  <header class="doc-tete"><h2>Tuto</h2><p>1. <a href="#t-prise" data-ancre>Prise en main du site</a>, en huit étapes · 2. <a href="#d-local" data-ancre>Tout faire en local</a> : installer et régler LM Studio.</p></header>
   <div class="doc">
     <nav class="doc-sommaire" aria-label="Sommaire du tutoriel"><p class="doc-sommaire-titre">Sommaire</p>
       <a href="#t-prise">Prise en main du site</a>
@@ -1352,25 +1366,14 @@ body:has(#accueil:not([hidden])) .pied{display:none}
     <div class="doc-corps">
     <article class="doc-partie" id="t-prise"><div>
       <h3><span class="n">1.</span> Prise en main du site</h3>
-      <p>Une fois LM Studio prêt (partie 2), voici le parcours complet, dans l'ordre.</p>
-      <ol class="pas">
-        <li><b>Configurer l'outil.</b> Accueil → Configuration : vérifiez la carte graphique détectée, cliquez sur <b>Tester</b>, choisissez le niveau de détail (Équilibré pour une carte de 12 Go).</li>
-        <li><b>Déposer vos images.</b> Mon univers → <b>Images</b> : au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA décrit chaque image toute seule. Ouvrez-les une à une : <b>vérifiez</b> ce qu'elle a vu, corrigez avec « L'IA s'est trompée ? », et écrivez le <b>pourquoi</b> avec vos mots.</li>
-        <li><b>Parler de vous.</b> Mon univers → <b>Moi</b> : qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos <b>goûts</b> sur les cinq axes. Cliquez les mots proposés sous les champs, puis <b>précisez avec vos mots</b>. Plusieurs projets ? Le menu « Projet » en haut de Moi garde vos images et vos goûts communs.</li>
-        <li><b>Lire votre profil.</b> Mon univers → <b>Profil</b> : votre signature, ce que vous évitez, vos tendances graphiques. « Comment ce profil est calculé » montre tous les chiffres. Écrivez ce qui vous semble faux dans « Mon regard », et gardez une <b>photo du profil</b> pour le comparer plus tard.</li>
-        <li><b>Trancher en duels.</b> Mon univers → <b>Duels</b> : touchez l'image que vous gardez (ou flèches ← →), puis donnez une raison. Une dizaine suffit.</li>
-        <li><b>Faire une séance.</b> Onglet <b>Séance</b>, une page par étape :
-          <ul>
-            <li><b>01 Profil</b> (Cartographe) : faire le point sur votre profil ;</li>
-            <li><b>02 Pistes</b> (Archiviste) : donner le brief, recevoir trois pistes ;</li>
-            <li><b>03 Décision</b> (Contradicteur) : sous la réponse de l'Archiviste, <b>Envoyer à 03 Décision</b>, puis <b>Aller à 03 Décision</b> ; il attaque votre choix ;</li>
-            <li><b>04 Fabrication</b> : sans IA, notez vos choix dans le journal ;</li>
-            <li><b>05 Critique</b> (Critique) : joignez une image de votre essai (icône image à gauche du champ) ;</li>
-            <li><b>06 Bilan</b> (Cartographe) : « Faire le bilan avec le Cartographe ».</li>
-          </ul>
-          Dans chaque étape, « Détails » montre ce que l'assistant lit et règle sa température.</li>
-        <li><b>Garder une trace.</b> « Bilan imprimable » (étapes 04 et 06), puis l'engrenage ⚙ en haut à droite → <b>Exporter mon projet</b>.</li>
-      </ol>
+      <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>Dans <b>Accueil</b>, ouvrez « Configuration de l'outil ». Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.png"><figcaption>Le site connecté à LM Studio : modèle, mémoire, niveau de détail.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.png"><figcaption>Les quatre familles, la zone de dépôt et vos images.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description.</p><figure class="capture" data-src="captures/tuto-03-fiche.png"><figcaption>Une fiche : le pourquoi, puis ce que l'IA a vu, à vérifier.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.png"><figcaption>Le projet en cours, avec les mots à cliquer.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches : la valeur la plus fréquente, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.png"><figcaption>Le profil : les quatre familles et ce que vous aimez.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 6</span> Trancher en duels</h4><p><b>Mon univers → Duels.</b> Deux images : touchez celle que vous gardez (ou flèches ← →), puis donnez une raison en une phrase. Une dizaine de duels suffit.</p><figure class="capture" data-src="captures/tuto-06-duels.png"><figcaption>Un duel : deux images, un choix.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 7</span> Faire une séance</h4><p><b>Séance</b>, une page par étape. 01 Profil avec le Cartographe, 02 Pistes avec l'Archiviste, 03 Décision avec le Contradicteur, 04 Fabrication sans IA, 05 Critique (joignez une image de votre essai avec l'icône à gauche du champ), 06 Bilan. Sous une réponse, <b>Envoyer à</b> transmet ce texte à l'étape suivante, puis <b>Aller à</b> vous y emmène.</p><figure class="capture" data-src="captures/tuto-07-seance.png"><figcaption>L'étape 02 Pistes : la réponse de l'Archiviste et le bouton « Envoyer à 03 Décision ».</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 8</span> Garder une trace</h4><p>Aux étapes 04 et 06, <b>Bilan imprimable</b> ouvre une page propre à imprimer ou enregistrer en PDF. Puis l'engrenage ⚙ en haut à droite → <b>Exporter mon projet</b> pour sauvegarder votre travail.</p><figure class="capture" data-src="captures/tuto-08-bilan.png"><figcaption>Le bilan imprimable.</figcaption></figure></div>
     </div></article>
 
     <article class="doc-partie" id="d-local"><div>
@@ -3477,14 +3480,14 @@ function dessinerRecu(){
     const corps = el("div", {class:"recu-texte"}, rendre(T.texte));
     corps.title = "Cliquer pour tout voir"; corps.onclick = () => corps.classList.toggle("ouvert");
     z.replaceChildren(el("div", {class:"recu"},
-      el("div", {class:"recu-tete"}, el("span", {text:`Reçu de **${ROLES[T.role].nom}**`}),
+      el("div", {class:"recu-tete"}, el("span", {text:`Reçu ${(n => /^L'/.test(n) ? "de l'**" + n.slice(2) : "du **" + n.replace(/^Le /, ""))(ROLES[T.role].nom)}**`}),
         el("button", {class:"lien-mini", text:"Retirer", onclick:() => { delete transmis()[etat.etape]; sauver(); dessinerRecu(); majCompteur(); }})),
       corps));
     return;
   }
   const dernier = kp >= 0 && etat.etape > 0 ? [...(etat.projet.fils[ETAPES[kp].role] || [])].reverse().find(m => m.role === "assistant" && m.texte) : null;
   z.replaceChildren(dernier && ETAPES[kp].role !== etat.role ? el("div", {class:"recu propose"},
-    el("span", {text:`Réponse de ${ROLES[ETAPES[kp].role].nom} disponible`}),
+    el("span", {text:`Réponse ${(n => /^L'/.test(n) ? "de l'" + n.slice(2) : "du " + n.replace(/^Le /, ""))(ROLES[ETAPES[kp].role].nom)} disponible`}),
     el("button", {class:"lien-mini", text:"La reprendre", onclick:() => { transmettre(dernier.texte, kp, etat.etape); dessinerRecu(); majCompteur(); }})) : "");
 }
 const DOCS_ORDRE = {projet:1, profil:1, adn:1, aime:1, pasaime:1, horschamp:1, mestravaux:1, duels:1};
@@ -3517,10 +3520,10 @@ function actionsMessage(m){
   const zone = el("div", {class:"msg-actions"});
   const dessiner = () => {
     const deja = transmis()[k]?.texte === m.texte;
-    zone.replaceChildren(
+    zone.replaceChildren(...[
       deja ? el("span", {class:"act-ok", text:`Envoyé à ${cible}`}) : el("button", {class:"act-msg", type:"button", title:"L'assistant de l'étape suivante lira cette réponse", text:`Envoyer à ${cible}`, onclick:() => { transmettre(m.texte, etat.etape, k); dessiner(); }}),
       deja ? el("button", {class:"act-msg plein", type:"button", text:`Aller à ${cible} →`, onclick:() => allerEtape(k)}) : null,
-      copier);
+      copier].filter(Boolean));
   };
   dessiner(); return zone;
 }
