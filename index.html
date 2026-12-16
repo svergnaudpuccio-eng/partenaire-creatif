@@ -1228,6 +1228,29 @@ body.mr-fige .mise-en-route{overflow:hidden}
 /* Pendant que le rideau de la configuration se lève, le bas de l'accueil attend : pas de saut quand elle reprend sa place */
 body.mr-sortie #accueil > :not(.une){visibility:hidden}
 #config.de-retour{animation:net .8s cubic-bezier(.2,.8,.2,1) both}
+
+/* ===== Séance comme un chat : les étapes dans une colonne à gauche ===== */
+@media (max-width:899px){#seance .parcours .p-role,#seance .parcours .p-point{display:none}}
+@media (max-width:640px){#seance .etape-tete .accroche{display:none}}
+@media (min-width:900px){
+  #seance:not([hidden]){display:grid;grid-template-columns:236px minmax(0,1fr);gap:0 36px;align-items:start}
+  #seance .parcours{grid-column:1;position:sticky;top:84px;display:flex;flex-direction:column;gap:2px;margin:6px 0 0 !important;padding:0 18px 0 0;border:0;border-right:1px solid var(--line);overflow:visible;min-height:calc(100vh - 120px)}
+  #seance .parcours::before{content:"Séance";font-size:13px;color:var(--muted);padding:0 12px 10px;letter-spacing:.01em}
+  #seance .parcours button{display:grid !important;grid-template-columns:26px minmax(0,1fr) auto;column-gap:6px;align-items:baseline;flex:none;min-width:0;width:100%;padding:10px 12px !important;border:0 !important;border-radius:10px !important;margin:0;text-align:left;color:var(--muted) !important;transition:background-color .2s,color .2s}
+  #seance .parcours button::after{content:none}
+  #seance .parcours button:hover{background:var(--surface) !important;color:var(--ink) !important}
+  #seance .parcours button[aria-current="step"]{background:var(--surface) !important;color:var(--ink) !important}
+  #seance .parcours .p-haut{grid-column:1;grid-row:1;margin:0}
+  #seance .parcours .p-num{font-size:12px}
+  #seance .parcours b{display:block !important;grid-column:2;grid-row:1;font-size:15px;margin:0;font-weight:500;color:inherit}
+  #seance .parcours .p-role{display:block;grid-column:2;grid-row:2;font-size:12.5px;margin-top:1px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #seance .parcours .p-point{display:block;grid-column:3;grid-row:1 / span 2;align-self:center;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+  #seance .page-fil{grid-column:2;min-width:0}
+  #seance .etape-nav{display:none !important}
+  .etape-entete .etape-tete h3{font-size:clamp(24px,2.2vw,30px)}
+  .etape-entete{margin:0 0 12px}
+}
+.saisie textarea{max-height:min(320px,38vh)}
 </style>
 </head>
 <body>
@@ -1480,7 +1503,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
       <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches : la valeur la plus fréquente, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.mp4"><figcaption>Lire le profil et ouvrir le détail du calcul.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 6</span> Trancher en duels</h4><p><b>Mon univers → Duels.</b> Deux images : touchez celle que vous gardez (ou flèches ← →), puis donnez une raison en une phrase. Une dizaine de duels suffit.</p><figure class="capture" data-src="captures/tuto-06-duels.mp4"><figcaption>Choisir une image, puis donner une raison.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 7</span> Faire une séance</h4><p><b>Séance</b>, une page par étape. 01 Profil avec le Cartographe, 02 Pistes avec l'Archiviste, 03 Décision avec le Contradicteur, 04 Fabrication sans IA, 05 Critique (joignez une image de votre essai avec l'icône à gauche du champ), 06 Bilan. Sous une réponse, <b>Envoyer à</b> transmet ce texte à l'étape suivante, puis <b>Aller à</b> vous y emmène.</p><figure class="capture" data-src="captures/tuto-07-seance.mp4"><figcaption>Envoyer la réponse de l'Archiviste à l'étape 03 Décision.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 7</span> Faire une séance</h4><p><b>Séance</b> : les étapes sont dans la colonne de gauche, comme les conversations d'un chat. 01 Profil avec le Cartographe, 02 Pistes avec l'Archiviste, 03 Décision avec le Contradicteur, 04 Fabrication sans IA, 05 Critique (joignez une image de votre essai avec l'icône à gauche du champ), 06 Bilan. Sous une réponse, <b>Envoyer à</b> vous emmène à l'étape suivante avec cette réponse <b>déjà collée</b> dans le champ : ajoutez votre avis, puis Envoyer.</p><figure class="capture" data-src="captures/tuto-07-seance.mp4"><figcaption>« Envoyer à 03 Décision » : la réponse de l'Archiviste arrive collée chez le Contradicteur.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 8</span> Garder une trace</h4><p>Aux étapes 04 et 06, <b>Bilan imprimable</b> ouvre une page propre à imprimer ou enregistrer en PDF. Puis l'engrenage ⚙ en haut à droite → <b>Exporter mon projet</b> pour sauvegarder votre travail.</p><figure class="capture" data-src="captures/tuto-08-trace.mp4"><figcaption>L'engrenage ⚙, puis « Exporter mon projet ».</figcaption></figure></div>
     </div></article>
 
@@ -3712,7 +3735,7 @@ function systeme(role){
   const p = [ENTETE, "", ROLES[role].prompt, "", REPERES, "", styleReponse(), "", "=== DOCUMENTS ==="];
   docsCoches[role].forEach(c => p.push("", `--- ${nomDoc(c).toUpperCase()} ---`, texteDoc(c) || "(vide)"));
   const T = ETAPES[etat.etape]?.role === role ? transmis()[etat.etape] : null;
-  if (T && T.texte) p.push("", `--- TRANSMIS PAR ${ROLES[T.role].nom.toUpperCase()} (ÉTAPE ${num2(T.de)}), RETENU PAR MOI ---`, T.texte);
+  if (T && T.texte && !T.colle) p.push("", `--- TRANSMIS PAR ${ROLES[T.role].nom.toUpperCase()} (ÉTAPE ${num2(T.de)}), RETENU PAR MOI ---`, T.texte);
   return p.join("\n");
 }
 const num2 = k => String(k + 1).padStart(2, "0");
@@ -3722,12 +3745,26 @@ const etapeIASuivante = k => { for (let j = k + 1; j < ETAPES.length; j++) if (E
 const etapeIAPrecedente = k => { for (let j = k - 1; j >= 0; j--) if (ETAPES[j].role) return j; return -1; };
 function transmis(){ etat.projet.transmis ||= {}; return etat.projet.transmis; }
 function transmettre(texte, de, vers){
-  transmis()[vers] = {de, role:ETAPES[de].role, texte}; sauver();
-  toast(`Envoyé à ${ETAPES[vers].titre}`);
+  transmis()[vers] = {de, role:ETAPES[de].role, texte, colle:true}; sauver();
+}
+/* Brouillons : ce qui est écrit (ou collé) dans le champ reste attaché à son étape */
+const brouillons = {};
+const deQui = r => (n => /^L'/.test(n) ? "de l'" + n.slice(2) : "du " + n.replace(/^Le /, ""))(ROLES[r].nom);
+function collerReponse(texte, de, vers){
+  const t = `Réponse ${deQui(ETAPES[de].role)} (étape ${num2(de)}) :\n\n${texte.replace(/\*\*/g, "").trim()}\n\n`;
+  if (vers === etat.etape) { brouillons[vers] = t; remettreBrouillon(); }
+  else { brouillons[vers] = t; allerEtape(vers); }
+  toast(`Collée dans ${num2(vers)} ${ETAPES[vers].titre}`);
+}
+function remettreBrouillon(){
+  const m = $("#message"); if (!m) return;
+  m.value = brouillons[etat.etape] || ""; ajusterHauteur(m);
+  if (m.value && !$("#espaceFil").hidden) requestAnimationFrame(() => { m.focus({preventScroll:true}); m.setSelectionRange(m.value.length, m.value.length); m.scrollTop = m.scrollHeight; });
 }
 function allerEtape(k){
+  const m = $("#message"); if (m) brouillons[etat.etape] = m.value;
   etat.etape = k; if (ETAPES[k].role) etat.role = ETAPES[k].role;
-  dessinerSeance(); animerTitre($("#role h3"));
+  dessinerSeance(); animerTitre($("#role h3")); remettreBrouillon();
   const pf = $("#pageFil"); pf.classList.remove("entree"); void pf.offsetWidth; pf.classList.add("entree");
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -3745,7 +3782,9 @@ function dessinerSeance(){
   const E = ETAPES[etat.etape];
   $("#parcours").replaceChildren(...ETAPES.map((e, k) => el("button", {"aria-current": k === etat.etape ? "step" : "false", onclick:() => allerEtape(k)},
     el("span", {class:"p-haut"}, el("i", {class:"p-num", text:num2(k)})),
-    el("b", {text:e.titre}))));
+    el("b", {text:e.titre}),
+    el("span", {class:"p-role", text:e.role ? ROLES[e.role].nom : "Vous, sans IA"}),
+    brouillons[k] && k !== etat.etape ? el("span", {class:"p-point", title:"Une réponse vous attend ici", "aria-label":"Une réponse vous attend ici"}) : null)));
   const partage = E.role && ETAPES.filter(x => x.role === E.role).length > 1 ? ETAPES.findIndex((x, j) => x.role === E.role && j !== etat.etape) : -1;
   const ro = $("#role");
   $("#etapeNav").replaceChildren(
@@ -3780,6 +3819,7 @@ function dessinerSeance(){
 /* Ce que l'étape précédente a transmis à celle-ci */
 function dessinerRecu(){
   const z = $("#recu"), T = transmis()[etat.etape], kp = etapeIAPrecedente(etat.etape);
+  if (T && T.colle) { z.replaceChildren(); return; }
   if (T && T.texte) {
     const corps = el("div", {class:"recu-texte"}, rendre(T.texte));
     corps.title = "Cliquer pour tout voir"; corps.onclick = () => corps.classList.toggle("ouvert");
@@ -3792,7 +3832,7 @@ function dessinerRecu(){
   const dernier = kp >= 0 && etat.etape > 0 ? [...(etat.projet.fils[ETAPES[kp].role] || [])].reverse().find(m => m.role === "assistant" && m.texte) : null;
   z.replaceChildren(dernier && ETAPES[kp].role !== etat.role ? el("div", {class:"recu propose"},
     el("span", {text:`Réponse ${(n => /^L'/.test(n) ? "de l'" + n.slice(2) : "du " + n.replace(/^Le /, ""))(ROLES[ETAPES[kp].role].nom)} disponible`}),
-    el("button", {class:"lien-mini", text:"La reprendre", onclick:() => { transmettre(dernier.texte, kp, etat.etape); dessinerRecu(); majCompteur(); }})) : "");
+    el("button", {class:"lien-mini", text:"La coller ici", onclick:() => { transmettre(dernier.texte, kp, etat.etape); collerReponse(dernier.texte, kp, etat.etape); dessinerRecu(); majCompteur(); }})) : "");
 }
 const DOCS_ORDRE = {projet:1, profil:1, adn:1, aime:1, pasaime:1, horschamp:1, mestravaux:1, duels:1};
 function majCompteur(){
@@ -3824,10 +3864,9 @@ function actionsMessage(m){
   const zone = el("div", {class:"msg-actions"});
   const dessiner = () => {
     const deja = transmis()[k]?.texte === m.texte;
-    zone.replaceChildren(...[
-      deja ? el("span", {class:"act-ok", text:`Envoyé à ${cible}`}) : el("button", {class:"act-msg", type:"button", title:"L'assistant de l'étape suivante lira cette réponse", text:`Envoyer à ${cible}`, onclick:() => { transmettre(m.texte, etat.etape, k); dessiner(); }}),
-      deja ? el("button", {class:"act-msg plein", type:"button", text:`Aller à ${cible} →`, onclick:() => allerEtape(k)}) : null,
-      copier].filter(Boolean));
+    zone.replaceChildren(
+      el("button", {class:"act-msg plein", type:"button", title:"Ouvre l'étape suivante avec cette réponse déjà collée dans le champ", text:`${deja ? "Renvoyer" : "Envoyer"} à ${cible} →`, onclick:() => { transmettre(m.texte, etat.etape, k); collerReponse(m.texte, etat.etape, k); }}),
+      copier);
   };
   dessiner(); return zone;
 }
