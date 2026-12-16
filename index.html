@@ -1010,6 +1010,12 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 .essai .capture{margin:16px 0 0}
 .deux-d > div{background:none;border-radius:0;padding:14px 0 0;border-top:1px solid var(--ink)}
 .deux-d h4{font-size:15px}
+
+.doc-sommaire a{position:relative;padding-left:14px;transition:color .25s var(--fluide), padding .25s var(--fluide)}
+.doc-sommaire a::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;background:var(--ink);transform:translateY(-50%);transition:height .3s var(--fluide)}
+.doc-sommaire a.actif{color:var(--ink);font-weight:600}
+.doc-sommaire a.actif i{opacity:1}
+.doc-sommaire a.actif::before{height:70%}
 </style>
 </head>
 <body>
@@ -1635,7 +1641,8 @@ Object.assign(SCHEMA.properties, {
   vide_pourcent:{type:"integer", minimum:0, maximum:100},
   couleurs:{type:"array", items:{type:"string"}, maxItems:3},
   point_focal:{type:"string"}, mots_cles:{type:"array", items:{type:"string"}, maxItems:5},
-  description:{type:"string"}, texte_lisible:{type:"string"}
+  description:{type:"string"}, texte_lisible:{type:"string"},
+  tendance:{type:"string"}, tendance_indices:{type:"string"}
 });
 SCHEMA.required = Object.keys(SCHEMA.properties);
 
@@ -2342,7 +2349,7 @@ function aller(id){
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== id; s.classList.remove("entree"); });
   const sec = $("#" + id); void sec.offsetWidth; sec.classList.add("entree"); placerIndicateur();
   window.scrollTo({top:0}); if (typeof majDefilement === "function") majDefilement();
-  ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }, demarche:preparerCaptures}[id] || (() => {}))();
+  ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }, demarche:() => { preparerCaptures(); requestAnimationFrame(majSommaire); }}[id] || (() => {}))();
   requestAnimationFrame(() => document.querySelectorAll(`#${id} .champ textarea`).forEach(ajusterHauteur));
   animerTitre(sec.querySelector(".tete h2, h1"));
   revelerPage(sec);
@@ -2476,6 +2483,9 @@ async function analyser(image, sur){
   finally { clearTimeout(minut); etat.controleur = null; }
 }
 /* Définitions des valeurs : le modèle choisit mieux quand il sait ce que chaque mot veut dire */
+const TENDANCES = ["style suisse (style typographique international)","Bauhaus","constructivisme","Art nouveau","Art déco","psychédélique années 60","pop art","Memphis","punk / fanzine","grunge années 90","Y2K / chrome","Frutiger Aero","vaporwave","dithering / pixel","pixel art","glitch","risographie","sérigraphie","letterpress","demi-teinte / trame","brutalisme","néo-brutalisme","acid graphics","flat design","corporate Memphis","glassmorphisme","néomorphisme","bento / grille en blocs","maximalisme","minimalisme","collage","typographie expérimentale","néo-grotesque","illustration rétro / vintage","esthétique japonaise / Superflat","rendu 3D brillant"];
+const CONSIGNE_TENDANCE = `\ntendance : le ou les courants graphiques reconnaissables (2 au maximum), séparés par une virgule, de préférence dans cette liste : ${TENDANCES.join(", ")}. Tu peux en nommer un autre s'il est bien établi. Si aucun courant n'est clairement reconnaissable, écris « aucune ». N'en invente pas pour remplir la case.
+tendance_indices : en une phrase, les indices visibles qui te font reconnaître ce courant (ex. trame de points visible, reflets aqueux et bulles, grille stricte et linéale grasse), ou « aucun ».`;
 const GLOSSAIRE = `DÉFINITIONS (choisis la valeur qui correspond à ces définitions, pas à l'impression générale) :
 grille : symétrique = deux moitiés en miroir autour d'un axe ; asymétrique = équilibre par contrepoids, sans axe ; modulaire = colonnes ou cases répétées visibles ; éclatée = éléments dispersés sans grille lisible ; centrée = tout est aligné sur l'axe vertical central.
 densite (doit concorder avec vide_pourcent) : vide = plus de 60 % de fond libre ; aérée = 35 à 60 % ; dense = 15 à 35 % ; saturée = moins de 15 %.
@@ -2484,7 +2494,7 @@ graisse : fine = traits minces ; normale = épaisseur de texte courant ; grasse 
 chromatique : monochrome = une seule teinte (plus noir/blanc) ; duotone = deux encres ; trichromie = trois couleurs ; contrasté = couleurs opposées très marquées ; saturé = nombreuses couleurs vives ; pastel = couleurs claires et douces.
 matiere : vectoriel plat = aplats nets sans texture ; grain/trame = points, bruit, demi-teinte visibles ; photographique = photo ; 3D = volumes rendus avec ombres calculées ; scan/imprimé = traces d'impression, papier, photocopie ; mixte = plusieurs rendus.
 tension : statique = calme, posé ; cinétique = impression de mouvement, diagonales ; déséquilibrée = poids volontairement d'un côté ; rythmée = répétitions, alternances ; hiérarchisée = ordre de lecture clair du plus grand au plus petit.`;
-const CONSIGNE_OBSERVER = "Observe cette image comme un designer graphique, sans la juger. Réponds en points courts, en français :\n1) Zones : ce qu'il y a en haut, au centre, en bas, avec des proportions (ex. le titre occupe le tiers haut).\n2) Texte : recopie exacte de chaque bloc ; pour chacun : avec ou sans empattements, épaisseur des traits, taille relative, majuscules ou non.\n3) Couleurs : chaque couleur, plate ou dégradée, et sa part de la surface.\n4) Matière : aplat, trame, grain, photo, 3D, traces d'impression.\n5) Construction : alignements, marges, colonnes, axe, ce qui est répété.\n6) Fond libre : estimation en pourcentage.\nAucun adjectif de jugement.";
+const CONSIGNE_OBSERVER = "Observe cette image comme un designer graphique, sans la juger. Réponds en points courts, en français :\n1) Zones : ce qu'il y a en haut, au centre, en bas, avec des proportions (ex. le titre occupe le tiers haut).\n2) Texte : recopie exacte de chaque bloc ; pour chacun : avec ou sans empattements, épaisseur des traits, taille relative, majuscules ou non.\n3) Couleurs : chaque couleur, plate ou dégradée, et sa part de la surface.\n4) Matière : aplat, trame, grain, photo, 3D, traces d'impression.\n5) Construction : alignements, marges, colonnes, axe, ce qui est répété.\n6) Fond libre : estimation en pourcentage.\n7) Courant graphique : s'il y en a un clairement reconnaissable (ex. dithering, Frutiger Aero, style suisse, Y2K…), nomme-le avec ses indices ; sinon écris « aucun ».\nAucun adjectif de jugement.";
 /* Selon le matériel : taille de l'image envoyée, et lecture en deux temps quand la machine le permet */
 function profilAnalyse(){
   const m = materiel(), u = memoireUtile(m), n = etat.projet.reglages.niveau;
@@ -2499,7 +2509,7 @@ async function analyserAvec(image, signal, sur){
     obs = (await flux({model:etat.projet.reglages.modele, temperature:0.1, top_p:0.8, max_tokens:700,
       messages:[{role:"user", content:[{type:"text", text:CONSIGNE_OBSERVER}, {type:"image_url", image_url:{url:image}}]}]}, signal, sur) || "").trim();
   }
-  const consigne = CONSIGNE + "\n\n" + GLOSSAIRE + (obs ? "\n\nTES OBSERVATIONS DÉTAILLÉES DE CETTE IMAGE (appuie-toi dessus, vérifie-les sur l'image) :\n" + obs : "");
+  const consigne = CONSIGNE + CONSIGNE_TENDANCE + "\n\n" + GLOSSAIRE + (obs ? "\n\nTES OBSERVATIONS DÉTAILLÉES DE CETTE IMAGE (appuie-toi dessus, vérifie-les sur l'image) :\n" + obs : "");
   const base = {model:etat.projet.reglages.modele, temperature:0.1, top_p:0.8, max_tokens:900,
     messages:[{role:"user", content:[{type:"text", text:consigne}, {type:"image_url", image_url:{url:image}}]}]};
   let brut;
@@ -2624,7 +2634,7 @@ window.addEventListener("focus", () => surveiller());
 /* ===== Fiches ===== */
 function nouvelleFiche(nom, cat){
   return {id:uid(), nom, cat, vignette:"", image:"", valeurs:{}, vide:null, couleurs:"", point_focal:"", mots_cles:"", description:"", texte_lisible:"",
-    note:"", axe1:"", axe2:"", tags:"", changerais:"", pourquoi:"", source:"", modele:"", statut:"attente"};
+    note:"", axe1:"", axe2:"", tags:"", changerais:"", pourquoi:"", source:"", modele:"", statut:"attente", tendance:"", tendance_indices:""};
 }
 function remplir(f, d){
   CARAC.forEach(c => { if (c.valeurs.includes(d[c.cle])) f.valeurs[c.cle] = d[c.cle]; });
@@ -2632,6 +2642,8 @@ function remplir(f, d){
   const l = v => Array.isArray(v) ? v.join(", ") : (v || "");
   f.couleurs = l(d.couleurs); f.mots_cles = l(d.mots_cles); f.point_focal = d.point_focal || ""; f.description = d.description || "";
   const t = (d.texte_lisible || "").trim(); f.texte_lisible = /^(aucun|aucune|non|rien)\.?$/i.test(t) ? "" : t;
+  const vide = x => /^(aucun|aucune|non|rien|néant|-)?\.?$/i.test((x || "").trim());
+  f.tendance = vide(d.tendance) ? "" : String(d.tendance).trim(); f.tendance_indices = f.tendance && !vide(d.tendance_indices) ? String(d.tendance_indices).trim() : "";
   f.modele = etat.projet.reglages.modele; f.statut = "fait"; f.erreur = "";
 }
 async function ajouterFichiers(fichiers, cat){
@@ -2787,7 +2799,7 @@ function ouvrirFiche(id){
   $("#f_cat").replaceChildren(...Object.keys(CATS).map(k => { const o = el("option", {value:k, text:nomCat(k)}); if (k === f.cat) o.selected = true; return o; }));
   $("#c_pourquoi").value = f.pourquoi;
   $("#c_correction").value = f.correction || ""; $("#champCorrection").hidden = !f.correction; $("#btnTrompee").hidden = !!f.correction;
-  $("#champs").replaceChildren(...CARAC.map(k => select("c_" + k.cle, k.nom, k.valeurs, f.valeurs[k.cle])));
+  $("#champs").replaceChildren(...CARAC.map(k => select("c_" + k.cle, k.nom, k.valeurs, f.valeurs[k.cle])), texte("c_tendance", "Tendance graphique", f.tendance || "", true), texte("c_tind", "Ce qui la fait reconnaître", f.tendance_indices || "", true));
   $("#champsPlus").replaceChildren(texte("c_desc", "Ce qu'on voit", f.description, true, true), texte("c_point", "Point focal", f.point_focal, true),
     texte("c_couleurs", "Couleurs", f.couleurs), texte("c_vide", "Vide (%)", f.vide ?? ""), texte("c_mots", "Mots-clés", f.mots_cles, true),
     texte("c_texte", "Texte sur l'image", f.texte_lisible, true), select("c_note", "Note", ["+2","+1","0","-1","-2"], f.note),
@@ -2805,7 +2817,7 @@ function enregistrerFiche(){
   CARAC.forEach(k => { const x = $("#c_" + k.cle).value; if (x) f.valeurs[k.cle] = x; else delete f.valeurs[k.cle]; });
   const vi = parseInt(v("#c_vide"), 10); f.vide = Number.isFinite(vi) ? Math.max(0, Math.min(100, vi)) : null;
   f.description = v("#c_desc"); f.point_focal = v("#c_point"); f.couleurs = v("#c_couleurs"); f.mots_cles = v("#c_mots"); f.texte_lisible = v("#c_texte");
-  f.note = $("#c_note").value; f.axe1 = $("#c_axe1").value; f.axe2 = $("#c_axe2").value; f.tags = v("#c_tags"); f.changerais = v("#c_chg"); f.source = v("#f_source");
+  f.note = $("#c_note").value; f.axe1 = $("#c_axe1").value; f.axe2 = $("#c_axe2").value; f.tags = v("#c_tags"); f.changerais = v("#c_chg"); f.source = v("#f_source"); f.tendance = v("#c_tendance"); f.tendance_indices = v("#c_tind");
   sauver(); dessinerImages(); fermerDialogue(); toast("Fiche enregistrée");
 }
 
@@ -2818,12 +2830,13 @@ function ficheTexte(f, detail){
   if (f.correction) l.push(`CORRECTION DE L'AUTEUR (prioritaire sur la description de l'IA) : ${f.correction}`);
   if (detail === "court") {
     l.push(CARAC.filter(c => f.valeurs[c.cle]).map(c => `${c.nom} : ${f.valeurs[c.cle]}`).join(" | "));
-    ajoute("Point focal", court(f.point_focal, 120)); ajoute("Pourquoi (mon avis)", court(f.pourquoi, 200));
+    ajoute("Tendance", f.tendance); ajoute("Point focal", court(f.point_focal, 120)); ajoute("Pourquoi (mon avis)", court(f.pourquoi, 200));
     return l.join("\n");
   }
   const compacte = detail === "compact";
   if (compacte) l.push(CARAC.filter(c => f.valeurs[c.cle]).map(c => `${c.nom} : ${f.valeurs[c.cle]}`).join(" | "));
   else CARAC.forEach(c => ajoute(c.nom, f.valeurs[c.cle]));
+  ajoute("Tendance graphique", f.tendance ? f.tendance + (f.tendance_indices && !compacte ? ` (indices : ${f.tendance_indices})` : "") : "");
   ajoute("Couleurs", f.couleurs); ajoute("Point focal", f.point_focal);
   ajoute("Ce qu'on voit", compacte ? court(f.description, 220) : f.description);
   if (!compacte) { ajoute("Vide (%)", f.vide); ajoute("Mots-clés", f.mots_cles); ajoute("Texte lisible", court(f.texte_lisible, 250)); ajoute("Note", f.note); ajoute("Axe principal", f.axe1); ajoute("Axe secondaire", f.axe2); ajoute("Tags", f.tags); ajoute("Source", f.source); }
@@ -2866,6 +2879,8 @@ function donneesProfil(){
   });
   const coul = {}; G.aime.forEach(f => f.couleurs.split(/[,;]/).map(x => x.trim().toLowerCase()).filter(Boolean).forEach(x => coul[x] = (coul[x] || 0) + 1)); d.coul = tri(coul).slice(0, 6);
   const axes = {}; G.aime.forEach(f => { if (f.axe1) axes[f.axe1] = (axes[f.axe1] || 0) + 1; }); d.axes = tri(axes);
+  const tend = l => { const c = {}; l.forEach(f => (f.tendance || "").split(/[,;]/).map(x => x.trim()).filter(Boolean).forEach(x => { const k = x.toLowerCase(); c[k] = (c[k] || 0) + 1; })); return tri(c); };
+  d.tendA = tend(G.aime).slice(0, 6); d.tendR = tend(G.rejet).slice(0, 4);
   if (G.travail.length && Object.keys(d.dominant).length) {
     const e = G.travail.map(f => CARAC.filter(c => f.valeurs[c.cle] && d.dominant[c.nom]).reduce((s, c) => s + (f.valeurs[c.cle] !== d.dominant[c.nom] ? 1 : 0), 0));
     d.ecart = e.reduce((a, b) => a + b, 0) / e.length;
@@ -2894,6 +2909,8 @@ function calculerProfil(){
   o.push("", "## Territoires jamais présents dans mes références aimées", "", ...(d.terr.length ? d.terr.map(t => `- ${t.nom} = ${t.vals.join(", ")}`) : ["- Aucun repéré pour l'instant."]));
   if (d.axes.length) o.push("", "- Axe principal, références aimées : " + d.axes.map(([v, n]) => `${v} ${n}`).join(", "));
   if (d.coul.length) o.push("- Couleurs des aimées : " + d.coul.map(([v, n]) => `${v} (${n})`).join(", "));
+  if (d.tendA.length) o.push("- Tendances graphiques des aimées : " + d.tendA.map(([v, n]) => `${v} (${n})`).join(", "));
+  if (d.tendR.length) o.push("- Tendances graphiques des rejetées : " + d.tendR.map(([v, n]) => `${v} (${n})`).join(", "));
   if (d.ecart != null) o.push("", "## Mes créations comparées à mes goûts", "", `En moyenne, mes créations diffèrent de mon profil dominant sur ${d.ecart.toFixed(1)} caractéristiques sur 8.`);
   const r = regardTexte(); if (r) o.push("", r.replace(/^# /m, "## "));
   return o.join("\n");
@@ -2915,6 +2932,9 @@ function dessinerProfil(){
       el("div", {class:"liste-simple"}, el("h3", {text:"Ce que vous évitez"}), d.evi.length ? el("ul", {}, d.evi.map(x => el("li", {}, x.v + " ", el("small", {text:"· " + x.nom})))) : vide("Pas encore assez d'images rejetées."))),
     el("div", {class:"liste-simple", style:"margin-top:16px"}, el("h3", {text:"Jamais dans ce que vous aimez"}), el("p", {class:"petit", style:"margin:0", text:"Des pistes pour sortir de vos habitudes."}),
       d.terr.length ? el("div", {class:"puces"}, d.terr.flatMap(t => t.vals.map(v => el("span", {text:v})))) : vide("Rien pour l'instant.")));
+  if (d.tendA.length || d.tendR.length) $("#profilVue").append(el("div", {class:"deux", style:"margin-top:16px"},
+    el("div", {class:"liste-simple"}, el("h3", {text:"Les tendances que vous aimez"}), d.tendA.length ? el("div", {class:"puces"}, d.tendA.map(([v, n]) => el("span", {text:`${v} · ${n}`}))) : vide("Aucune reconnue pour l'instant.")),
+    el("div", {class:"liste-simple"}, el("h3", {text:"Les tendances que vous rejetez"}), d.tendR.length ? el("div", {class:"puces"}, d.tendR.map(([v, n]) => el("span", {text:`${v} · ${n}`}))) : vide("Aucune reconnue pour l'instant."))));
   indexer([...document.querySelectorAll("#profilVue .chiffre, #profilVue .trait")]);
   $("#profilTexte").textContent = calculerProfil();
   dessinerEvolution();
@@ -3438,7 +3458,7 @@ function appliquerProjet(p){
   delete P.adn; etat.duel = null; etat.duelSuivant = null;
   if (!P.projetId) P.projetId = uid(); if (!Array.isArray(P.projets)) P.projets = [];
   if (!Array.isArray(P.historique)) P.historique = []; if (!P.transmis || typeof P.transmis !== "object") P.transmis = {};
-  P.fiches.forEach(f => { if (typeof f.correction !== "string") f.correction = ""; });
+  P.fiches.forEach(f => { if (typeof f.correction !== "string") f.correction = ""; if (typeof f.tendance !== "string") f.tendance = ""; if (typeof f.tendance_indices !== "string") f.tendance_indices = ""; });
   $("#url").value = P.reglages.url; $("#journal").value = P.journal;
   appliquerStyle();
   dessinerFormulaire($("#persoForm"), PERSO_STRUCT.slice(0, 2), P.perso, majMoi);
@@ -3587,6 +3607,17 @@ function preparerCaptures(){
 }
 document.querySelectorAll(".doc-sommaire a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"}); }));
 $("#loupe").addEventListener("click", e => { if (e.target.id === "loupe") e.target.close(); });
+/* Sommaire : la partie où l'on se trouve est mise en évidence */
+function majSommaire(){
+  if ($("#demarche").hidden) return;
+  const parts = [...document.querySelectorAll(".doc-partie")], ligne = window.innerHeight * .35;
+  let cur = parts[0];
+  parts.forEach(x => { if (x.getBoundingClientRect().top <= ligne) cur = x; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = parts[parts.length - 1];
+  document.querySelectorAll(".doc-sommaire a").forEach(a => a.classList.toggle("actif", a.getAttribute("href") === "#" + cur.id));
+}
+let sommairePrevu = false;
+window.addEventListener("scroll", () => { if (!sommairePrevu) { sommairePrevu = true; requestAnimationFrame(() => { sommairePrevu = false; majSommaire(); }); } }, {passive:true});
 
 /* ===== Événements ===== */
 document.querySelectorAll("[data-onglet]").forEach(b => b.addEventListener("click", () => aller(b.dataset.onglet)));

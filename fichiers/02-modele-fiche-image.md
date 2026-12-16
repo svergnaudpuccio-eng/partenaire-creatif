@@ -12,6 +12,7 @@ Graisse : (fine / normale / grasse / contrastée / sans objet)
 Système chromatique : (monochrome / duotone / trichromie / contrasté / saturé / pastel)
 Matière & Rendu : (vectoriel plat / grain/trame / photographique / 3D / scan/imprimé / mixte)
 Tension visuelle : (statique / cinétique / déséquilibrée / rythmée / hiérarchisée)
+Tendance graphique (si reconnaissable, sinon « aucune ») : 
 Couleurs : 
 Point focal : 
 Ce qu'on voit : 
