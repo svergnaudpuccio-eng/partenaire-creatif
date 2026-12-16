@@ -698,6 +698,22 @@ body.defile .barre{box-shadow:0 1px 0 var(--line), 0 8px 30px rgba(0,0,0,.05)}
 .intro-passer:hover{color:var(--ink)}
 body.intro-active{overflow:hidden}
 
+/* ===== Ouverture façon récit : le texte se dévoile au fil de la molette ===== */
+.intro{background:var(--ink) !important;color:var(--bg);clip-path:none !important;transition:opacity .4s ease !important;overflow:hidden}
+.intro.part{opacity:0;pointer-events:none}
+.intro-scene{position:absolute;inset:0;display:grid;place-items:center;padding:0 max(6vw,20px)}
+.intro-phrase{grid-area:1/1;margin:0;max-width:16ch;text-align:center;font-size:clamp(34px,5.6vw,84px);line-height:1.08;letter-spacing:-.035em;font-weight:500;color:var(--bg);will-change:transform,opacity,filter}
+.intro-phrase .mot{display:inline-block;white-space:nowrap}
+.intro-phrase .l{display:inline-block;opacity:.08;will-change:opacity,filter,transform}
+.intro-bas{position:absolute;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px));display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
+.intro .intro-aide{color:color-mix(in srgb, var(--bg) 60%, var(--ink));margin:0}
+.intro .intro-trait{width:min(220px,50vw);height:2px;background:color-mix(in srgb, var(--bg) 18%, var(--ink))}
+.intro .intro-trait i{background:var(--bg)}
+.intro .intro-passer{color:color-mix(in srgb, var(--bg) 55%, var(--ink));bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.intro .intro-passer:hover{color:var(--bg)}
+.intro-rideau{position:absolute;left:0;right:0;bottom:0;height:100%;background:var(--bg);transform:translateY(100%);will-change:transform;border-radius:28px 28px 0 0}
+.intro-rideau::before{content:"";position:absolute;left:50%;top:-14px;width:min(320px,40vw);height:28px;transform:translateX(-50%);background:var(--bg);border-radius:14px 14px 0 0}
+
 body{overflow-x:clip}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -722,12 +738,13 @@ body{overflow-x:clip}
 </head>
 <body>
 <div class="intro" id="intro" role="dialog" aria-label="Ouverture du site">
-  <div class="intro-centre">
-    <p class="intro-nom" id="introNom">Partenaire Créatif</p>
-    <span class="intro-trait"><i id="introBarre"></i></span>
+  <div class="intro-scene" id="introScene" aria-live="polite"></div>
+  <div class="intro-bas">
     <p class="intro-aide" id="introAide"><span class="souris" aria-hidden="true"><span></span></span>Faites défiler pour entrer</p>
+    <span class="intro-trait"><i id="introBarre"></i></span>
   </div>
   <button class="intro-passer" id="introPasser">Entrer directement</button>
+  <div class="intro-rideau" id="introRideau" aria-hidden="true"></div>
 </div>
 <header class="barre">
   <button class="marque" data-aller="accueil"><img id="avatar" alt="" hidden><span id="nomSite">Partenaire Créatif</span></button>
@@ -2708,57 +2725,72 @@ function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
-  const lettres = [...nom].map((c, i) => el("span", {text:c}));
-  $("#introNom").replaceChildren(...lettres);
+  const PHRASES = ["Des pages blanches à longueur de journée ?", "La peur de perdre votre patte ?", `Voici ${nom}.`, "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
+  const scenes = PHRASES.map(t => {
+    const lettres = [];
+    const p = el("p", {class:"intro-phrase"}, t.split(" ").flatMap((m, k, tout) => {
+      const mot = el("span", {class:"mot"}, [...m].map(c => { const l = el("span", {class:"l", text:c}); lettres.push(l); return l; }));
+      return k < tout.length - 1 ? [mot, " "] : [mot];
+    }));
+    return {p, lettres};
+  });
+  $("#introScene").replaceChildren(...scenes.map(x => x.p));
   document.body.classList.add("intro-active");
-  const DISTANCE = 1600;               /* pixels de molette pour ouvrir */
-  let cible = 0, affiche = 0, vitesse = 0, fini = false, dernier = performance.now(), dernierGeste = 0;
-  const avancer = d => { if (fini) return; dernierGeste = performance.now(); cible = Math.min(1, Math.max(0, cible + d / DISTANCE)); intro.classList.toggle("avance", cible > .02); };
-  /* un cran compte au plus 90 px : l'élan d'un pavé tactile ne peut pas tout ouvrir d'un coup */
-  const molette = e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1); avancer(Math.max(-90, Math.min(90, d))); };
+  const DISTANCE = 2600, FIN_TEXTE = .86;
+  let cible = 0, affiche = 0, fini = false, dernier = performance.now();
+  const avancer = d => { if (fini) return; cible = Math.min(1, Math.max(0, cible + d / DISTANCE)); intro.classList.toggle("avance", cible > .01); };
+  const molette = e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1); avancer(Math.max(-110, Math.min(110, d))); };
   let yTouche = null;
   const toucheDebut = e => { yTouche = e.touches[0].clientY; };
-  const toucheMove = e => { if (yTouche == null) return; e.preventDefault(); const y = e.touches[0].clientY; avancer((yTouche - y) * 2.2); yTouche = y; };
-  const clavier = e => { if (["ArrowDown","PageDown"," ","Enter"].includes(e.key)) { e.preventDefault(); avancer(e.key === "Enter" ? DISTANCE : 180); } else if (["ArrowUp","PageUp"].includes(e.key)) { e.preventDefault(); avancer(-180); } };
-  const ouvrir = () => {
-    if (fini) return; fini = true; cible = affiche = 1; dessiner(0);
-    window.removeEventListener("wheel", molette, {passive:false}); window.removeEventListener("touchstart", toucheDebut); window.removeEventListener("touchmove", toucheMove, {passive:false}); window.removeEventListener("keydown", clavier);
-    setTimeout(() => { intro.classList.add("part"); document.body.classList.remove("intro-active"); document.body.classList.add("ouverture"); }, 180);
-    setTimeout(() => intro.classList.add("fini"), 1000);
-    setTimeout(() => document.body.classList.remove("ouverture"), 2100);
-  };
-  const dessiner = v => {
-    const n = lettres.length;
-    lettres.forEach((l, i) => {
-      const t = Math.min(1, Math.max(0, (affiche * 1.35 - (i / n) * .55) / .45));   /* chaque lettre suit la molette, en léger décalage */
-      const e = 1 - Math.pow(1 - t, 3);
-      l.style.transform = `translateY(${(1 - e) * 18}%)`;
-      l.style.opacity = String(.12 + .88 * e);
+  const toucheMove = e => { if (yTouche == null) return; e.preventDefault(); const y = e.touches[0].clientY; avancer(Math.max(-110, Math.min(110, (yTouche - y) * 2.4))); yTouche = y; };
+  const clavier = e => { if (["ArrowDown","PageDown"," "].includes(e.key)) { e.preventDefault(); avancer(200); } else if (["ArrowUp","PageUp"].includes(e.key)) { e.preventDefault(); avancer(-200); } else if (e.key === "Enter") { e.preventDefault(); cible = 1; } };
+  const lisse = x => x * x * (3 - 2 * x);
+  const borne = x => Math.max(0, Math.min(1, x));
+  const dessiner = () => {
+    const seg = FIN_TEXTE / scenes.length;
+    scenes.forEach(({p, lettres}, k) => {
+      const u = (affiche - k * seg) / seg;                              /* avancement dans cette phrase */
+      const n = lettres.length, dernier = k === scenes.length - 1;
+      lettres.forEach((l, i) => {
+        const t = lisse(borne((u / .62) * (1 + 10 / n) - i / n));       /* les lettres se dévoilent de gauche à droite */
+        l.style.opacity = String(.08 + .92 * t);
+        l.style.filter = t < 1 ? `blur(${(1 - t) * 6}px)` : "none";
+        l.style.transform = `translateY(${(1 - t) * .18}em)`;
+      });
+      const sortie = dernier ? 0 : lisse(borne((u - .8) / .2));         /* puis la phrase s'efface vers le haut */
+      const entree = u > -0.02 ? 1 : 0;
+      p.style.opacity = String(entree * (1 - sortie));
+      p.style.transform = `translateY(${-sortie * 40}px)`;
+      p.style.filter = sortie > 0 ? `blur(${sortie * 8}px)` : "none";
+      p.style.visibility = u < -0.02 || sortie >= 1 ? "hidden" : "visible";
     });
-    const inclinaison = Math.max(-10, Math.min(10, v * 900));                   /* la vitesse de défilement penche le texte */
-    const etirement = 1 + Math.min(.18, Math.abs(v) * 14);
-    $("#introNom").style.transform = `skewY(${-inclinaison * .35}deg) scaleY(${etirement}) translateY(${-affiche * 6}px)`;
-    $("#introNom").style.letterSpacing = `${(-0.04 + Math.min(.06, Math.abs(v) * 3)).toFixed(3)}em`;
-    $("#introBarre").style.transform = `scaleX(${affiche})`;
+    const r = lisse(borne((affiche - FIN_TEXTE) / (1 - FIN_TEXTE)));    /* le site monte par-dessus, comme un rideau */
+    $("#introRideau").style.transform = `translateY(${(1 - r) * 105}%)`;
+    $("#introBarre").style.transform = `scaleX(${borne(affiche / FIN_TEXTE)})`;
+    $(".intro-bas").style.opacity = String(1 - r);
+  };
+  const ouvrir = () => {
+    if (fini) return; fini = true;
+    window.removeEventListener("wheel", molette, {passive:false}); window.removeEventListener("touchstart", toucheDebut); window.removeEventListener("touchmove", toucheMove, {passive:false}); window.removeEventListener("keydown", clavier);
+    document.body.classList.remove("intro-active"); document.body.classList.add("ouverture");
+    intro.classList.add("part"); setTimeout(() => intro.classList.add("fini"), 420);
+    setTimeout(() => document.body.classList.remove("ouverture"), 1600);
   };
   const boucle = maintenant => {
     if (fini) return;
     const dt = Math.min(64, maintenant - dernier); dernier = maintenant;
-    const avant = affiche;
-    /* sans geste pendant 0,7 s, la barre redescend doucement : il faut vraiment faire défiler */
-    if (cible < 1 && maintenant - dernierGeste > 700) { cible = Math.max(0, cible - dt / 4000); if (cible < .02) intro.classList.remove("avance"); }
-    affiche += (cible - affiche) * (1 - Math.pow(.0025, dt / 1000));             /* rattrapage doux */
-    vitesse = vitesse * .82 + (affiche - avant) * .18 * (16 / Math.max(1, dt));
-    dessiner(vitesse);
-    if (affiche > .995 && cible >= 1) return ouvrir();
+    affiche += (cible - affiche) * (1 - Math.pow(.004, dt / 1000));       /* suit la molette avec douceur, à sa vitesse */
+    if (Math.abs(cible - affiche) < .0005) affiche = cible;
+    dessiner();
+    if (affiche >= .999 && cible >= 1) return ouvrir();
     requestAnimationFrame(boucle);
   };
   window.addEventListener("wheel", molette, {passive:false});
   window.addEventListener("touchstart", toucheDebut, {passive:true});
   window.addEventListener("touchmove", toucheMove, {passive:false});
   window.addEventListener("keydown", clavier);
-  $("#introPasser").addEventListener("click", () => { cible = 1; affiche = Math.max(affiche, .9); });
-  dessiner(0); requestAnimationFrame(boucle);
+  $("#introPasser").addEventListener("click", () => { cible = 1; });
+  dessiner(); requestAnimationFrame(boucle);
 }
 
 /* ===== Démarrage ===== */
