@@ -833,6 +833,7 @@ body.ouverture main > section:not([hidden]){animation:none}
 .nav-etape:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
 .etape-seule .journal{margin-top:56px}
 .etape-seule .raccourcis{margin:24px 0 0}
+.raccourcis .btn{white-space:normal !important;text-align:left;height:auto !important;line-height:1.4;padding-top:9px;padding-bottom:9px;max-width:100%}
 .etape-seule #imageJointe:empty{display:none}
 </style>
 </head>
@@ -2740,7 +2741,7 @@ function dessinerSeance(){
       el("details", {}, el("summary", {text:"Ce qu'il lit"}), docs, el("p", {class:"compteur", id:"compteur"}), el("label", {for:"temperature", text:"Température (créativité)"}), temp,
         el("div", {class:"rangee", style:"margin-top:14px"}, el("button", {class:"btn mini", text:"Vider ce fil", onclick:() => { if (confirm("Vider ce fil ?")) { etat.projet.fils[etat.role] = []; sauver(); dessinerFil(); majCompteur(); } }}),
           el("button", {class:"btn mini", text:"Copier", onclick:copierFil})))));
-  $("#raccourcis").replaceChildren(...r.raccourcis.map(t => el("button", {class:"btn mini", title:t, text:t.length > 44 ? t.slice(0, 42) + "…" : t, onclick:() => { $("#message").value = t; ajusterHauteur($("#message")); $("#message").focus(); }})));
+  $("#raccourcis").replaceChildren(...r.raccourcis.map(t => el("button", {class:"btn mini", text:t, onclick:() => { $("#message").value = t; ajusterHauteur($("#message")); $("#message").focus(); }})));
   dessinerFil(); majCompteur();
 }
 const DOCS_ORDRE = {projet:1, profil:1, adn:1, aime:1, pasaime:1, horschamp:1, mestravaux:1, duels:1};
