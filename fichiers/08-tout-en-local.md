@@ -85,10 +85,10 @@ Vérifier : Gestionnaire des tâches → Performances → GPU pendant une répon
 |---|---|---|---|
 | Analyse d'image : observation (temps 1) | 0,1 | 0,8 | 700 tokens |
 | Analyse d'image : fiche (temps 2) | 0,1 | 0,8 | 900 tokens, JSON |
-| Le Cartographe | 0,2 | 0,9 | 1 500 / 2 500 / 4 000 selon le niveau |
-| Le Critique | 0,3 | 0,9 | idem |
-| L'Archiviste | 0,6 | 0,9 | idem |
-| Le Contradicteur | 0,7 | 0,9 | idem |
+| Le Cartographe (01 Profil, 06 Bilan) | 0,2 | 0,9 | 1 500 / 2 500 / 4 000 selon le niveau |
+| L'Archiviste (02 Pistes) | 0,6 | 0,9 | idem |
+| Le Contradicteur (03 Décision) | 0,7 | 0,9 | idem |
+| Le Critique (05 Critique) | 0,3 | 0,9 | idem |
 
 Image envoyée : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite carte ou niveau Léger), 896 px (sans carte). Lecture en deux temps à partir de 12 Go ou en niveau Approfondi. Consignes complètes : fichiers `01` et `04` à `07`.
 

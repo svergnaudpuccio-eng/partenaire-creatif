@@ -1097,6 +1097,16 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 .calcul th{text-align:left;font-weight:600;padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--bg)}
 .calcul td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
 .calcul tr.ligne-cle td{color:var(--ink);font-weight:600}
+
+/* Actions sous une réponse */
+.chat .msg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.act-msg{font:inherit;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s}
+.act-msg:hover,.act-msg.plein{background:var(--ink);color:var(--bg)}
+.act-msg.discret{border-color:transparent;color:var(--muted);padding-left:8px;padding-right:8px}
+.act-msg.discret:hover{background:none;color:var(--ink)}
+.act-ok{font-size:13px;color:var(--muted);padding:7px 4px}
+.act-ok::before{content:"✓ ";color:var(--ink)}
+.act-note{font-size:13px;color:var(--muted);font-style:italic}
 </style>
 </head>
 <body>
@@ -1517,10 +1527,10 @@ body:has(#accueil:not([hidden])) .pied{display:none}
         <tbody>
           <tr><td>Analyse d'image : observation (temps 1)</td><td>0,1</td><td>0,8</td><td>700 tokens</td></tr>
           <tr><td>Analyse d'image : fiche (temps 2)</td><td>0,1</td><td>0,8</td><td>900 tokens, réponse en JSON</td></tr>
-          <tr><td>Le Cartographe</td><td>0,2</td><td>0,9</td><td rowspan="4">1 500 (Léger) · 2 500 (Équilibré) · 4 000 (Approfondi)</td></tr>
-          <tr><td>Le Critique</td><td>0,3</td><td>0,9</td></tr>
-          <tr><td>L'Archiviste</td><td>0,6</td><td>0,9</td></tr>
-          <tr><td>Le Contradicteur</td><td>0,7</td><td>0,9</td></tr>
+          <tr><td>Le Cartographe (01 Profil, 06 Bilan)</td><td>0,2</td><td>0,9</td><td rowspan="4">1 500 (Léger) · 2 500 (Équilibré) · 4 000 (Approfondi)</td></tr>
+          <tr><td>L'Archiviste (02 Pistes)</td><td>0,6</td><td>0,9</td></tr>
+          <tr><td>Le Contradicteur (03 Décision)</td><td>0,7</td><td>0,9</td></tr>
+          <tr><td>Le Critique (05 Critique)</td><td>0,3</td><td>0,9</td></tr>
         </tbody>
       </table></div>
       <p>Taille de l'image envoyée au modèle : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite carte ou niveau Léger), 896 px (sans carte). Lecture en deux temps à partir de 12 Go, ou en niveau Approfondi. Les consignes complètes sont dans les fichiers <code>01</code> et <code>04</code> à <code>07</code>.</p>
@@ -1609,7 +1619,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
     <article class="doc-partie" id="d-equipe"><div>
       <h3><span class="n">8.</span> Équipe, contenus générés et licences</h3>
       <p><b>Charlotte et Elisa</b> : recherches et mise en page de la recherche. <b>Stan</b> : conception et développement de l'outil, tests de LM Studio.<br>L3 Design, Université Bordeaux Montaigne · workshop « Designers du nouveau monde industriel », 10–17 décembre 2026, avec <b>Anthony Ferretti</b>.</p>
-      <p><b>Contenus générés.</b> Le code du site et les premiers jets de cette documentation ont été générés avec <b>Claude</b> (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions d'images et les réponses des assistants sont générées par <b>Qwen3-VL-8B-Instruct (Q4_K_M)</b> dans LM Studio ; températures : Cartographe 0,2, Critique 0,3, Archiviste 0,6, Contradicteur 0,7 ; analyse d'image 0,1 (top_p 0,8). Aucune image n'est générée.</p>
+      <p><b>Contenus générés.</b> Le code du site et les premiers jets de cette documentation ont été générés avec <b>Claude</b> (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions d'images et les réponses des assistants sont générées par <b>Qwen3-VL-8B-Instruct (Q4_K_M)</b> dans LM Studio ; températures : Cartographe 0,2, Archiviste 0,6, Contradicteur 0,7, Critique 0,3 ; analyse d'image 0,1 (top_p 0,8). Aucune image n'est générée.</p>
       <p><b>Licences.</b> Documentation et fichiers : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Code du site : GPL-3.0 (licence libre).</p>
     </div></article>
 
@@ -1787,6 +1797,8 @@ A. Si je colle des notes de séance : synthétise-les en 4 rubriques, sans ajout
 Termine par « Est-ce qu'on tourne en rond ? » : ce qui revient d'une séance à l'autre, et ce qui a changé, en 2 phrases.
 B. Si je pose une question sur mes goûts : réponds à partir du profil et de l'adn, recopie les chiffres sans les recalculer, et termine par mes angles morts (section du profil). Si le profil dit qu'il n'est pas fiable, commence par le dire.`}
 };
+/* Les assistants dans l'ordre où on les rencontre dans la séance */
+["cartographe", "archiviste", "contradicteur", "critique"].forEach(k => { const v = ROLES[k]; delete ROLES[k]; ROLES[k] = v; });
 const INFOS = {
  "cartographe": {
   "accroche": "Il fait le point : ce que vos fiches disent de vous, et ce que la séance a produit.",
@@ -3438,10 +3450,20 @@ function dessinerFil(){
 }
 /* Sous chaque réponse : la transmettre à l'étape suivante, ou la copier */
 function actionsMessage(m){
-  const k = etapeIASuivante(etat.etape), dejà = k >= 0 && transmis()[k]?.texte === m.texte;
-  return el("div", {class:"msg-actions"},
-    k >= 0 ? el("button", {class:"lien-mini" + (dejà ? " fait" : ""), text:dejà ? `Envoyé à ${ETAPES[k].titre}` : `Envoyer à ${ETAPES[k].titre} →`, onclick:e => { transmettre(m.texte, etat.etape, k); e.target.textContent = `Envoyé à ${ETAPES[k].titre}`; e.target.classList.add("fait"); }}) : null,
-    el("button", {class:"lien-mini", text:"Copier", onclick:async () => { try { await navigator.clipboard.writeText(m.texte); toast("Réponse copiée"); } catch (e) {} }}));
+  const k = etapeIASuivante(etat.etape), incomplete = /\[réponse arrêtée/.test(m.texte || "");
+  const copier = el("button", {class:"act-msg discret", type:"button", text:"Copier", onclick:async () => { try { await navigator.clipboard.writeText(m.texte); toast("Réponse copiée"); } catch (e) {} }});
+  if (incomplete) return el("div", {class:"msg-actions"}, el("span", {class:"act-note", text:"Réponse incomplète : relancez la demande avant de l'envoyer à l'étape suivante."}), copier);
+  if (k < 0) return el("div", {class:"msg-actions"}, copier);
+  const cible = `${num2(k)} ${ETAPES[k].titre}`;
+  const zone = el("div", {class:"msg-actions"});
+  const dessiner = () => {
+    const deja = transmis()[k]?.texte === m.texte;
+    zone.replaceChildren(
+      deja ? el("span", {class:"act-ok", text:`Envoyé à ${cible}`}) : el("button", {class:"act-msg", type:"button", title:"L'assistant de l'étape suivante lira cette réponse", text:`Envoyer à ${cible}`, onclick:() => { transmettre(m.texte, etat.etape, k); dessiner(); }}),
+      deja ? el("button", {class:"act-msg plein", type:"button", text:`Aller à ${cible} →`, onclick:() => allerEtape(k)}) : null,
+      copier);
+  };
+  dessiner(); return zone;
 }
 async function envoyer(t){
   if (etat.envoiCtrl) { etat.envoiCtrl.abort("stop"); return; }
