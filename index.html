@@ -946,9 +946,6 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 .bloc-d h3{margin:0 0 8px;font-size:20px}
 .bloc-d p,.bloc-d li{color:var(--muted);line-height:1.65;margin:0}
 .bloc-d ul{margin:0;padding-left:18px;display:grid;gap:8px}
-.bandeau.demo > div{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bandeau.demo b{color:var(--bg)}
-.bandeau.demo .btn.plein{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -984,7 +981,6 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
   <div class="pa-globale" id="paGlobale" aria-hidden="true"><i></i></div>
 </header>
 <div class="bandeau" id="bandeau" hidden role="alert"></div>
-<div class="bandeau demo" id="bandeauDemo" hidden><div><span><b>Mode démo</b> · un faux projet pour montrer le parcours. Rien n'est enregistré, votre travail est intact.</span><span class="rangee" style="margin:0"><button class="btn mini plein" id="quitterDemo">Quitter la démo</button></span></div></div>
 <div class="bandeau synchro" id="bandeauSynchro" hidden><div><span><b>Fichier de synchronisation</b><span id="synchroTexte"></span></span><span class="rangee" style="margin:0"><button class="btn mini plein" id="synchroReprendre">Reprendre</button><button class="btn mini discret" id="synchroMasquer">Plus tard</button></span></div></div>
 
 <main>
@@ -1192,7 +1188,6 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
     <div class="bloc-d"><span class="num-d">06</span><div><h3>L'équipe</h3>
       <p><b>Charlotte, Stan et Elisa</b> · L3 Design, Université Bordeaux Montaigne.<br>Workshop « Designers du nouveau monde industriel », 10–17 décembre 2026, avec <b>Anthony Ferretti</b>.</p></div></div>
   </div>
-  <div class="rangee" style="margin-top:40px"><button class="btn plein" id="btnDemo2">Voir la démo</button></div>
 </section>
 
 <!-- RÉGLAGES -->
@@ -1232,7 +1227,6 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <div class="rangee">
         <button class="btn plein" id="btnExporter">Exporter mon projet</button>
         <button class="btn" id="btnImporter">Importer</button>
-        <button class="btn discret" id="btnDemo">Mode démo</button>
         <input type="file" id="fichierProjet" accept=".json,application/json" class="cache">
       </div>
       <h3 style="margin-top:32px">Retrouver mon travail sur un autre appareil</h3>
@@ -1904,7 +1898,7 @@ const BASE = {
   }
 };
 let minuterie = null;
-function sauver(){ if (etat.demo) return; etat.projet.modifie = Date.now(); clearTimeout(minuterie); minuterie = setTimeout(() => { BASE.ecrire(etat.projet); SYNCHRO.planifier(); }, 400); }
+function sauver(){ etat.projet.modifie = Date.now(); clearTimeout(minuterie); minuterie = setTimeout(() => { BASE.ecrire(etat.projet); SYNCHRO.planifier(); }, 400); }
 
 /* ===== Fichier de synchronisation (File System Access API : Chrome, Edge) ===== */
 const SYNCHRO = {
@@ -3237,83 +3231,6 @@ function ouvrirBilan(){
   w.document.open(); w.document.write(html); w.document.close();
 }
 
-/* ===== Mode démo : un faux projet complet, rien n'est enregistré ===== */
-function afficheDemo(type, mot, graine){
-  const c = document.createElement("canvas"), W = 480, H = 640; c.width = W; c.height = H; const x = c.getContext("2d");
-  let s = graine * 9301 + 49297; const R = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  const papier = "#efe9dc", encre = "#161616";
-  const texte = (t, px, y, opt = {}) => { x.font = `${opt.poids || 800} ${px}px ${opt.famille || "Arial, Helvetica, sans-serif"}`; x.fillStyle = opt.couleur || encre; x.textAlign = opt.align || "left"; x.fillText(t, opt.x ?? 28, y); };
-  const fond = col => { x.fillStyle = col; x.fillRect(0, 0, W, H); };
-  if (type === "trame") { fond(papier); for (let i = 0; i < 30; i++) for (let j = 0; j < 38; j++) { const cx = 16 + i * 16, cy = 16 + j * 16, d = Math.hypot(cx - 300, cy - 260) / 300, r = Math.max(0, 6.5 * (1 - d) + R() * .8); x.fillStyle = encre; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); } texte(mot, 64, 600); }
-  else if (type === "grille") { fond("#f2f2ee"); x.strokeStyle = "#cfcfc8"; for (let i = 1; i < 6; i++) { x.beginPath(); x.moveTo(i * 80, 0); x.lineTo(i * 80, H); x.stroke(); } x.fillStyle = "#e6362b"; x.fillRect(240, 80, 160, 240); texte(mot, 70, 420); for (let i = 0; i < 6; i++) { x.fillStyle = encre; x.fillRect(28, 460 + i * 14, 140 + R() * 120, 5); } texte("2026", 22, 610, {x:400}); }
-  else if (type === "riso") { fond(papier); x.globalCompositeOperation = "multiply"; x.fillStyle = "#ff48b0"; x.beginPath(); x.arc(200, 260, 150, 0, 7); x.fill(); x.fillStyle = "#0078bf"; x.beginPath(); x.arc(290, 330, 150, 0, 7); x.fill(); x.globalCompositeOperation = "source-over"; texte(mot, 56, 590, {couleur:"#0078bf"}); }
-  else if (type === "pixel") { fond("#fff"); const t = 10; for (let i = 0; i < W / t; i++) for (let j = 0; j < 50; j++) { const v = (Math.sin(i * .35) + Math.cos(j * .3) + 2) / 4; if (R() < v) { x.fillStyle = encre; x.fillRect(i * t, j * t, t, t); } } x.fillStyle = "#fff"; x.fillRect(0, 520, W, 120); texte(mot, 44, 600, {famille:"Courier New, monospace", poids:700}); }
-  else if (type === "brillant") { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#6a3df0"); g.addColorStop(1, "#21c4ff"); fond(g); for (let i = 0; i < 14; i++) { x.fillStyle = `rgba(255,255,255,${.08 + R() * .15})`; x.beginPath(); x.arc(R() * W, R() * H, 20 + R() * 60, 0, 7); x.fill(); } const t = x.createLinearGradient(0, 260, 0, 330); t.addColorStop(0, "#fff"); t.addColorStop(1, "#b9c6d8"); texte(mot, 54, 330, {couleur:t, align:"center", x:W / 2}); }
-  else if (type === "dore") { fond("#14110c"); const g = x.createLinearGradient(0, 250, 0, 330); g.addColorStop(0, "#f6e3a1"); g.addColorStop(1, "#b8862b"); x.strokeStyle = "#b8862b"; x.strokeRect(40, 40, W - 80, H - 80); texte(mot, 58, 330, {couleur:g, align:"center", x:W / 2, famille:"Georgia, serif", poids:400}); texte("PRESTIGE", 16, 380, {couleur:"#b8862b", align:"center", x:W / 2, poids:400}); }
-  else if (type === "flat") { fond("#fde7d9"); ["#7ec4cf", "#f5a97f", "#9bb7d4", "#f7d488"].forEach((col, i) => { x.fillStyle = col; x.beginPath(); x.roundRect ? x.roundRect(60 + i * 90, 200 + (i % 2) * 40, 70, 160, 35) : x.rect(60 + i * 90, 200, 70, 160); x.fill(); x.beginPath(); x.arc(95 + i * 90, 170 + (i % 2) * 40, 26, 0, 7); x.fill(); }); texte(mot, 40, 470, {align:"center", x:W / 2, poids:600, couleur:"#3a3a5a"}); }
-  else if (type === "dense") { fond("#ffeb00"); for (let i = 0; i < 60; i++) { x.save(); x.translate(R() * W, R() * H); x.rotate((R() - .5) * .8); x.fillStyle = ["#e6362b", "#0057ff", encre, "#00b050", "#fff"][Math.floor(R() * 5)]; x.fillRect(-30, -12, 40 + R() * 90, 14 + R() * 40); x.restore(); } texte(mot, 78, 380, {couleur:encre}); }
-  else if (type === "serif") { fond("#f4f1ea"); for (let i = 0; i < 9; i++) { x.strokeStyle = `rgba(22,22,22,${.15 + i * .07})`; x.beginPath(); x.arc(W / 2, 260, 40 + i * 22, 0, 7); x.stroke(); } texte(mot, 84, 560, {famille:"Georgia, 'Times New Roman', serif", poids:400, align:"center", x:W / 2}); }
-  else { fond("#e9efe6"); x.strokeStyle = "#1f5c3a"; x.lineWidth = 34; x.lineCap = "round"; x.beginPath(); for (let i = 0; i <= 60; i++) { const yy = 90 + i * 7.5, xx = W / 2 + Math.sin(i * .22 + graine) * 120; i ? x.lineTo(xx, yy) : x.moveTo(xx, yy); } x.stroke(); x.fillStyle = "#e9efe6"; for (let i = 0; i < 60; i += 3) { const yy = 90 + i * 7.5, xx = W / 2 + Math.sin(i * .22 + graine) * 120; x.beginPath(); x.arc(xx, yy, 4, 0, 7); x.fill(); } texte(mot, 66, 600, {couleur:"#1f5c3a"}); texte("rue du Mirail", 18, 626, {couleur:"#1f5c3a", poids:500}); }
-  return c.toDataURL("image/jpeg", .84);
-}
-function projetDemo(){
-  const v = (medium, grille, densite, typographie, graisse, chromatique, matiere, tension) => ({medium, grille, densite, typographie, graisse, chromatique, matiere, tension});
-  const L = [
-    ["trame", "TRAME", "aime", v("affiche","asymétrique","aérée","linéale","grasse","monochrome","grain/trame","déséquilibrée"), "La trame fait vibrer le noir sans couleur, et le titre en bas laisse respirer.", "noir, papier crème", 38],
-    ["grille", "FESTIVAL", "aime", v("affiche","modulaire","aérée","linéale","grasse","contrasté","vectoriel plat","hiérarchisée"), "Une grille franche et un seul rouge : tout est clair au premier regard.", "rouge, noir, gris clair", 45],
-    ["riso", "RISO", "aime", v("affiche","asymétrique","aérée","linéale","grasse","duotone","grain/trame","cinétique"), "Deux couleurs qui se superposent : la troisième couleur naît de l'impression.", "rose, bleu, violet", 40],
-    ["pixel", "SIGNAL", "aime", v("affiche","éclatée","dense","monospace","normale","monochrome","grain/trame","rythmée"), "Le pixel comme matière, pas comme effet rétro.", "noir, blanc", 20],
-    ["trame", "MIRAIL", "aime", v("affiche","asymétrique","aérée","linéale","grasse","monochrome","grain/trame","déséquilibrée"), "Même famille que TRAME : je reviens toujours au noir tramé.", "noir, papier", 42],
-    ["grille", "ARCHIVE", "aime", v("édition","modulaire","aérée","linéale","contrastée","contrasté","vectoriel plat","hiérarchisée"), "Une page d'archive : rigoureuse mais pas froide.", "rouge, noir", 50],
-    ["riso", "QUARTIER", "aime", v("affiche","asymétrique","aérée","linéale","grasse","duotone","grain/trame","déséquilibrée"), "", "rose, bleu", 36],
-    ["serif", "Légende", "aime", v("affiche","centrée","vide","empattement","fine","monochrome","vectoriel plat","statique"), "Le calme de la serif fine, presque silencieux.", "noir, crème", 60],
-    ["brillant", "SUPER APP", "pasaime", v("interface","centrée","aérée","linéale","normale","saturé","photographique","statique"), "Les dégradés brillants font produit, pas affiche.", "violet, cyan", 30],
-    ["dore", "Luxe", "pasaime", v("affiche","symétrique","vide","empattement","fine","contrasté","photographique","statique"), "Le doré fait cliché de luxe.", "noir, doré", 55],
-    ["flat", "Welcome!", "pasaime", v("illustration","centrée","aérée","linéale","normale","pastel","vectoriel plat","statique"), "Le flat design générique : on l'a vu mille fois.", "pastels", 35],
-    ["brillant", "NEXT LEVEL", "pasaime", v("interface","centrée","dense","display","grasse","saturé","3D","statique"), "", "bleu, violet", 25],
-    ["dense", "BRUIT", "horschamp", v("affiche","éclatée","saturée","display","grasse","saturé","vectoriel plat","cinétique"), "Je n'oserais jamais autant saturer, mais ça fonctionne.", "jaune, rouge, bleu", 5],
-    ["serif", "Opéra", "horschamp", v("affiche","centrée","aérée","empattement","contrastée","monochrome","vectoriel plat","hiérarchisée"), "Une élégance classique très loin de moi.", "noir, crème", 55],
-    ["dense", "COLLAGE", "horschamp", v("affiche","éclatée","saturée","mixte","grasse","trichromie","scan/imprimé","cinétique"), "", "jaune, bleu, vert", 8],
-    ["pixel", "DATA", "horschamp", v("motion","modulaire","dense","monospace","normale","monochrome","grain/trame","rythmée"), "Le rythme d'un écran, pas d'une page.", "noir, blanc", 22],
-    ["serpent", "BASILIC", "mestravaux", v("affiche","asymétrique","aérée","linéale","grasse","monochrome","vectoriel plat","cinétique"), "Mon affiche pour le Basilic : le serpent devient la rue.", "vert sombre, vert pâle", 48],
-    ["serpent", "BASILIC II", "mestravaux", v("affiche","centrée","aérée","linéale","grasse","duotone","grain/trame","cinétique"), "Deuxième version, plus tramée.", "vert, crème", 46],
-    ["trame", "ESSAI", "mestravaux", v("affiche","asymétrique","dense","linéale","grasse","monochrome","grain/trame","déséquilibrée"), "Un essai abandonné : trop dense.", "noir", 25]
-  ];
-  const fiches = L.map(([type, mot, cat, valeurs, pourquoi, couleurs, vide], i) => {
-    const img = afficheDemo(type, mot, i + 3);
-    return Object.assign(nouvelleFiche(mot.charAt(0) + mot.slice(1).toLowerCase() + ".jpg", cat), {vignette:img, image:img, valeurs, pourquoi, couleurs, vide, statut:"fait", modele:"démo",
-      point_focal:"le titre " + mot, description:`Une affiche (démo) avec le mot « ${mot} ».`, axe1:"Matière & Rendu"});
-  });
-  const P = projetVide();
-  Object.assign(P.perso, {nom:"Camille (démo)", contexte:"L3 Design, workshop « Designers du nouveau monde industriel »", outils:"Illustrator, InDesign, risographie",
-    titre:"Affiche · La légende du Basilic", brief:"Une affiche qui raconte la légende du Basilic de la rue du Mirail, pour donner envie de redécouvrir le quartier.", format:"affiche 40 × 60 cm, riso deux couleurs", public:"habitants du quartier, 20-35 ans", contraintes:"pas de photo, deux couleurs maximum", echeance:"17 décembre"});
-  Object.assign(P.adnChamps, {interet:"les légendes et le folklore, la mémoire des lieux", pratique:"affiche, risographie, je travaille par séries",
-    grille:"asymétrie, grands blancs", typographie:"linéales, contrastes d'échelle", chromatique:"palette réduite, monochrome, aplats francs", matiere:"grain, trame et demi-teinte, rendu riso", tension:"déséquilibre maîtrisé, point focal fort",
-    anti:"les dégradés brillants façon application\nle luxe doré\nle flat design générique"});
-  P.fiches = fiches;
-  P.duels = [{a:"Trame.jpg", b:"Riso.jpg", gagnant:"Trame.jpg", pourquoi:"le noir seul est plus fort"}, {a:"Festival.jpg", b:"Légende.jpg", gagnant:"Festival.jpg", pourquoi:"la grille guide l'œil"}, {a:"Signal.jpg", b:"Quartier.jpg", gagnant:"Quartier.jpg", pourquoi:"le duotone est plus chaleureux"}];
-  const piste = "**PISTE 1 · La légende en trame** : le Basilic n'apparaît que dans la trame, on le devine plus qu'on ne le voit. Fidèle à votre signature (monochrome, grain/trame).\n\n**PISTE 2 · Le serpent-rue** : la silhouette du serpent dessine le plan de la rue du Mirail, en duotone riso.\n\n**PISTE 3 · Friction** : emprunter la saturation de « Bruit » (Hors champ) pour un Basilic éclaté. Loin de vous : à tester, pas à imiter.";
-  P.fils = {
-    cartographe:[{role:"user", texte:"Résume mon profil graphique en 5 lignes, puis liste mes angles morts."}, {role:"assistant", texte:"**Profil** : affiches **monochromes** et **tramées**, grille **asymétrique**, **linéales grasses**, beaucoup d'**air**.\n\n**Angles morts** : jamais de couleurs saturées, jamais de composition centrée, très peu de typographie à empattements."}],
-    archiviste:[{role:"user", texte:"Propose 3 pistes pour mon projet en cours."}, {role:"assistant", texte:piste}],
-    contradicteur:[{role:"user", texte:"Je pars sur la piste 2. Contredis-moi."}, {role:"assistant", texte:"**Contre-hypothèse** : le serpent-rue risque de devenir un plan illustré, lisible mais **sans mystère**. Votre public connaît déjà la rue : la légende, elle, se joue dans ce qu'on ne montre pas.\n\n**Question** : qu'est-ce qui, dans votre affiche, fait encore **peur** ?"}],
-    critique:[{role:"user", texte:"Voici mon essai, compare-le à mon profil."}, {role:"assistant", texte:"**Fidèle à votre profil** : monochrome, trame, grille asymétrique.\n\n**Écart** : la densité (dense au lieu d'aérée).\n\n**Critère 1, lisibilité** : le titre tient à 3 m. **Critère 2** : le serpent se lit au second regard, c'est voulu."}]
-  };
-  P.transmis = {2:{de:1, role:"archiviste", texte:piste.split("\n\n")[1]}};
-  P.journal = "Piste 2 gardée : le serpent qui dessine la rue.\nLe Contradicteur m'a fait douter : j'ajoute de la trame pour garder le mystère.\nEssai 1 : trop dense, je réouvre des blancs.";
-  return P;
-}
-function entrerDemo(){
-  if (etat.demo) return;
-  etat.vrai = etat.projet; etat.demo = true;
-  const P = projetDemo(); P.style = etat.vrai.style; P.reglages = {...etat.vrai.reglages, contexte:32768, niveau:"equilibre", niveauChoisi:true};   /* la démo ne dépend pas de la machine */
-  appliquerProjet(P); $("#bandeauDemo").hidden = false; aller("accueil"); toast("Mode démo : rien n'est enregistré");
-}
-async function quitterDemo(){
-  etat.demo = false; $("#bandeauDemo").hidden = true;
-  appliquerProjet(await BASE.lire()); aller("accueil"); toast("Retour à votre projet");
-}
-
 /* ===== Événements ===== */
 document.querySelectorAll("[data-onglet]").forEach(b => b.addEventListener("click", () => aller(b.dataset.onglet)));
 document.querySelectorAll("[data-aller]").forEach(b => b.addEventListener("click", () => aller(b.dataset.aller)));
@@ -3367,8 +3284,6 @@ $("#imageEssai").addEventListener("change", async e => {
   try { etat.imageEssai = await reduire(await lireFichier(f), COTE_ANALYSE); $("#imageJointe").textContent = "Image jointe : " + f.name; $("#btnImage").classList.add("actif"); } catch (x) { $("#imageJointe").textContent = x.message; }
 });
 $("#btnTrompee").addEventListener("click", () => { $("#champCorrection").hidden = false; $("#btnTrompee").hidden = true; $("#c_correction").focus(); });
-$("#btnDemo").addEventListener("click", entrerDemo); $("#btnDemo2").addEventListener("click", entrerDemo);
-$("#quitterDemo").addEventListener("click", quitterDemo);
 $("#btnBilanPage").addEventListener("click", ouvrirBilan);
 $("#btnIdees").addEventListener("click", () => { const r = $("#raccourcis"); r.hidden = !r.hidden; $("#btnIdees").classList.toggle("actif", !r.hidden); });
 $("#btnBilan").addEventListener("click", () => { photoProfil("bilan de séance"); allerEtape(5); envoyer("Voici mes notes de séance :\n" + etat.projet.journal + "\n\nFais le bilan."); });
