@@ -894,6 +894,33 @@ body.ouverture main > section:not([hidden]){animation:none}
 .recu{padding:10px 14px}
 .recu-texte{cursor:pointer;max-height:3em}
 .chat .msg-actions{gap:16px}
+
+/* ===== Séance sans défilement ===== */
+.cache-visuel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#seance .parcours{margin:0 0 14px}
+#seance .parcours button{padding:8px 16px 10px}
+.page-fil{max-width:none}
+.etape-entete{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 14px}
+.etape-entete .etape-tete{margin:0;flex:1;align-items:flex-end}
+.etape-entete .etape-tete h3{font-size:clamp(28px,3vw,40px);margin:0 0 4px}
+.etape-entete .etape-tete .surtitre{font-size:13px}
+.etape-entete .etape-tete .accroche{font-size:15px}
+.etape-entete .etape-nav{margin:0;padding:0;border:0;display:flex;gap:6px;flex:none}
+.fleche-etape{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:background-color .2s,color .2s,border-color .2s}
+.fleche-etape:hover:not([disabled]){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fleche-etape[disabled]{opacity:.3;cursor:default}
+.corps-etape{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-height:280px}
+.corps-etape.avec-journal{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
+.corps-etape > [hidden]{display:none !important}
+.corps-etape .chat{height:auto;min-height:0}
+.corps-etape .fabrique{height:auto;display:flex;flex-direction:column;justify-content:center;padding:40px}
+.corps-etape .journal{margin:0;display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:18px 20px}
+.corps-etape .journal textarea{flex:1;min-height:120px;resize:none}
+.corps-etape .journal h3{font-size:18px}
+@media (max-width:860px){.corps-etape.avec-journal{grid-template-columns:1fr;height:auto !important}.corps-etape{height:auto !important}.corps-etape .chat{height:72vh}.etape-entete{align-items:flex-start}}
+
+body:has(#seance:not([hidden])) main{padding-bottom:0}
+body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{display:none}
 </style>
 </head>
 <body>
@@ -1080,10 +1107,11 @@ body.ouverture main > section:not([hidden]){animation:none}
 
 <!-- SÉANCE -->
 <section id="seance" hidden>
-  <div class="tete"><h2>Séance</h2></div>
+  <h2 class="cache-visuel">Séance</h2>
   <div class="parcours" id="parcours"></div>
   <div class="page-fil" id="pageFil">
-    <header class="etape-tete" id="role"></header>
+    <header class="etape-entete"><div class="etape-tete" id="role"></div><nav class="etape-nav" id="etapeNav" aria-label="Étapes"></nav></header>
+    <div class="corps-etape" id="corpsEtape">
     <div class="fabrique" id="fabrique" hidden><h3>À vous de jouer</h3><p>Fabriquez un premier essai à partir de la piste choisie, <b>sans IA</b>. Notez vos choix dans le <b>journal</b> ci-dessous, puis passez à l'étape 05 avec <b>une image de l'essai</b>.</p></div>
     <div class="chat" id="espaceFil">
       <div class="chat-recu" id="recu"></div>
@@ -1106,7 +1134,7 @@ body.ouverture main > section:not([hidden]){animation:none}
       <textarea id="journal" placeholder="Ex. : piste 2 gardée parce que… ; le Contradicteur m'a fait douter de…"></textarea>
       <div class="rangee" style="margin-top:10px"><button class="btn mini" id="btnBilan">Faire le bilan avec le Cartographe</button></div>
     </div>
-    <nav class="etape-nav" id="etapeNav" aria-label="Étapes"></nav>
+    </div>
   </div>
 </section>
 
@@ -2789,8 +2817,15 @@ function allerEtape(k){
   etat.etape = k; if (ETAPES[k].role) etat.role = ETAPES[k].role;
   dessinerSeance(); animerTitre($("#role h3"));
   const pf = $("#pageFil"); pf.classList.remove("entree"); void pf.offsetWidth; pf.classList.add("entree");
-  $("#parcours").scrollIntoView({behavior:"smooth", block:"start"});
+  window.scrollTo({top:0, behavior:"smooth"});
 }
+/* La séance tient dans l'écran : le cadre du chat prend la hauteur qui reste */
+function ajusterSeance(){
+  const c = $("#corpsEtape"); if (!c || $("#seance").hidden) return;
+  let haut = 0; for (let n = c; n; n = n.offsetParent) haut += n.offsetTop;   /* sans tenir compte des animations en cours */
+  c.style.height = Math.max(280, window.innerHeight - haut - 20) + "px";
+}
+window.addEventListener("resize", () => requestAnimationFrame(ajusterSeance));
 function dessinerSeance(){
   const fab = ETAPES[etat.etape].role === null, r = ROLES[etat.role], i = INFOS[etat.role];
   const E = ETAPES[etat.etape];
@@ -2800,8 +2835,11 @@ function dessinerSeance(){
   const partage = E.role && ETAPES.filter(x => x.role === E.role).length > 1 ? ETAPES.findIndex((x, j) => x.role === E.role && j !== etat.etape) : -1;
   const ro = $("#role");
   $("#etapeNav").replaceChildren(
-    etat.etape > 0 ? el("button", {class:"nav-etape", onclick:() => allerEtape(etat.etape - 1)}, el("span", {text:"← Précédente"}), el("b", {text:`${num2(etat.etape - 1)} ${ETAPES[etat.etape - 1].titre}`})) : el("span"),
-    etat.etape < ETAPES.length - 1 ? el("button", {class:"nav-etape suivante", onclick:() => allerEtape(etat.etape + 1)}, el("span", {text:"Suivante →"}), el("b", {text:`${num2(etat.etape + 1)} ${ETAPES[etat.etape + 1].titre}`})) : el("span"));
+    el("button", {class:"fleche-etape", "aria-label":"Étape précédente", title:etat.etape > 0 ? `${num2(etat.etape - 1)} ${ETAPES[etat.etape - 1].titre}` : "", onclick:() => etat.etape > 0 && allerEtape(etat.etape - 1), text:"←"}),
+    el("button", {class:"fleche-etape", "aria-label":"Étape suivante", title:etat.etape < ETAPES.length - 1 ? `${num2(etat.etape + 1)} ${ETAPES[etat.etape + 1].titre}` : "", onclick:() => etat.etape < ETAPES.length - 1 && allerEtape(etat.etape + 1), text:"→"}));
+  const [fp, fs] = $("#etapeNav").children; fp.disabled = etat.etape === 0; fs.disabled = etat.etape === ETAPES.length - 1;
+  $("#corpsEtape").classList.toggle("avec-journal", fab || etat.etape === ETAPES.length - 1);
+  requestAnimationFrame(ajusterSeance);
   $("#fabrique").hidden = !fab; $("#espaceFil").hidden = fab;
   $("#blocJournal").hidden = !(fab || etat.etape === ETAPES.length - 1);
   if (fab) { ro.replaceChildren(el("div", {class:"tete-gauche"}, el("p", {class:"surtitre", text:"Vous, sans IA"}), el("h3", {text:E.titre}))); return; }
