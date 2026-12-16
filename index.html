@@ -446,6 +446,14 @@ dialog.ferme{animation:fermeture .18s ease forwards}
 .rond{width:56px;height:56px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:22px}
 .rond:hover{background:var(--surface2)}
 .rond.petit-rond{width:44px;height:44px;font-size:16px;color:var(--muted)}
+.commandes .cmd{font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;transition:color .2s, background-color .2s, border-color .2s, transform .18s var(--doux)}
+.commandes .cmd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .25s var(--doux)}
+.commandes .cmd:hover{color:var(--ink)}
+.commandes .cmd.principal{height:52px;padding:0 24px;border-color:var(--line);color:var(--ink);font-size:15px}
+.commandes .cmd.principal:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#dChoixG:hover svg{transform:translateX(-3px)} #dChoixD:hover svg{transform:translateX(3px)}
+.commandes .cmd:active{transform:scale(.96)}
+.commandes{gap:6px}
 .astuce{text-align:center;font-size:13px;color:var(--muted);margin:0}
 .pourquoi-duel{max-width:640px;margin:22px auto 0;background:var(--surface);border-radius:var(--r);padding:16px 18px;animation:monte .3s var(--doux)}
 .pourquoi-duel label{margin:0 0 8px;color:var(--ink);font-size:15px}
@@ -944,10 +952,10 @@ body{overflow-x:clip}
   <div class="swipe-zone">
     <div id="duelZone"></div>
     <div class="commandes">
-      <button class="rond" id="dChoixG" aria-label="Choisir l'image de gauche" title="Choisir celle de gauche (←)">←</button>
-      <button class="rond petit-rond" id="dPasser" aria-label="Passer" title="Passer (↑)">↑</button>
-      <button class="rond petit-rond" id="dAnnuler" aria-label="Annuler le dernier duel" title="Annuler le dernier">↺</button>
-      <button class="rond" id="dChoixD" aria-label="Choisir l'image de droite" title="Choisir celle de droite (→)">→</button>
+      <button class="cmd principal" id="dChoixG" title="Raccourci : flèche gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Gauche</span></button>
+      <button class="cmd" id="dAnnuler" title="Annuler le dernier duel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Annuler</span></button>
+      <button class="cmd" id="dPasser" title="Raccourci : flèche haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h11M12 7l5 5-5 5M20 6v12"/></svg><span>Passer</span></button>
+      <button class="cmd principal" id="dChoixD" title="Raccourci : flèche droite"><span>Droite</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
     <p class="astuce">Touchez l'image que vous gardez · ou sortez du cadre celle que vous écartez · flèches du clavier</p>
     <div id="duelPourquoiZone"></div>
