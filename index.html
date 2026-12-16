@@ -946,6 +946,54 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 .bloc-d h3{margin:0 0 8px;font-size:20px}
 .bloc-d p,.bloc-d li{color:var(--muted);line-height:1.65;margin:0}
 .bloc-d ul{margin:0;padding-left:18px;display:grid;gap:8px}
+
+/* ===== Documentation (Démarche) ===== */
+.doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.doc-sommaire{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.doc-sommaire a{color:var(--muted);text-decoration:none;padding:6px 0;display:flex;gap:10px;transition:color .2s}
+.doc-sommaire a:hover{color:var(--ink)}
+.doc-sommaire i{font-style:normal;font-weight:700;opacity:.6;font-variant-numeric:tabular-nums}
+.doc-corps{max-width:820px}
+.doc-partie{display:grid;grid-template-columns:clamp(56px,6vw,90px) minmax(0,1fr);gap:16px;padding:36px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.doc-partie h3{margin:0 0 12px;font-size:24px;font-family:var(--font-titre, var(--font));letter-spacing:-.02em}
+.doc-partie h4{margin:0 0 8px;font-size:17px}
+.doc-partie p,.doc-partie li,.doc-partie dd{color:var(--muted);line-height:1.65}
+.doc-partie p{margin:0 0 12px}
+.doc-partie code{font-size:.92em;background:var(--surface);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.doc-partie a:not(.btn){color:var(--ink)}
+.regles{margin:14px 0 0;padding-left:18px;display:grid;gap:6px}
+.pas{margin:0 0 12px;padding-left:22px;display:grid;gap:12px}
+.pas li::marker{font-weight:700;color:var(--ink)}
+.carnet{display:grid;gap:14px;margin-top:8px}
+.note-c{border:1px solid var(--line);border-radius:calc(var(--r) + 4px);padding:18px 20px}
+.note-c-date{font-size:12px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 4px !important}
+.note-c dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 14px;margin:8px 0 0}
+.note-c dt{font-size:13px;font-weight:600;color:var(--ink)}
+.note-c dd{margin:0;font-size:15px}
+.a-completer{font-style:italic;border-left:2px solid var(--ink);padding-left:10px}
+.capture{margin:14px 0 4px}
+.capture img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.capture .capture-vide{display:grid;place-items:center;min-height:120px;border:1px dashed var(--line);border-radius:10px;font-size:13px;color:var(--muted);text-align:center;padding:12px}
+.capture figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.tableau-d{overflow-x:auto}
+.tableau-d table{width:100%;border-collapse:collapse;font-size:14px}
+.tableau-d th{text-align:left;font-weight:600;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+.tableau-d td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.tableau-d td b{color:var(--ink)}
+.tableau-d tr.ecarte td{opacity:.6}
+.deux-d{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.deux-d > div{background:var(--surface);border-radius:calc(var(--r) + 4px);padding:16px 18px}
+.deux-d ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.fichiers{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fichiers li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fichiers a{text-decoration:none}
+.fichiers a:hover{text-decoration:underline}
+.fichiers span{font-size:13px;color:var(--muted);text-align:right}
+.loupe{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+.loupe::backdrop{background:rgba(0,0,0,.8)}
+.loupe img{display:block;max-width:94vw;max-height:86vh;border-radius:10px}
+.loupe .btn{margin:10px auto 0;display:block}
+@media (max-width:900px){.doc{grid-template-columns:1fr}.doc-sommaire{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 16px}.deux-d{grid-template-columns:1fr}.note-c dl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1168,27 +1216,164 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 
 <!-- DÉMARCHE -->
 <section id="demarche" hidden>
-  <div class="tete"><h2>Démarche</h2><p>Un partenaire qui <b>ne crée pas à votre place</b> : il vous aide à y voir plus clair.</p></div>
-  <div class="demarche">
-    <div class="bloc-d"><span class="num-d">01</span><div><h3>L'intention</h3>
-      <p>Deux peurs reviennent chez les designers : <b>la page blanche</b> et <b>la peur de perdre sa patte</b>. Plutôt qu'une IA qui génère des images, nous proposons un partenaire qui lit vos références, vos goûts et vos refus, pour vous renvoyer <b>une image plus nette de votre propre regard</b>.</p></div></div>
-    <div class="bloc-d"><span class="num-d">02</span><div><h3>Notre référence</h3>
-      <p>Anthony Masure, <i>Design sous artifice : la création au risque du machine learning</i>, HEAD – Genève, 2023. Nous en retenons une question : <b>que fait l'IA au geste du designer</b>, et comment l'utiliser sans lui déléguer le regard ? D'où un outil qui <b>questionne</b> plutôt qu'il ne produit.</p></div></div>
-    <div class="bloc-d"><span class="num-d">03</span><div><h3>Nos règles</h3>
-      <ul>
-        <li><b>Tout reste en local.</b> Le modèle (Qwen3-VL-8B) tourne dans LM Studio, sur l'ordinateur. Aucune image ni aucun texte n'est envoyé à un service en ligne.</li>
+  <div class="tete"><h2>Démarche</h2><p>La documentation du projet : <b>comprendre, reproduire et adapter</b> la méthode, avec ou sans le site.</p></div>
+  <div class="doc">
+    <nav class="doc-sommaire" aria-label="Sommaire">
+      <a href="#d-intention"><i>01</i>Situation et intention</a>
+      <a href="#d-pas"><i>02</i>Pas-à-pas avec le site</a>
+      <a href="#d-sans"><i>03</i>Sans le site</a>
+      <a href="#d-carnet"><i>04</i>Carnet de recherche</a>
+      <a href="#d-services"><i>05</i>Services et choix</a>
+      <a href="#d-critique"><i>06</i>Analyse critique</a>
+      <a href="#d-fichiers"><i>07</i>Fichiers</a>
+      <a href="#d-equipe"><i>08</i>Équipe et licences</a>
+    </nav>
+    <div class="doc-corps">
+
+    <article class="doc-partie" id="d-intention"><span class="num-d">01</span><div>
+      <h3>Situation et intention</h3>
+      <p><b>Axes du workshop :</b> axe 1, « Fabriquer ses propres outils avec l'IA générative », et axe 5, « Développer sa propre IA ».</p>
+      <p><b>La situation de design :</b> deux peurs reviennent chez les designers graphiques, <b>la page blanche</b> et <b>la peur de perdre sa patte artistique</b>. Les services d'IA générative y répondent en produisant des images à notre place, au risque d'uniformiser les styles.</p>
+      <p><b>Notre intention :</b> faire l'inverse. Un partenaire <b>qui ne crée aucune image</b>, mais qui lit vos références, vos goûts et vos refus pour vous renvoyer <b>une image plus nette de votre propre regard</b>, puis vous accompagne de la page blanche au bilan.</p>
+      <p><b>Notre référence :</b> Anthony Masure, <i>Design sous artifice : la création au risque du machine learning</i>, HEAD – Publishing, 2023, p. 80-81, qui invite à exécuter des modèles ouverts sur son ordinateur. Nous en retenons une question : <b>que fait l'IA au geste du designer</b>, et comment l'utiliser sans lui déléguer le regard ?</p>
+      <ul class="regles">
+        <li><b>Tout reste en local.</b> Aucune image ni aucun texte n'est envoyé à un service en ligne.</li>
         <li><b>L'IA ne crée aucune image.</b> Elle décrit, compare, contredit et résume.</li>
-        <li><b>Vous décidez.</b> C'est vous qui choisissez ce qu'un assistant transmet au suivant, et l'étape de fabrication se fait sans IA.</li>
+        <li><b>Vous décidez.</b> Vous choisissez ce qu'un assistant transmet au suivant ; la fabrication se fait sans IA.</li>
         <li><b>Vous corrigez la machine.</b> Chaque fiche se corrige, et votre correction passe avant ce que l'IA a vu.</li>
-      </ul></div></div>
-    <div class="bloc-d"><span class="num-d">04</span><div><h3>Comment ça marche</h3>
-      <p>Vos images deviennent des <b>fiches</b> (8 caractéristiques : grille, densité, typographie, couleur, matière, tension…). Votre <b>profil</b> est calculé en comptant ces caractéristiques, pas inventé par l'IA. Les <b>duels</b> montrent ce que vous choisissez quand il faut trancher. Puis <b>quatre assistants</b>, chacun avec un seul rôle, vous accompagnent de la page blanche au bilan.</p></div></div>
-    <div class="bloc-d"><span class="num-d">05</span><div><h3>Les limites</h3>
-      <p>Le modèle <b>peut se tromper</b> en décrivant une image, et le profil ne dit que ce que disent les images choisies. Un modèle local reste <b>plus modeste</b> qu'un service en ligne : c'est le prix de la confidentialité.</p></div></div>
-    <div class="bloc-d"><span class="num-d">06</span><div><h3>L'équipe</h3>
-      <p><b>Charlotte, Stan et Elisa</b> · L3 Design, Université Bordeaux Montaigne.<br>Workshop « Designers du nouveau monde industriel », 10–17 décembre 2026, avec <b>Anthony Ferretti</b>.</p></div></div>
+      </ul>
+    </div></article>
+
+    <article class="doc-partie" id="d-pas"><span class="num-d">02</span><div>
+      <h3>Pas-à-pas avec le site</h3>
+      <ol class="pas">
+        <li><b>Installer LM Studio</b> (gratuit) sur un ordinateur avec une carte graphique d'au moins 8 Go. <figure class="capture" data-src="captures/pas-01-lmstudio.png"><figcaption>LM Studio installé.</figcaption></figure></li>
+        <li><b>Télécharger le modèle</b> : onglet Discover, chercher <code>Qwen3-VL-8B-Instruct</code>, version <b>Q4_K_M</b> (environ 5 Go). <figure class="capture" data-src="captures/pas-02-modele.png"><figcaption>Le modèle dans l'onglet Discover.</figcaption></figure></li>
+        <li><b>Charger le modèle</b> avec un <b>Context Length</b> de 16 384 (32 768 si la carte a 12 Go ou plus).</li>
+        <li><b>Démarrer le serveur</b> (onglet Developer) et <b>cocher CORS</b> : sans CORS, le site ne peut pas parler à LM Studio. <figure class="capture" data-src="captures/pas-04-serveur-cors.png"><figcaption>Serveur démarré, CORS coché.</figcaption></figure></li>
+        <li><b>Ouvrir le site</b> : il détecte seul le modèle, sa mémoire et votre matériel, et règle les limites.</li>
+        <li><b>Moi</b> : écrire une fois qui vous êtes, votre projet et vos goûts (les mots à cliquer aident).</li>
+        <li><b>Images</b> : au moins 8 « J'aime », 4 « Je n'aime pas », 4 « Hors champ », 3 « Mes créations » (20 maximum par famille). L'IA décrit chaque image ; <b>vérifiez, corrigez et écrivez le « pourquoi »</b>.</li>
+        <li><b>Profil et Duels</b> : regardez votre signature, puis faites quelques duels pour montrer ce que vous choisissez quand il faut trancher.</li>
+        <li><b>Séance</b> : six étapes, une page chacune. Envoyez d'un assistant à l'autre la réponse que <b>vous</b> retenez. L'étape 04 se fait sans IA.</li>
+        <li><b>Bilan imprimable</b> et <b>export</b> du projet (Réglages) pour garder une trace.</li>
+      </ol>
+    </div></article>
+
+    <article class="doc-partie" id="d-sans"><span class="num-d">03</span><div>
+      <h3>Sans le site</h3>
+      <p>Le site automatise la méthode, mais on peut tout faire <b>avec LM Studio seul</b> et un éditeur de texte. C'est plus long, mais rien n'est caché : vous voyez tout ce que le modèle reçoit.</p>
+      <ol class="pas">
+        <li><b>Décrire chaque image</b> : dans LM Studio, coller la consigne d'analyse (<a href="fichiers/01-consigne-analyse-image.md" download>fichier 01</a>) en prompt système, glisser une image, recopier la réponse dans une fiche (<a href="fichiers/02-modele-fiche-image.md" download>fichier 02</a>), corriger, écrire le « pourquoi ».</li>
+        <li><b>Écrire « Moi et mes goûts »</b> (<a href="fichiers/03-modele-moi-et-mes-gouts.md" download>fichier 03</a>).</li>
+        <li><b>Calculer son profil à la main</b> : pour chaque caractéristique, la valeur la plus fréquente chez les images aimées, comparée aux rejetées. Un tableur suffit ; le site fait ce calcul sans IA.</li>
+        <li><b>Une conversation par assistant</b> : coller son prompt (<a href="fichiers/04-assistant-cartographe.md" download>04</a>, <a href="fichiers/05-assistant-archiviste.md" download>05</a>, <a href="fichiers/06-assistant-contradicteur.md" download>06</a>, <a href="fichiers/07-assistant-critique.md" download>07</a>), puis vos textes et vos fiches, et suivre l'ordre de la séance. <b>Recopier vous-même</b> la piste choisie d'une conversation à l'autre.</li>
+        <li><b>Tenir un journal</b> de ce que vous gardez, écartez, et pourquoi.</li>
+      </ol>
+      <p><a class="btn" href="fichiers/00-methode-sans-le-site.md" download>Télécharger le guide complet sans le site</a></p>
+    </div></article>
+
+    <article class="doc-partie" id="d-carnet"><span class="num-d">04</span><div>
+      <h3>Carnet de recherche</h3>
+      <p>Nos doutes, nos galères et nos décisions, dans l'ordre. Chaque entrée suit le même protocole : <b>le doute, ce qu'on a testé, ce qui s'est passé, ce qu'on a décidé.</b></p>
+      <div class="carnet">
+        <div class="note-c"><p class="note-c-date">10–11 déc. · Cadrage</p><h4>Une IA qui crée, ou une IA qui aide à voir ?</h4>
+          <dl><dt>Doute</dt><dd>Les outils d'IA générative produisent des images à notre place. Est-ce qu'on veut vraiment un outil de plus qui crée ?</dd>
+          <dt>Décision</dt><dd>Non : nous partons d'un « double créatif », devenu <b>Partenaire Créatif</b>, qui ne crée rien et questionne nos choix.</dd></dl></div>
+        <div class="note-c"><p class="note-c-date">11–14 déc. · Premiers tests</p><h4>Ollama et AnythingLLM sur Mac</h4>
+          <dl><dt>Testé</dt><dd>Faire tourner un modèle local sur Mac avec Ollama, et gérer nos documents avec AnythingLLM.</dd>
+          <dt>Résultat</dt><dd class="a-completer">À compléter : ce qui a bloqué sur Mac.</dd>
+          <dt>Décision</dt><dd>Passer sur un PC Windows avec une carte graphique RTX 4070 Super (12 Go) et <b>LM Studio</b>.</dd></dl>
+          <figure class="capture" data-src="captures/carnet-01-mac.png"><figcaption>Les premiers essais sur Mac.</figcaption></figure></div>
+        <div class="note-c"><p class="note-c-date">Tests · Services en ligne</p><h4>Et si on utilisait un service en ligne ?</h4>
+          <dl><dt>Doute</dt><dd>Les services en ligne sont plus puissants, mais la règle du workshop interdit d'y envoyer des documents personnels ou confidentiels, et nos images de référence en sont.</dd>
+          <dt>Décision</dt><dd><b>Tout en local.</b> Un modèle plus modeste, mais aucune donnée ne sort de l'ordinateur.</dd></dl></div>
+        <div class="note-c"><p class="note-c-date">Tests · Le modèle</p><h4>Trouver un modèle qui voit les images</h4>
+          <dl><dt>Testé</dt><dd>Un modèle de texte seul ne peut pas décrire une affiche. Il faut un modèle « vision ».</dd>
+          <dt>Décision</dt><dd><b>Qwen3-VL-8B-Instruct</b>, quantifié en Q4_K_M : assez petit pour 12 Go de mémoire, et il voit les images.</dd></dl>
+          <figure class="capture" data-src="captures/carnet-02-modele.png"><figcaption>Le choix du modèle dans LM Studio.</figcaption></figure></div>
+        <div class="note-c"><p class="note-c-date">Galère · Erreurs</p><h4>« HTTP 400 » et « Channel Error »</h4>
+          <dl><dt>Ce qui s'est passé</dt><dd>Les premières analyses échouaient avec des messages incompréhensibles : erreur 400, puis « Channel Error ».</dd>
+          <dt>Compris</dt><dd>Le format de réponse demandé n'était pas toujours accepté (400), et la mémoire du modèle saturait avec de grandes images et un contexte trop long (Channel Error).</dd>
+          <dt>Décision</dt><dd>Un format de réponse de secours, des images réduites avant l'envoi, et des messages d'erreur traduits en clair avec la marche à suivre.</dd></dl>
+          <figure class="capture" data-src="captures/carnet-03-erreur-400.png"><figcaption>L'erreur 400 dans le site.</figcaption></figure>
+          <figure class="capture" data-src="captures/carnet-04-channel-error.png"><figcaption>La « Channel Error » dans LM Studio.</figcaption></figure></div>
+        <div class="note-c"><p class="note-c-date">Galère · Connexion</p><h4>Le site ne joint pas LM Studio</h4>
+          <dl><dt>Ce qui s'est passé</dt><dd>Le site affichait « LM Studio ne répond pas » alors que LM Studio était ouvert.</dd>
+          <dt>Compris</dt><dd>Il faut démarrer le serveur et <b>cocher CORS</b>, sinon le navigateur bloque la connexion.</dd>
+          <dt>Décision</dt><dd>Le site surveille LM Studio en continu et dit quoi faire, étape par étape.</dd></dl>
+          <figure class="capture" data-src="captures/carnet-05-cors.png"><figcaption>L'option CORS dans LM Studio.</figcaption></figure></div>
+        <div class="note-c"><p class="note-c-date">Galère · Temps</p><h4>Une analyse qui ne s'arrête plus</h4>
+          <dl><dt>Ce qui s'est passé</dt><dd>Une analyse d'image tournait beaucoup trop longtemps, consommait des tokens, et on ne savait pas l'arrêter.</dd>
+          <dt>Décision</dt><dd>Un bouton pour arrêter, une barre de progression en direct, et des <b>limites calculées selon la mémoire du modèle et le matériel</b>.</dd></dl>
+          <figure class="capture" data-src="captures/carnet-06-analyse.png"><figcaption>L'analyse bloquée.</figcaption></figure></div>
+        <div class="note-c"><p class="note-c-date">Recherche · Les rôles</p><h4>Un assistant, un rôle</h4>
+          <dl><dt>Doute</dt><dd>Un seul assistant qui fait tout donne des réponses vagues et complaisantes.</dd>
+          <dt>Décision</dt><dd>Quatre rôles distincts : le <b>Cartographe</b> (profil et bilan), l'<b>Archiviste</b> (trois pistes, dont une de friction), le <b>Contradicteur</b> (attaquer la décision), le <b>Critique</b> (comparer un essai au profil). Leurs consignes ont été réécrites plusieurs fois après test.</dd></dl>
+          <figure class="capture" data-src="captures/carnet-07-roles.png"><figcaption>Une réponse de l'Archiviste.</figcaption></figure></div>
+        <div class="note-c"><p class="note-c-date">15–16 déc. · Conception</p><h4>Du tutoriel à l'outil</h4>
+          <dl><dt>Ce qui s'est passé</dt><dd>Copier-coller les fiches et les consignes à la main était long et source d'erreurs.</dd>
+          <dt>Décision</dt><dd>Un site d'une seule page, qui garde tout dans le navigateur et parle directement à LM Studio. Puis de nombreux allers-retours de design : moins d'aspect « IA », plus d'air, une page par étape de séance, des animations sobres.</dd></dl>
+          <figure class="capture" data-src="captures/carnet-08-site-avant.png"><figcaption>Une première version du site.</figcaption></figure>
+          <figure class="capture" data-src="captures/carnet-09-site-apres.png"><figcaption>La version finale.</figcaption></figure></div>
+      </div>
+    </div></article>
+
+    <article class="doc-partie" id="d-services"><span class="num-d">05</span><div>
+      <h3>Services utilisés et raisons de leur choix</h3>
+      <div class="tableau-d"><table>
+        <thead><tr><th>Service</th><th>Usage</th><th>Pourquoi</th><th>Éditeur · licence · coût</th></tr></thead>
+        <tbody>
+          <tr><td><b>LM Studio</b></td><td>Exécuter le modèle en local</td><td>Simple à installer, serveur compatible avec le site, réglage du contexte</td><td>Element Labs · gratuit, non libre</td></tr>
+          <tr><td><b>Qwen3-VL-8B-Instruct</b> (Q4_K_M)</td><td>Décrire les images, tenir les quatre rôles</td><td>Modèle ouvert qui voit les images et tient dans 12 Go</td><td>Qwen (Alibaba Cloud) · Apache 2.0 · gratuit</td></tr>
+          <tr><td><b>Claude</b></td><td>Écrire le code du site et les premiers jets de cette documentation</td><td>Fabriquer un outil sans savoir programmer (axe 1)</td><td>Anthropic · service en ligne payant · aucune image ni donnée personnelle envoyée</td></tr>
+          <tr><td><b>GitHub Pages</b></td><td>Publier le site et les fichiers</td><td>Gratuit, sans compte pour consulter, code ouvert</td><td>GitHub (Microsoft) · gratuit</td></tr>
+          <tr class="ecarte"><td>Ollama, AnythingLLM</td><td>Premiers tests sur Mac</td><td>Écartés au profit de LM Studio sur PC</td><td>Libres · gratuits</td></tr>
+        </tbody>
+      </table></div>
+    </div></article>
+
+    <article class="doc-partie" id="d-critique"><span class="num-d">06</span><div>
+      <h3>Analyse critique</h3>
+      <div class="deux-d">
+        <div><h4>Délégué à l'IA</h4><ul><li>La <b>description</b> des images (vérifiée et corrigée par nous).</li><li>La <b>reformulation</b> : pistes, contradictions, critiques, bilan.</li><li>L'<b>écriture du code</b> du site (Claude).</li></ul></div>
+        <div><h4>Pas délégué</h4><ul><li>Le <b>choix</b> des images et le « pourquoi ».</li><li>Le <b>calcul du profil</b> : un comptage, pas une déduction de l'IA.</li><li>La <b>décision</b> de la piste et ce qui passe d'un assistant à l'autre.</li><li>La <b>fabrication</b> et le jugement final.</li></ul></div>
+      </div>
+      <p><b>Limites.</b> Le modèle se trompe parfois en décrivant une image (une sérigraphie vue comme une photo, du texte inventé). Le profil ne dit que ce que disent les images choisies. Un modèle de 8 milliards de paramètres reste plus modeste qu'un service en ligne.</p>
+      <p><b>Coûts.</b> LM Studio et le modèle sont gratuits, mais il faut un ordinateur équipé d'une carte graphique : c'est une barrière d'accès. Le code a été écrit avec un service payant.</p>
+      <p><b>Impacts.</b> Les données restent sur l'ordinateur. La carte graphique consomme jusqu'à environ 220 W pendant une analyse : c'est pourquoi le nombre d'images est limité et l'analyse peut être arrêtée. La fabrication du matériel reste le premier impact du numérique.</p>
+      <p><b>Une contradiction assumée.</b> L'outil qui refuse de créer à notre place a lui-même été codé avec une IA générative. Nous l'assumons : c'est l'axe 1 du workshop, et nous avons gardé la main sur chaque choix de conception.</p>
+    </div></article>
+
+    <article class="doc-partie" id="d-fichiers"><span class="num-d">07</span><div>
+      <h3>Fichiers à télécharger</h3>
+      <ul class="fichiers">
+        <li><a href="partenaire-creatif.zip" download><b>Tout le projet</b> (.zip)</a><span>site + fichiers ci-dessous</span></li>
+        <li><a href="index.html" download="partenaire-creatif.html"><b>Le site</b> (un seul fichier HTML)</a><span>s'ouvre hors ligne, à côté de LM Studio</span></li>
+        <li><a href="fichiers/00-methode-sans-le-site.md" download><b>00</b> · La méthode sans le site</a><span>Markdown</span></li>
+        <li><a href="fichiers/01-consigne-analyse-image.md" download><b>01</b> · Consigne d'analyse d'image</a><span>Markdown</span></li>
+        <li><a href="fichiers/02-modele-fiche-image.md" download><b>02</b> · Modèle de fiche image</a><span>Markdown</span></li>
+        <li><a href="fichiers/03-modele-moi-et-mes-gouts.md" download><b>03</b> · Moi, mon projet et mes goûts</a><span>Markdown</span></li>
+        <li><a href="fichiers/04-assistant-cartographe.md" download><b>04</b> · Le Cartographe</a><span>prompt système</span></li>
+        <li><a href="fichiers/05-assistant-archiviste.md" download><b>05</b> · L'Archiviste</a><span>prompt système</span></li>
+        <li><a href="fichiers/06-assistant-contradicteur.md" download><b>06</b> · Le Contradicteur</a><span>prompt système</span></li>
+        <li><a href="fichiers/07-assistant-critique.md" download><b>07</b> · Le Critique</a><span>prompt système</span></li>
+        <li><a href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener"><b>Code source</b> sur GitHub</a><span>dépôt public</span></li>
+      </ul>
+    </div></article>
+
+    <article class="doc-partie" id="d-equipe"><span class="num-d">08</span><div>
+      <h3>Équipe, contenus générés et licences</h3>
+      <p><b>Charlotte et Elisa</b> : recherches et mise en page de la recherche. <b>Stan</b> : conception et développement de l'outil, tests de LM Studio.<br>L3 Design, Université Bordeaux Montaigne · workshop « Designers du nouveau monde industriel », 10–17 décembre 2026, avec <b>Anthony Ferretti</b>.</p>
+      <p><b>Contenus générés.</b> Le code du site et les premiers jets de cette documentation ont été générés avec <b>Claude</b> (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions d'images et les réponses des assistants sont générées par <b>Qwen3-VL-8B-Instruct (Q4_K_M)</b> dans LM Studio ; températures : Cartographe 0,2, Critique 0,3, Archiviste 0,6, Contradicteur 0,7 ; analyse d'image 0,1 (top_p 0,8). Aucune image n'est générée.</p>
+      <p><b>Licences.</b> Documentation et fichiers : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Code du site : GPL-3.0 (licence libre).</p>
+    </div></article>
+
+    </div>
   </div>
 </section>
+
+<dialog class="loupe" id="loupe"><img alt=""><button class="btn mini" onclick="this.closest('dialog').close()">Fermer</button></dialog>
 
 <!-- RÉGLAGES -->
 <section id="reglages" hidden>
@@ -2022,13 +2207,13 @@ function aller(id){
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== id; s.classList.remove("entree"); });
   const sec = $("#" + id); void sec.offsetWidth; sec.classList.add("entree"); placerIndicateur();
   window.scrollTo({top:0}); if (typeof majDefilement === "function") majDefilement();
-  ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }}[id] || (() => {}))();
+  ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }, demarche:preparerCaptures}[id] || (() => {}))();
   requestAnimationFrame(() => document.querySelectorAll(`#${id} .champ textarea`).forEach(ajusterHauteur));
   animerTitre(sec.querySelector(".tete h2, h1"));
   revelerPage(sec);
 }
 /* Les blocs d'une page apparaissent quand on les atteint en défilant (une seule fois par visite de la page) */
-const REVELE = ".tete p, .une-texte .chapo, .une-texte .actions, .une-texte .etat-ligne, .parcours-accueil h2, .parcours-accueil .chapo-petit, .lignes > li, .bloc-form, .panneau, .lien-duels, .sous, .famille-aide, .duel-question, .tete-moi, .jauge-moi";
+const REVELE = ".doc-partie, .note-c, .tete p, .une-texte .chapo, .une-texte .actions, .une-texte .etat-ligne, .parcours-accueil h2, .parcours-accueil .chapo-petit, .lignes > li, .bloc-form, .panneau, .lien-duels, .sous, .famille-aide, .duel-question, .tete-moi, .jauge-moi";
 let observateurRevele = null;
 function revelerPage(sec){
   if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
@@ -3230,6 +3415,19 @@ function ouvrirBilan(){
   if (!w) return toast("Autorisez les fenêtres pour ce site, puis réessayez");
   w.document.open(); w.document.write(html); w.document.close();
 }
+
+/* ===== Captures de la documentation : l'image si elle existe, sinon un emplacement « à venir » ===== */
+function preparerCaptures(){
+  document.querySelectorAll(".capture[data-src]").forEach(f => {
+    if (f.dataset.pret) return; f.dataset.pret = "1";
+    const img = new Image(); img.alt = f.querySelector("figcaption")?.textContent || ""; img.decoding = "async";
+    img.onload = () => { f.prepend(img); img.addEventListener("click", () => { const d = $("#loupe"); d.querySelector("img").src = img.src; d.showModal(); }); };
+    img.onerror = () => f.prepend(el("div", {class:"capture-vide", text:"Capture à venir · " + f.dataset.src.split("/").pop()}));
+    img.src = f.dataset.src;
+  });
+}
+document.querySelectorAll(".doc-sommaire a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"}); }));
+$("#loupe").addEventListener("click", e => { if (e.target.id === "loupe") e.target.close(); });
 
 /* ===== Événements ===== */
 document.querySelectorAll("[data-onglet]").forEach(b => b.addEventListener("click", () => aller(b.dataset.onglet)));

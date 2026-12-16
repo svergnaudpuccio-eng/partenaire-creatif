@@ -22,3 +22,11 @@ Référence : Anthony Masure, *Design sous artifice : la création au risque du 
 
 - Code (`index.html`) : GNU GPL v3.0, voir `LICENSE`.
 - Documentation (ce README, tutoriels, captures) : Creative Commons BY-SA 4.0.
+
+## Documentation et fichiers
+
+La documentation complète (situation, pas-à-pas, méthode sans le site, carnet de recherche, services, analyse critique) est dans l'onglet **Démarche** du site.
+
+Le dossier [`fichiers/`](fichiers/) contient tout pour reproduire la méthode **sans le site**, avec LM Studio seul : consigne d'analyse d'image, modèle de fiche, modèle « Moi et mes goûts », prompts des quatre assistants, guide complet.
+
+**Contenus générés :** le code du site et les premiers jets de la documentation ont été générés avec Claude (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions et réponses sont générées par Qwen3-VL-8B-Instruct (Q4_K_M) dans LM Studio. Aucune image n'est générée.
