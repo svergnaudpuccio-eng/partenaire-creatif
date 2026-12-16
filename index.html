@@ -1251,6 +1251,94 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
   .etape-entete{margin:0 0 12px}
 }
 .saisie textarea{max-height:min(320px,38vh)}
+
+/* ===== Mes fiches ===== */
+.fx-effet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px;padding:18px 0;margin:0 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fx-effet small{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.fx-effet > div > div{display:flex;flex-wrap:wrap;gap:6px}
+.fx-puce{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.fx-puce.neuf{background:var(--ink);color:var(--bg);animation:pop .45s var(--doux) both}
+.fx-vide{color:var(--muted)}
+.fx-n{text-align:right}.fx-n b{font-size:28px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fx-barre{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 12px}
+.fx-filtres{display:flex;gap:16px;flex-wrap:wrap}
+.fx-filtres button{all:unset;cursor:pointer;font-size:14px;color:var(--muted);padding:4px 0;border-bottom:1px solid transparent}
+.fx-filtres button small{margin-left:5px;font-size:12px;opacity:.7}
+.fx-filtres button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.fx-sans{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0;cursor:pointer}
+.fx-sans input{accent-color:var(--ink)}
+.fx-table{overflow-x:auto;border:1px solid var(--line);border-radius:calc(var(--r) + 4px);margin-bottom:90px}
+.fx-ligne{display:grid;grid-template-columns:330px minmax(220px,1.6fr) repeat(8,minmax(136px,1fr));min-width:1640px;border-top:1px solid var(--line);align-items:center;transition:background-color .2s,opacity .2s}
+.fx-ligne:first-child{border-top:0}
+.fx-ligne > div{padding:8px 8px;min-width:0}
+.fx-ligne.fx-entete{position:sticky;top:0;z-index:2;background:var(--bg);font-size:12px;color:var(--muted)}
+.fx-ligne.fx-entete > div{padding:12px 8px}
+.fx-tete{position:sticky;left:0;z-index:1;background:var(--bg);display:flex;align-items:center;gap:10px;align-self:stretch;border-right:1px solid var(--line)}
+.fx-tete input{accent-color:var(--ink);flex:none}
+.fx-vign{all:unset;cursor:zoom-in;flex:none;width:44px;height:44px;border-radius:6px;overflow:hidden;background:var(--surface);outline:1px solid var(--line)}
+.fx-vign img{width:100%;height:100%;object-fit:cover;display:block}
+.fx-nom{min-width:0;display:flex;flex-direction:column;gap:2px}
+.fx-nom b{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-ligne select,.fx-ligne textarea{width:100%;font:inherit;font-size:13px;border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 6px;color:var(--ink);min-height:0}
+.fx-ligne select:hover,.fx-ligne textarea:hover{border-color:var(--line)}
+.fx-ligne select:focus,.fx-ligne textarea:focus{border-color:var(--ink);background:var(--bg);outline:none}
+.fx-cat{font-size:12px !important;color:var(--muted) !important;padding:2px 4px !important;margin-left:-4px}
+.fx-ligne textarea{resize:none;line-height:1.4;max-height:120px}
+.fx-c{position:relative}
+.fx-c.touche::after{content:"";position:absolute;top:10px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.fx-c.flash select{animation:net .5s var(--doux)}
+.fx-cpt{display:flex;align-items:center;gap:6px}
+.fx-bascule{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.fx-interr{width:30px;height:18px;border-radius:999px;background:var(--line);position:relative;transition:background-color .2s}
+.fx-interr::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:transform .25s var(--doux)}
+.fx-bascule[aria-pressed="true"] .fx-interr{background:var(--ink)}
+.fx-bascule[aria-pressed="true"] .fx-interr::after{transform:translateX(12px)}
+.fx-poids{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:3px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.fx-poids[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fx-ligne.exclue > div:not(.fx-tete):not(.fx-cpt),.fx-ligne.exclue .fx-vign{opacity:.35}
+.fx-ligne.choisie,.fx-ligne.choisie .fx-tete{background:var(--surface)}
+.fx-lot{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;max-width:calc(100vw - 32px)}
+.fx-lot[hidden]{display:none}
+.fx-lot-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:var(--bg);padding:10px 14px 10px 18px;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.22);animation:net .35s var(--doux) both;font-size:13px}
+.fx-lot-g{display:flex;align-items:center;gap:6px}
+.fx-lot select{font:inherit;font-size:13px;background:color-mix(in srgb, var(--bg) 14%, var(--ink));color:var(--bg);border:0;border-radius:8px;padding:6px 8px;min-height:0;width:auto}
+.fx-lot .btn.mini{background:color-mix(in srgb, var(--bg) 14%, var(--ink));color:var(--bg)}
+.fx-lot .btn.mini.plein{background:var(--bg);color:var(--ink)}
+.fx-lot .lien-mini{color:color-mix(in srgb, var(--bg) 70%, var(--ink))}
+@media (max-width:760px){
+  .fx-effet{grid-template-columns:1fr 1fr}.fx-n{grid-column:1/-1;text-align:left}
+  .fx-table{border:0;overflow:visible}
+  .fx-entete{display:none !important}
+  .fx-ligne{display:grid;grid-template-columns:1fr 1fr;min-width:0;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px}
+  .fx-ligne:first-child{border-top:1px solid var(--line)}
+  .fx-tete{grid-column:1/-1;position:static;border-right:0;border-bottom:1px solid var(--line);padding-bottom:10px !important}
+  .fx-c::before{content:attr(data-nom);display:block;font-size:11px;color:var(--muted);padding:0 6px}
+  .fx-pq,.fx-cpt{grid-column:1/-1}
+}
+
+.fx-ligne select{padding:6px 22px 6px 6px !important;background-position:right 4px center !important;background-size:13px 13px !important;text-overflow:ellipsis}
+.fx-nom{flex:1}
+.fx-tete .fx-cpt{margin-left:auto;flex:none}
+.fx-cpt-t{margin-left:auto}
+@media (max-width:760px){.fx-tete{flex-wrap:wrap}.fx-cpt-t{display:none}}
+
+/* ===== Mon univers : même colonne à gauche que la Séance ===== */
+#sousUnivers .p-haut,#sousUnivers .p-role{display:none}
+#sousUnivers b{font-weight:inherit}
+@media (min-width:900px){
+  body[data-page="univers"] main{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0 36px;align-items:start}
+  body[data-page="univers"] main > section{grid-column:2;grid-row:1;min-width:0}
+  #sousUnivers{grid-column:1;grid-row:1;position:sticky;top:84px;display:flex;flex-direction:column;gap:2px;margin:6px 0 0;padding:0 18px 0 0;border:0;border-right:1px solid var(--line);overflow:visible;min-height:calc(100vh - 120px);width:auto;flex-wrap:nowrap}
+  #sousUnivers::before{content:"Mon univers";font-size:13px;color:var(--muted);padding:0 12px 10px;letter-spacing:.01em}
+  #sousUnivers button{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:6px;align-items:baseline;width:100%;padding:10px 12px !important;margin:0;border:0 !important;border-radius:10px;text-align:left;color:var(--muted);background:none;transition:background-color .2s,color .2s}
+  #sousUnivers button:hover{background:var(--surface);color:var(--ink)}
+  #sousUnivers button[aria-current="true"]{background:var(--surface);color:var(--ink);box-shadow:none}
+  #sousUnivers .p-haut{display:block;grid-column:1;grid-row:1}
+  #sousUnivers .p-num{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.55}
+  #sousUnivers button[aria-current="true"] .p-num{opacity:1}
+  #sousUnivers b{grid-column:2;grid-row:1;font-size:15px;font-weight:500;color:inherit}
+  #sousUnivers .p-role{display:block;grid-column:2;grid-row:2;font-size:12.5px;margin-top:1px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
@@ -1384,7 +1472,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
 
 <!-- IMAGES -->
 <nav class="sous-onglets" id="sousUnivers" hidden aria-label="Mon univers">
-  <button data-sous="images">Images</button><button data-sous="moi">Moi</button><button data-sous="profil">Profil</button><button data-sous="duels">Duels</button>
+  <button data-sous="images"><span class="p-haut"><i class="p-num">01</i></span><b>Images</b><span class="p-role">Vos références</span></button><button data-sous="fiches"><span class="p-haut"><i class="p-num">02</i></span><b>Fiches</b><span class="p-role">Corriger ce que l'IA a vu</span></button><button data-sous="moi"><span class="p-haut"><i class="p-num">03</i></span><b>Moi</b><span class="p-role">Votre projet, vos goûts</span></button><button data-sous="profil"><span class="p-haut"><i class="p-num">04</i></span><b>Profil</b><span class="p-role">Calculé à partir des fiches</span></button><button data-sous="duels"><span class="p-haut"><i class="p-num">05</i></span><b>Duels</b><span class="p-role">Trancher deux par deux</span></button>
 </nav>
 <section id="images" hidden>
   <div class="tete"><h2>Mes images</h2><p>Quatre familles. L'IA décrit, vous <b>vérifiez</b> et dites <b>pourquoi</b>.</p></div>
@@ -1410,6 +1498,13 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
 </section>
 
 <!-- MOI -->
+<section id="fiches" hidden>
+  <div class="tete"><h2>Mes fiches</h2><p>Tout ce que l'IA a vu, <b>corrigeable case par case</b>. Choisissez ce qui <b>compte</b> et ce qui compte <b>double</b> : le profil se recompte à chaque changement.</p></div>
+  <div class="fx-effet" id="fxEffet" aria-live="polite"></div>
+  <div class="fx-barre"><div class="fx-filtres" id="fxFiltres" role="group" aria-label="Famille"></div><label class="fx-sans"><input type="checkbox" id="fxSans"> Sans « pourquoi » seulement</label></div>
+  <div class="fx-table" id="fxTable"></div>
+  <div class="fx-lot" id="fxLot" hidden></div>
+</section>
 <section id="moi" hidden>
   <div class="tete"><h2>Moi</h2><p>Ce que l'IA doit savoir de vous. <b>Cliquez les mots proposés</b>, puis <b>précisez avec les vôtres</b>.</p></div>
   <div class="progression"><div class="jauge"><i id="moiJauge"></i></div><span id="moiEtat"></span></div>
@@ -1499,7 +1594,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
       <h3><span class="n">1.</span> Prise en main du site</h3>
       <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>La configuration s'ouvre <b>juste après l'animation d'ouverture</b> (plus tard : <b>Accueil → Configuration de l'outil</b>). Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.mp4"><figcaption>Juste après l'ouverture : Tester, choisir le niveau, puis « Accéder au site ».</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description.</p><figure class="capture" data-src="captures/tuto-03-fiche.mp4"><figcaption>Ouvrir une fiche, écrire le pourquoi, signaler une erreur de l'IA.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description. Pour tout reprendre d'un coup, <b>Mon univers → Fiches</b> : chaque caractéristique se corrige dans un tableau, et vous choisissez quelles fiches <b>comptent</b> (ou comptent <b>double</b>) dans le profil.</p><figure class="capture" data-src="captures/tuto-03-fiche.mp4"><figcaption>Ouvrir une fiche, écrire le pourquoi, signaler une erreur de l'IA.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches : la valeur la plus fréquente, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.mp4"><figcaption>Lire le profil et ouvrir le détail du calcul.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 6</span> Trancher en duels</h4><p><b>Mon univers → Duels.</b> Deux images : touchez celle que vous gardez (ou flèches ← →), puis donnez une raison en une phrase. Une dizaine de duels suffit.</p><figure class="capture" data-src="captures/tuto-06-duels.mp4"><figcaption>Choisir une image, puis donner une raison.</figcaption></figure></div>
@@ -1698,7 +1793,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
       </ol>
 
       <h4 class="sous-titre">2.2 Les règles de comptage</h4>
-      <p>Chaque fiche porte une valeur pour 8 caractéristiques (grille, densité, typographie, graisse, système chromatique, matière, tension, médium). Pour chacune, le code compte les valeurs dans vos images <b>J'aime</b> et <b>Je n'aime pas</b>, puis applique ces règles :</p>
+      <p>Chaque fiche porte une valeur pour 8 caractéristiques (grille, densité, typographie, graisse, système chromatique, matière, tension, médium). Pour chacune, le code compte les valeurs dans vos images <b>J'aime</b> et <b>Je n'aime pas</b>, puis applique ces règles. Dans <b>Mon univers → Fiches</b>, vous pouvez retirer une fiche du compte ou la faire <b>compter double</b> : elle pèse alors 2 au lieu de 1.</p>
       <div class="tableau-d"><table>
         <thead><tr><th>Résultat</th><th>Règle exacte</th></tr></thead>
         <tbody>
@@ -1779,27 +1874,27 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
 
     <article class="doc-partie" id="d-carnet"><div>
       <h3><span class="n">6.</span> Carnet de recherche</h3>
-      <p>Vingt essais, dans l'ordre où nous les avons faits : nos doutes, nos galères et ce que nous en avons retenu. Pour chaque test, l'<b>outil et les réglages</b> sont notés en petit, et la <b>décision</b> est en fin d'entrée.</p>
+      <p>Vingt étapes, dans l'ordre où nous les avons vécues : nos doutes, nos galères et ce que nous en avons retenu. Quand on a testé un outil, l'<b>outil et les réglages</b> sont notés en petit, et la <b>décision</b> est en fin d'étape.</p>
       <div class="carnet">
 
-        <h4 class="jour">Jeudi 10 décembre · cadrage</h4>
+        <h4 class="jour">Jeudi 10 décembre : on cadre le projet</h4>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 01</span> Un double, ou un partenaire ?</h5>
+          <h5><span class="n">Étape 01</span> Un double, ou un partenaire ?</h5>
           <p>Notre première idée s'appelait le « double créatif » : une IA à qui l'on donne ses goûts, ses couleurs, ses typographies et ses références, pour qu'elle propose des idées dans notre univers. En la formulant, un malaise est apparu : un double <i>imite</i>. Il finit par faire à notre place, et c'est précisément ce que l'on craint.</p>
           <p class="retenu"><b>Décision :</b> Le projet devient le <b>Partenaire Créatif</b> : il ne produit aucune image, il nous aide à mettre en question nos propres choix.</p>
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 02</span> Lire la liste d'outils avec la règle du workshop</h5>
+          <h5><span class="n">Étape 02</span> Lire la liste d'outils avec la règle du workshop</h5>
           <p>La consigne interdit d'envoyer des documents personnels à un service d'IA. Or nos références, nos travaux et nos goûts <i>sont</i> des documents personnels. Ce point a orienté tous nos tests : chercher d'abord ce qui tourne en local, et qui sait regarder une image.</p>
           <p class="retenu"><b>Décision :</b> Deux critères pour la suite : <b>local</b> et <b>capable de voir</b>.</p>
         </div></article>
 
-        <h4 class="jour">Du 11 au 14 décembre · tests d'outils</h4>
+        <h4 class="jour">Du 11 au 14 décembre : on teste des outils</h4>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 03</span> Ollama et AnythingLLM, sur Mac</h5>
+          <h5><span class="n">Étape 03</span> Ollama et AnythingLLM, sur Mac</h5>
           <p class="meta">Ollama · AnythingLLM · Mac</p>
           <p>Premier essai : un modèle local avec Ollama, et AnythingLLM pour lui donner nos documents. L'installation se fait, la conversation fonctionne.</p>
           <p class="a-completer">À compléter : ce qui a bloqué sur Mac (vitesse, mémoire, images ?).</p>
@@ -1808,7 +1903,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 04</span> La tentation du « semi-LLM »</h5>
+          <h5><span class="n">Étape 04</span> La tentation du « semi-LLM »</h5>
           <p class="meta">modèle local + Gemini en ligne</p>
           <p>Pour gagner en puissance, nous avons imaginé un montage hybride : le modèle local pour les documents sensibles, Gemini en ligne pour le reste. Sur le papier, le meilleur des deux.</p>
           <p>En pratique, la frontière entre « sensible » et « pas sensible » est floue : une référence aimée dit déjà beaucoup de nous. Et le montage dépend d'un compte et d'un service que nous ne maîtrisons pas.</p>
@@ -1816,14 +1911,14 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 05</span> Claude, assistant de conception</h5>
+          <h5><span class="n">Étape 05</span> Claude, assistant de conception</h5>
           <p class="meta">Claude (Anthropic) · en ligne · aucune image ni donnée personnelle envoyée</p>
           <p>Nous avons utilisé Claude pour comprendre les outils, écrire les tutoriels, puis coder le site. Deux limites sont vite apparues : le quota de messages, qui coupe le travail au milieu, et le fait de dépendre d'un service en ligne pour un outil qui veut justement s'en passer.</p>
           <p class="retenu"><b>Décision :</b> Claude sert à <b>fabriquer l'outil</b> (axe 1), jamais à traiter nos images ou nos goûts. L'outil, lui, tourne sans lui.</p>
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 06</span> LM Studio, sur un PC avec carte graphique</h5>
+          <h5><span class="n">Étape 06</span> LM Studio, sur un PC avec carte graphique</h5>
           <p class="meta">LM Studio · Windows · NVIDIA RTX 4070 Super, 12 Go</p>
           <p>Nous passons sur un PC Windows équipé d'une carte graphique de 12 Go, avec LM Studio : gratuit, une interface claire, un réglage du contexte, et surtout un serveur local auquel d'autres programmes peuvent parler.</p>
           <p class="retenu"><b>Décision :</b> LM Studio devient notre base de travail.</p>
@@ -1831,17 +1926,17 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 07</span> Trouver un modèle qui voit les images</h5>
+          <h5><span class="n">Étape 07</span> Trouver un modèle qui voit les images</h5>
           <p class="meta">Qwen3-VL-8B-Instruct · quantification Q4_K_M · environ 5 Go</p>
           <p>Un modèle de texte seul ne peut pas décrire une affiche : il faut un modèle « vision ». Il doit aussi tenir dans 12 Go avec assez de place pour la conversation. Qwen3-VL-8B, compressé en Q4_K_M, coche les deux cases.</p>
           <p class="retenu"><b>Décision :</b> Un modèle ouvert (licence Apache 2.0), qui voit, et qui tourne chez nous.</p>
           <figure class="capture" data-src="captures/carnet-03-modele.png"><figcaption>Le modèle choisi dans LM Studio.</figcaption></figure>
         </div></article>
 
-        <h4 class="jour">Mardi 15 décembre · brief et protocole</h4>
+        <h4 class="jour">Mardi 15 décembre : on écrit le brief et le protocole</h4>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 08</span> Quatre conversations, quatre rôles</h5>
+          <h5><span class="n">Étape 08</span> Quatre conversations, quatre rôles</h5>
           <p class="meta">LM Studio · 4 discussions · Cartographe, Éclaireur, Critique, Contradicteur</p>
           <p>Un seul assistant qui fait tout donne des réponses molles et complaisantes. Nous avons ouvert quatre conversations dans LM Studio, chacune avec sa consigne : faire le point, proposer des pistes, critiquer un essai, contredire une décision.</p>
           <p>L'Éclaireur est ensuite devenu l'<b>Archiviste</b> : son vrai travail est de fouiller nos références, pas d'aller ailleurs.</p>
@@ -1850,7 +1945,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 09</span> Les premières réponses de l'Archiviste</h5>
+          <h5><span class="n">Étape 09</span> Les premières réponses de l'Archiviste</h5>
           <p class="meta">Qwen3-VL-8B · température 0,6</p>
           <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté au « hors champ »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
           <p class="retenu"><b>Décision :</b> Les pistes deviennent vérifiables : on sait d'où elles viennent.</p>
@@ -1859,7 +1954,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 10</span> Décrire une image sans l'admirer</h5>
+          <h5><span class="n">Étape 10</span> Décrire une image sans l'admirer</h5>
           <p class="meta">consigne d'analyse · température 0,1 · réponse en JSON</p>
           <p>Laissé libre, le modèle décrit une image avec des adjectifs flatteurs. Nous avons construit une <b>fiche</b> : huit caractéristiques à choix fermés (grille, densité, typographie, graisse, couleur, matière, tension…), la part de vide, le point focal, trois phrases factuelles. Nous avons ajouté l'axe « <b>Tension visuelle</b> », qui manquait pour parler de composition.</p>
           <p class="retenu"><b>Décision :</b> Une fiche qu'on peut <b>vérifier et corriger</b>, et comparer d'une image à l'autre.</p>
@@ -1867,15 +1962,15 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 11</span> L'ordre de la séance</h5>
+          <h5><span class="n">Étape 11</span> L'ordre de la séance</h5>
           <p>Dans quel ordre appeler les assistants ? Nous avons fixé : <b>Profil → Pistes → Décision → Fabrication sans IA → Critique → Bilan</b>. L'étape de fabrication reste volontairement humaine : c'est là que le geste de design se joue.</p>
           <p class="retenu"><b>Décision :</b> Six étapes, une seule sans IA, et c'est la plus importante.</p>
         </div></article>
 
-        <h4 class="jour">Mercredi 16 décembre · expérimentation</h4>
+        <h4 class="jour">Mercredi 16 décembre : on expérimente</h4>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 12</span> « HTTP 400 »</h5>
+          <h5><span class="n">Étape 12</span> « HTTP 400 »</h5>
           <p class="meta">serveur LM Studio · format de réponse JSON imposé</p>
           <p>Les premières analyses par le serveur échouaient avec une erreur 400 : le serveur refusait la forme de notre demande, en particulier le format de réponse strict (JSON) que nous imposions.</p>
           <p class="retenu"><b>Décision :</b> Un format de secours : si le format strict est refusé, on redemande en texte simple, puis on lit le JSON.</p>
@@ -1883,7 +1978,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 13</span> « Channel Error »</h5>
+          <h5><span class="n">Étape 13</span> « Channel Error »</h5>
           <p class="meta">grandes images · contexte trop long</p>
           <p>Deuxième mur : une « Channel Error » sans explication. Nous avons compris qu'elle venait de la mémoire : des images envoyées en pleine taille et un contexte trop long pour la carte.</p>
           <p class="retenu"><b>Décision :</b> Les images sont réduites avant l'envoi, et les erreurs sont traduites en français avec la marche à suivre. Puis enfin : « c'est bon, ça marche ».</p>
@@ -1891,50 +1986,50 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 14</span> Montrer ses choix, pas seulement les dire</h5>
+          <h5><span class="n">Étape 14</span> Montrer ses choix, pas seulement les dire</h5>
           <p>Nos goûts écrits ne suffisaient pas : on aime parfois des choses contradictoires. Nous avons ajouté les <b>duels</b> (deux images, un choix, une raison) et la possibilité de joindre une image de son essai à l'étape Critique.</p>
           <p class="retenu"><b>Décision :</b> L'IA apprend ce que l'on choisit quand il faut trancher.</p>
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 15</span> Du tutoriel à l'outil</h5>
+          <h5><span class="n">Étape 15</span> Du tutoriel à l'outil</h5>
           <p class="meta">une page HTML · stockage dans le navigateur · GitHub Pages</p>
           <p>À la main, la méthode demande de copier-coller fiches et consignes d'une conversation à l'autre : long, et source d'erreurs. Nous avons d'abord écrit un tutoriel très détaillé, puis décidé d'en faire un site d'une seule page qui parle directement à LM Studio et garde tout dans le navigateur.</p>
           <p class="retenu"><b>Décision :</b> La méthode reste reproductible avec les consignes fournies (fichiers 00 à 07) ; le site la rend simplement plus rapide.</p>
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 16</span> Une analyse qui ne s'arrête plus</h5>
+          <h5><span class="n">Étape 16</span> Une analyse qui ne s'arrête plus</h5>
           <p>Une analyse d'image a tourné beaucoup trop longtemps, en consommant des tokens, sans qu'on sache comment l'arrêter.</p>
           <p class="retenu"><b>Décision :</b> Un bouton pour arrêter, une barre de progression en direct, et un nombre d'images limité selon la mémoire du modèle et le matériel (20 par famille au maximum).</p>
           <figure class="capture" data-src="captures/carnet-09-analyse.png"><figcaption>L'analyse bloquée.</figcaption></figure>
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 17</span> « LM Studio ne répond pas »</h5>
+          <h5><span class="n">Étape 17</span> « LM Studio ne répond pas »</h5>
           <p>Le site affichait que LM Studio ne répondait pas, alors qu'il était ouvert. Il fallait démarrer le serveur et <b>cocher CORS</b>, sinon le navigateur bloque la connexion.</p>
           <p class="retenu"><b>Décision :</b> Le site surveille LM Studio en continu, détecte seul le modèle chargé et dit quoi faire, étape par étape.</p>
           <figure class="capture" data-src="captures/carnet-10-cors.png"><figcaption>L'option CORS dans LM Studio.</figcaption></figure>
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 18</span> Que les assistants se parlent, mais par nous</h5>
+          <h5><span class="n">Étape 18</span> Que les assistants se parlent, mais par nous</h5>
           <p>Au début, chaque assistant ignorait ce que disait le précédent. Fallait-il tout transmettre automatiquement ? Non : ce serait laisser la machine choisir ce qui compte.</p>
           <p class="retenu"><b>Décision :</b> Sous chaque réponse, un lien « Envoyer à l'étape suivante » : c'est nous qui choisissons ce qui passe.</p>
         </div></article>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 19</span> Une interface qui ne fait pas « IA »</h5>
+          <h5><span class="n">Étape 19</span> Une interface qui ne fait pas « IA »</h5>
           <p>Les premières versions ressemblaient à toutes les interfaces d'IA : des cartes, des icônes, des dégradés. Nous les avons retirées une à une : du noir et blanc, beaucoup d'air, des numéros plutôt que des pictogrammes, une page par étape, une ouverture qui pose la question avant de montrer l'outil.</p>
           <p class="retenu"><b>Décision :</b> Un outil qui ressemble à un carnet de designer plutôt qu'à un assistant.</p>
           <figure class="capture" data-src="captures/carnet-11-site-avant.png"><figcaption>Une première version du site.</figcaption></figure>
           <figure class="capture" data-src="captures/carnet-12-site-apres.png"><figcaption>La version finale.</figcaption></figure>
         </div></article>
 
-        <h4 class="jour">Jeudi 17 décembre · ce que l'on retient</h4>
+        <h4 class="jour">Jeudi 17 décembre : ce qu'on retient</h4>
 
         <article class="essai"><div>
-          <h5><span class="n">Essai 20</span> Questions ouvertes</h5>
+          <h5><span class="n">Étape 20</span> Questions ouvertes</h5>
           <p>Le profil calculé reflète-t-il notre patte, ou seulement les images que nous avons choisi de montrer ? Un modèle de 8 milliards de paramètres voit-il assez finement une trame ou un grain ? Et un outil codé avec une IA peut-il défendre une pratique sans IA ?</p>
           <p class="retenu"><b>Pour la discussion :</b> Nous n'avons pas de réponse définitive : c'est ce que nous souhaitons discuter.</p>
         </div></article>
@@ -2783,7 +2878,7 @@ function formatRefuse(f){
   return FORMATS_AIDE[ext] || `le format .${ext} n'est pas accepté.`;
 }
 function ajusterHauteur(t){ t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
-const UNIVERS = ["images", "moi", "profil", "duels"];
+const UNIVERS = ["images", "fiches", "moi", "profil", "duels"];
 function aller(id){
   if (id === "univers") { let d = "images"; try { d = localStorage.getItem("pc-univers") || d; } catch (e) {} id = UNIVERS.includes(d) ? d : "images"; }
   const onglet = UNIVERS.includes(id) ? "univers" : id;
@@ -2796,7 +2891,7 @@ function aller(id){
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== id; s.classList.remove("entree"); });
   const sec = $("#" + id); void sec.offsetWidth; sec.classList.add("entree"); placerIndicateur();
   window.scrollTo({top:0}); if (typeof majDefilement === "function") majDefilement();
-  ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }, demarche:() => { preparerCaptures(); requestAnimationFrame(majSommaire); }, tuto:() => { preparerCaptures(); requestAnimationFrame(majSommaire); }}[id] || (() => {}))();
+  ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, fiches:() => { fx.avant = null; dessinerFiches(); }, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }, demarche:() => { preparerCaptures(); requestAnimationFrame(majSommaire); }, tuto:() => { preparerCaptures(); requestAnimationFrame(majSommaire); }}[id] || (() => {}))();
   requestAnimationFrame(() => document.querySelectorAll(`#${id} .champ textarea`).forEach(ajusterHauteur));
   animerTitre(sec.querySelector(".tete h2, h1"));
   revelerPage(sec);
@@ -3250,7 +3345,7 @@ function dessinerImages(){
   if ($("#images").hidden && !$("#accueil").hidden) { dessinerAccueil(); return; }
   dessinerFamilles();
   const fiches = etat.projet.fiches.filter(f => f.cat === etat.cat);
-  const badge = f => ({attente:["en attente",""], pause:["en pause",""], analyse:["description…",""], erreur:["erreur","erreur"], fait: f.pourquoi ? null : ["pourquoi ?",""]})[f.statut];
+  const badge = f => f.statut === "fait" && f.exclu ? ["non comptée",""] : ({attente:["en attente",""], pause:["en pause",""], analyse:["description…",""], erreur:["erreur","erreur"], fait: f.pourquoi ? null : ["pourquoi ?",""]})[f.statut];
   const vue = etat.projet.style.vue || "images";
   $("#vueGrille").replaceChildren(...[["images","Images"],["analyse","Avec l'analyse"]].map(([k, t]) => el("button", {"aria-pressed":String(vue === k), text:t, onclick:() => { etat.projet.style.vue = k; sauver(); const g = $("#grille"); dessinerImages(); g.classList.remove("anime"); void g.offsetWidth; g.classList.add("anime"); setTimeout(() => g.classList.remove("anime"), 1200); }})));
   $("#vueGrille").hidden = !fiches.length;
@@ -3305,14 +3400,98 @@ function enregistrerFiche(){
   const vi = parseInt(v("#c_vide"), 10); f.vide = Number.isFinite(vi) ? Math.max(0, Math.min(100, vi)) : null;
   f.description = v("#c_desc"); f.point_focal = v("#c_point"); f.couleurs = v("#c_couleurs"); f.mots_cles = v("#c_mots"); f.texte_lisible = v("#c_texte");
   f.note = $("#c_note").value; f.axe1 = $("#c_axe1").value; f.axe2 = $("#c_axe2").value; f.tags = v("#c_tags"); f.changerais = v("#c_chg"); f.source = v("#f_source"); f.tendance = v("#c_tendance"); f.tendance_indices = v("#c_tind");
-  sauver(); dessinerImages(); fermerDialogue(); toast("Fiche enregistrée");
+  sauver(); dessinerImages(); if (!$("#fiches").hidden) dessinerFiches(); fermerDialogue(); toast("Fiche enregistrée");
 }
+
+
+/* ===== Mes fiches : tout corriger, choisir ce qui compte ===== */
+const fx = {cat:"tout", sel:new Set(), avant:null};
+function resumeProfil(){ const d = donneesProfil(); return {sig:d.sig.map(x => x.v), evi:d.evi.map(x => x.v), dom:Object.values(d.dominant), n:d.fiches.length}; }
+function majEffet(){
+  const z = $("#fxEffet"); if (!z) return;
+  const r = resumeProfil(), a = fx.avant || r;
+  const puces = (l, ancien) => l.length ? l.map(v => el("span", {class:"fx-puce" + (ancien.includes(v) ? "" : " neuf"), text:v})) : [el("span", {class:"fx-vide", text:"—"})];
+  z.replaceChildren(
+    el("div", {}, el("small", {text:"Votre signature"}), el("div", {}, puces(r.sig, a.sig))),
+    el("div", {}, el("small", {text:"Ce que vous évitez"}), el("div", {}, puces(r.evi, a.evi))),
+    el("div", {class:"fx-n"}, el("small", {text:"Fiches comptées"}), el("b", {text:String(r.n)})));
+}
+function fichesVisibles(){
+  return etat.projet.fiches.filter(f => f.statut === "fait" && (fx.cat === "tout" || f.cat === fx.cat) && (!$("#fxSans").checked || !f.pourquoi));
+}
+function changerFiche(f, k, v){
+  if (k === "pourquoi") f.pourquoi = v;
+  else if (k === "exclu") f.exclu = v;
+  else if (k === "poids") f.poids = v;
+  else if (k === "cat") f.cat = v;
+  else { if (v) f.valeurs[k] = v; else delete f.valeurs[k]; (f.touche ||= {})[k] = true; }
+  sauver(); majEffet();
+}
+function ligneFiche(f){
+  const sel = el("input", {type:"checkbox", "aria-label":"Sélectionner " + f.nom}); sel.checked = fx.sel.has(f.id);
+  sel.addEventListener("change", () => { sel.checked ? fx.sel.add(f.id) : fx.sel.delete(f.id); ligne.classList.toggle("choisie", sel.checked); majLot(); });
+  const cat = el("select", {class:"fx-cat", "aria-label":"Famille"}, Object.keys(CATS).map(k => { const o = el("option", {value:k, text:nomCat(k)}); o.selected = k === f.cat; return o; }));
+  cat.addEventListener("change", () => changerFiche(f, "cat", cat.value));
+  const cases = CARAC.map(c => {
+    const s = el("select", {"aria-label":c.nom + " · " + f.nom}, el("option", {value:"", text:"—"}), c.valeurs.map(v => { const o = el("option", {value:v, text:v}); o.selected = f.valeurs[c.cle] === v; return o; }));
+    const td = el("div", {class:"fx-c" + (f.touche?.[c.cle] ? " touche" : ""), "data-nom":c.nom, title:f.touche?.[c.cle] ? "Corrigé par vous" : "Vu par l'IA"}, s);
+    s.addEventListener("change", () => { changerFiche(f, c.cle, s.value); td.classList.add("touche"); td.title = "Corrigé par vous"; td.classList.remove("flash"); void td.offsetWidth; td.classList.add("flash"); });
+    return td;
+  });
+  const pq = el("textarea", {rows:"1", placeholder:"pourquoi ?", "aria-label":"Pourquoi · " + f.nom}); pq.value = f.pourquoi || "";
+  pq.addEventListener("input", () => ajusterHauteur(pq)); pq.addEventListener("change", () => changerFiche(f, "pourquoi", pq.value.trim()));
+  const compte = el("button", {type:"button", class:"fx-bascule", "aria-pressed":String(!f.exclu), title:"Compter cette fiche dans le profil"},
+    el("span", {class:"fx-interr"}), el("span", {class:"fx-lbl", text:f.exclu ? "Non" : "Oui"}));
+  compte.addEventListener("click", () => { const on = compte.getAttribute("aria-pressed") !== "true"; compte.setAttribute("aria-pressed", String(on)); compte.lastChild.textContent = on ? "Oui" : "Non"; ligne.classList.toggle("exclue", !on); changerFiche(f, "exclu", !on); });
+  const poids = el("button", {type:"button", class:"fx-poids", "aria-pressed":String(f.poids === 2), title:"Compter cette fiche double", text:"×2"});
+  poids.addEventListener("click", () => { const on = poids.getAttribute("aria-pressed") !== "true"; poids.setAttribute("aria-pressed", String(on)); changerFiche(f, "poids", on ? 2 : 1); });
+  const ligne = el("div", {class:"fx-ligne" + (f.exclu ? " exclue" : "") + (fx.sel.has(f.id) ? " choisie" : ""), role:"row"},
+    el("div", {class:"fx-tete"}, sel,
+      el("button", {type:"button", class:"fx-vign", title:"Ouvrir la fiche complète", onclick:() => ouvrirFiche(f.id)}, el("img", {src:f.vignette, alt:""})),
+      el("div", {class:"fx-nom"}, el("b", {text:f.nom}), cat), el("div", {class:"fx-cpt"}, compte, poids)),
+    el("div", {class:"fx-pq"}, pq), ...cases);
+  requestAnimationFrame(() => ajusterHauteur(pq));
+  return ligne;
+}
+function majLot(){
+  const z = $("#fxLot"), n = fx.sel.size; z.hidden = !n; if (!n) return;
+  const car = el("select", {"aria-label":"Caractéristique"}, CARAC.map(c => el("option", {value:c.cle, text:c.nom})));
+  const val = el("select", {"aria-label":"Valeur"});
+  const remplirVal = () => val.replaceChildren(el("option", {value:"", text:"— (vider)"}), ...CARAC.find(c => c.cle === car.value).valeurs.map(v => el("option", {value:v, text:v})));
+  car.addEventListener("change", remplirVal); remplirVal(); val.selectedIndex = 1;
+  const lot = fn => { etat.projet.fiches.filter(f => fx.sel.has(f.id)).forEach(fn); sauver(); dessinerFiches(); };
+  z.replaceChildren(el("div", {class:"fx-lot-in"},
+    el("b", {text:`${n} fiche${n > 1 ? "s" : ""}`}),
+    el("span", {class:"fx-lot-g"}, car, el("span", {text:"→"}), val,
+      el("button", {class:"btn mini plein", type:"button", text:"Appliquer", onclick:() => lot(f => { if (val.value) f.valeurs[car.value] = val.value; else delete f.valeurs[car.value]; (f.touche ||= {})[car.value] = true; })})),
+    el("span", {class:"fx-lot-g"},
+      el("button", {class:"btn mini", type:"button", text:"Compter", onclick:() => lot(f => f.exclu = false)}),
+      el("button", {class:"btn mini", type:"button", text:"Ne pas compter", onclick:() => lot(f => f.exclu = true)}),
+      el("button", {class:"btn mini", type:"button", text:"×2", title:"Compter double", onclick:() => lot(f => f.poids = 2)}),
+      el("button", {class:"btn mini", type:"button", text:"×1", title:"Compter normalement", onclick:() => lot(f => f.poids = 1)})),
+    el("button", {class:"lien-mini", type:"button", text:"Désélectionner", onclick:() => { fx.sel.clear(); dessinerFiches(); }})));
+}
+function dessinerFiches(){
+  if (!$("#fxTable")) return;
+  fx.avant ||= resumeProfil();
+  const faites = etat.projet.fiches.filter(f => f.statut === "fait");
+  $("#fxFiltres").replaceChildren(...[["tout", "Toutes"], ...Object.keys(CATS).map(k => [k, nomCat(k)])].map(([k, t]) => el("button", {type:"button", "aria-pressed":String(fx.cat === k), onclick:() => { fx.cat = k; dessinerFiches(); }},
+    t, el("small", {text:String(k === "tout" ? faites.length : faites.filter(f => f.cat === k).length)}))));
+  const l = fichesVisibles();
+  const entete = el("div", {class:"fx-ligne fx-entete", role:"row"},
+    el("div", {class:"fx-tete"}, el("span", {text:"Image"}), el("span", {class:"fx-cpt-t", text:"Compte · double"})), el("div", {class:"fx-pq", text:"Pourquoi"}), ...CARAC.map(c => el("div", {class:"fx-c", text:c.nom})));
+  $("#fxTable").replaceChildren(...(faites.length ? [entete, ...l.map(ligneFiche)] : [el("div", {class:"vide-etat"}, el("p", {text:"Pas encore de fiche décrite. Déposez des images dans **Images**, l'IA les décrit, puis revenez ici pour les affiner."}),
+      el("button", {class:"btn", type:"button", text:"Aller à Images", onclick:() => aller("images")}))]));
+  if (faites.length && !l.length) $("#fxTable").append(el("p", {class:"petit", style:"padding:18px 0", text:"Aucune fiche dans ce filtre."}));
+  majEffet(); majLot();
+}
+$("#fxSans").addEventListener("change", dessinerFiches);
 
 /* ===== Textes envoyés à l'IA ===== */
 const court = (t, n) => t && t.length > n ? t.slice(0, n) + "…" : t;
 function ficheTexte(f, detail){
   if (detail === true) detail = "compact"; if (!detail) detail = "complet";
-  const l = [`=== FICHE : ${f.nom} | AVIS : ${CATS[f.cat].avis} ===`];
+  const l = [`=== FICHE : ${f.nom} | AVIS : ${CATS[f.cat].avis}${f.poids === 2 ? " | IMPORTANCE : FORTE (compte double)" : ""} ===`];
   const ajoute = (n, v) => { if (v !== "" && v != null) l.push(`${n} : ${v}`); };
   if (f.correction) l.push(`CORRECTION DE L'AUTEUR (prioritaire sur la description de l'IA) : ${f.correction}`);
   if (detail === "court") {
@@ -3331,7 +3510,7 @@ function ficheTexte(f, detail){
   return l.join("\n");
 }
 function corpus(cat, detail, max){
-  let l = etat.projet.fiches.filter(f => f.cat === cat && f.statut === "fait");
+  let l = etat.projet.fiches.filter(f => f.cat === cat && f.statut === "fait" && !f.exclu);
   if (max && l.length > max) l = l.slice().sort((a, b) => (b.pourquoi ? 1 : 0) - (a.pourquoi ? 1 : 0)).slice(0, max);
   return l.map(f => ficheTexte(f, detail)).join("\n\n");
 }
@@ -3348,9 +3527,10 @@ function groupe(f){
 const NOMS_G = {aime:"aimées", rejet:"rejetées", hors:"hors champ", travail:"mes créations"};
 const CLE_G = {aime:"aime", rejet:"pasaime", hors:"horschamp", travail:"mestravaux"};
 function donneesProfil(){
-  const fiches = etat.projet.fiches.filter(f => f.statut === "fait");
+  const fiches = etat.projet.fiches.filter(f => f.statut === "fait" && !f.exclu);
   const G = {aime:[], rejet:[], hors:[], travail:[]}; fiches.forEach(f => G[groupe(f)].push(f));
-  const compter = (l, k) => { const c = {}; l.forEach(f => { const v = f.valeurs[k]; if (v) c[v] = (c[v] || 0) + 1; }); return c; };
+  /* une fiche « compte double » pèse 2 dans les comptes ; une fiche « non comptée » n'entre pas du tout */
+  const compter = (l, k) => { const c = {}; l.forEach(f => { const v = f.valeurs[k]; if (v) c[v] = (c[v] || 0) + (f.poids === 2 ? 2 : 1); }); return c; };
   const tri = c => Object.entries(c).sort((a, b) => b[1] - a[1]);
   const somme = c => Object.values(c).reduce((a, b) => a + b, 0);
   const moy = l => { const v = l.map(f => f.vide).filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
