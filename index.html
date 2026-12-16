@@ -581,6 +581,86 @@ main{padding-top:20px}
 #accueil .credits{margin-top:56px}
 @media (min-height:900px){#accueil .hero{padding:28px 0 30px}}
 
+/* ===== Page d'accueil ===== */
+#accueil .hero,#accueil .ensuite,#accueil .etapes{display:none}
+.une{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(16px,4vh,48px) 0 clamp(32px,6vh,72px);min-height:min(72vh,640px)}
+.une.sans-visuel{grid-template-columns:1fr;min-height:0}
+.une h1{font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.04em;margin:0}
+.chapo{font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:var(--muted);margin:22px 0 0;max-width:560px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn.grand{font-size:15px;padding:13px 24px}
+.etat-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:26px 0 0;font-size:14px;color:var(--muted)}
+.etat-ligne span{display:inline-flex;align-items:center;gap:7px}
+.etat-ligne .pastille{width:7px;height:7px}
+.une-visuel{position:relative}
+.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.collage .col:nth-child(2){margin-top:36px}
+.collage .col:nth-child(3){margin-top:14px}
+.collage img,.collage .cadre-vide{display:block;width:100%;border-radius:var(--r);margin:0 0 12px;animation:monte .6s var(--doux) both;animation-delay:calc(var(--i,0) * 70ms)}
+.collage .cadre-vide{background:var(--surface);border:1px dashed var(--line)}
+.collage-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);color:var(--muted);font-size:14px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 20px rgba(0,0,0,.08);white-space:nowrap}
+.une-visuel .couverture{margin:0}
+.une-visuel .couverture img{max-height:560px;border-radius:var(--r)}
+#accueil .config{margin:0 0 72px}
+.parcours-accueil h2{font-size:clamp(26px,3vw,36px);margin:0}
+.chapo-petit{color:var(--muted);margin:8px 0 28px;font-size:16px}
+.lignes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lignes li{border-bottom:1px solid var(--line)}
+.ligne{display:grid;grid-template-columns:56px minmax(0,1fr) auto 28px;gap:20px;align-items:center;width:100%;padding:26px 4px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:padding .3s var(--doux), background .2s}
+.ligne:hover{padding-left:14px;background:color-mix(in srgb, var(--ink) 3%, transparent)}
+.ligne .num{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ligne h3{font-size:clamp(19px,1.6vw,23px);margin:0;font-weight:600}
+.ligne p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.ligne .etat-l{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ligne.fait .etat-l{color:var(--ink)}
+.ligne .fleche{width:20px;height:20px;background:currentColor;-webkit-mask:var(--fleche) center/contain no-repeat;mask:var(--fleche) center/contain no-repeat;transition:transform .3s var(--doux);opacity:.6}
+.ligne:hover .fleche{transform:translateX(5px);opacity:1}
+:root{--fleche:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#accueil .credits{margin-top:96px}
+@media (max-width:900px){.une{grid-template-columns:1fr;min-height:0}.une-visuel{order:-1;max-height:340px;overflow:hidden;border-radius:var(--r)}}
+@media (max-width:640px){.ligne{grid-template-columns:32px minmax(0,1fr) 20px;gap:12px;padding:20px 0}.ligne .etat-l{grid-column:2;grid-row:2}.ligne .fleche{grid-row:1/3;grid-column:3}.ligne:hover{padding-left:0}}
+
+/* ===== Séance plus aérée ===== */
+#seance .tete{margin-bottom:28px}
+.parcours{display:flex;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 48px;border-bottom:1px solid var(--line)}
+.parcours button{flex:1 0 auto;min-width:120px;background:none !important;border-radius:0;padding:14px 18px 16px;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted) !important;transition:color .2s, border-color .3s var(--doux)}
+.parcours button:hover{color:var(--ink) !important}
+.parcours button span{font-size:12px;color:inherit;opacity:.8}
+.parcours button b{font-size:16px;font-weight:500;margin-top:2px}
+.parcours button[aria-current="step"]{color:var(--ink) !important;border-bottom-color:var(--ink)}
+.parcours button[aria-current="step"] span{opacity:.6}
+.espace{grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.role{padding:28px 28px 30px;top:96px}
+.role h3{font-size:26px;margin-bottom:4px}
+.role > p{line-height:1.6}
+.role .quand{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.role details{margin-top:22px}
+.fil{min-height:420px;max-height:68vh;padding:8px 4px 24px}
+.msg{margin-bottom:36px;line-height:1.75}
+.msg .qui{margin-bottom:8px}
+.msg.user{padding:16px 22px}
+.raccourcis{margin:18px 0 16px;gap:10px}
+.saisie{padding:8px;margin-top:4px}
+.journal{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.journal h3{font-size:20px;margin-bottom:6px}
+.journal textarea{min-height:120px;margin-top:8px}
+.fabrique{padding:80px 40px}
+
+/* ===== Animation d'ouverture ===== */
+.intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .55s ease, clip-path .8s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+.intro.part{clip-path:inset(0 0 100% 0);opacity:.6;pointer-events:none}
+.intro.fini{display:none}
+.intro-centre{display:flex;flex-direction:column;align-items:center;gap:22px}
+.intro-nom{margin:0;padding-block:.12em .08em !important;line-height:1.1;font-size:clamp(34px,6vw,72px);font-weight:600;letter-spacing:-.04em;color:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;overflow:hidden;padding:0 16px}
+.intro-nom span{display:inline-block;transform:translateY(105%);animation:lettre .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 35ms + 100ms);white-space:pre}
+@keyframes lettre{to{transform:none}}
+.intro-trait{display:block;width:min(240px,50vw);height:2px;background:var(--line);position:relative;overflow:hidden;border-radius:2px}
+.intro-trait::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;animation:trait .9s cubic-bezier(.6,0,.2,1) .25s forwards}
+@keyframes trait{to{transform:scaleX(1)}}
+body.ouverture main > section:not([hidden]){animation:monte .7s var(--doux) both;animation-delay:.15s}
+body.ouverture .barre{animation:apparait .6s ease both;animation-delay:.1s}
+@media (prefers-reduced-motion: reduce){.intro{display:none}}
+
 body{overflow-x:clip}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -604,6 +684,7 @@ body{overflow-x:clip}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-centre"><p class="intro-nom" id="introNom">Partenaire Créatif</p><span class="intro-trait"></span></div></div>
 <header class="barre">
   <button class="marque" data-aller="accueil"><img id="avatar" alt="" hidden><span id="nomSite">Partenaire Créatif</span></button>
   <nav class="onglets" role="tablist" aria-label="Sections">
@@ -630,7 +711,15 @@ body{overflow-x:clip}
 <main>
 <!-- ACCUEIL -->
 <section id="accueil">
-  <div class="hero"><h1 id="titreAccueil"></h1><p id="phraseAccueil"></p></div>
+  <div class="une" id="une">
+    <div class="une-texte">
+      <h1 id="titreAccueil"></h1>
+      <p class="chapo" id="phraseAccueil"></p>
+      <div class="actions"><button class="btn plein grand" id="ctaPrincipal">Commencer</button><button class="btn grand" id="ctaSecond">Comment ça marche</button></div>
+      <p class="etat-ligne" id="etatLigne"></p>
+    </div>
+    <div class="une-visuel" id="vitrine"></div>
+  </div>
   <details class="config" id="config" open>
     <summary class="config-tete"><span class="config-gauche"><span class="config-titre">Configuration de l'outil</span><span class="config-bascule" aria-hidden="true"><span class="txt-ouvrir">Ouvrir</span><span class="txt-replier">Replier</span><span class="chev"></span></span></span><span class="config-etat" id="configEtat"></span></summary>
     <ol class="cfg-liste">
@@ -686,9 +775,11 @@ body{overflow-x:clip}
       </li>
     </ol>
   </details>
-  <h2 class="ensuite">Ensuite</h2>
-  <div class="etapes" id="etapesAccueil"></div>
-  <div id="vitrine" style="margin-top:56px"></div>
+  <div class="parcours-accueil" id="commentCa">
+    <h2>Comment ça marche</h2>
+    <p class="chapo-petit">Quatre temps, dans l'ordre. Vous gardez la main à chaque étape.</p>
+    <ol class="lignes" id="etapesAccueil"></ol>
+  </div>
   <div class="credits">
     <div class="credits-titre"><span>Le projet</span><h3>Partenaire Créatif</h3></div>
     <dl>
@@ -698,10 +789,6 @@ body{overflow-x:clip}
       <div><dt>Référence</dt><dd>Anthony Masure, <i>Design sous artifice</i>, HEAD – Genève, 2023</dd></div>
     </dl>
   </div>
-  <details class="explication">
-    <summary>Comment ça marche ?</summary>
-    <p>Vous classez des images que vous aimez, que vous rejetez, qui vous intriguent, et vos propres créations. Une IA installée sur votre ordinateur les décrit. Ensuite, quatre assistants vous aident à réfléchir à un projet : ils proposent, contredisent, critiquent, résument. Ils ne créent jamais à votre place, et rien ne quitte votre ordinateur.</p>
-  </details>
 </section>
 
 <!-- IMAGES -->
@@ -1141,7 +1228,7 @@ const POLICES = {
 };
 const ACCENTS = ["auto","#b5532c","#6e1f2e","#1f3a5f","#23483a","#5f6b3a","#c08a2d"];
 const FONDS = [["auto","Automatique"],["clair","#ffffff"],["sombre","#121212"],["#f4f1ea","#f4f1ea"],["#eef0ec","#eef0ec"],["#f6eeee","#f6eeee"]];
-const STYLE_DEFAUT = () => ({nom:"Partenaire Créatif", phrase:"Mon IA locale pour réfléchir à mes images. Elle ne crée jamais à ma place.",
+const STYLE_DEFAUT = () => ({nom:"Partenaire Créatif", phrase:"Votre partenaire est là pour vous épauler au quotidien dans votre développement artistique : des « pages blanches » à longueur de journée, ou la peur de perdre votre patte artistique. Ne vous en faites pas, votre partenaire est là pour répondre à toutes vos inquiétudes. Il ne crée pas à votre place : il vous aide à y voir plus clair.",
   avatar:"", couverture:"mosaique", couvImage:"", police:"systeme", accent:"auto", fond:"auto", arrondi:"doux", col:220, noms:{}});
 const nomCat = c => (etat.projet.style.noms[c] || "").trim() || CATS[c].titre;
 function luminance(hex){
@@ -2370,22 +2457,41 @@ async function copierFil(){
 function dessinerAccueil(){
   const st = etat.projet.style, p = etat.projet;
   $("#titreAccueil").textContent = st.nom || "Partenaire Créatif"; $("#phraseAccueil").textContent = st.phrase;
-  const imgs = p.fiches.filter(f => f.vignette).sort((a, b) => (a.cat === "aime" ? 0 : 1) - (b.cat === "aime" ? 0 : 1)).slice(0, 12);
-  const v = $("#vitrine");
+  /* Visuel : vos images, une image choisie, ou des cadres vides */
+  const imgs = p.fiches.filter(f => f.vignette).sort((a, b) => (a.cat === "aime" ? 0 : 1) - (b.cat === "aime" ? 0 : 1)).slice(0, 9);
+  const v = $("#vitrine"), une = $("#une");
+  une.classList.toggle("sans-visuel", st.couverture === "aucune");
   if (st.couverture === "image" && st.couvImage) v.replaceChildren(el("div", {class:"couverture"}, el("img", {src:st.couvImage, alt:""})));
-  else if (st.couverture === "mosaique" && imgs.length) v.replaceChildren(el("div", {class:"mosaique"}, imgs.map(f => el("img", {src:f.vignette, alt:f.nom}))));
-  else if (st.couverture === "mosaique") v.replaceChildren(el("div", {class:"vide-etat", text:"Vos images apparaîtront ici."}));
-  else v.replaceChildren();
+  else if (st.couverture === "aucune") v.replaceChildren();
+  else {
+    const elems = imgs.length >= 3 ? imgs.map(f => el("img", {src:f.vignette, alt:f.nom}))
+      : [190, 140, 230, 250, 160, 120, 150, 220, 170].map((h, k) => imgs[k] ? el("img", {src:imgs[k].vignette, alt:imgs[k].nom}) : el("div", {class:"cadre-vide", style:`height:${h}px`}));
+    const cols = [el("div", {class:"col"}), el("div", {class:"col"}), el("div", {class:"col"})];
+    elems.forEach((e, k) => cols[k % 3].append(e));
+    v.replaceChildren(el("div", {class:"collage"}, cols), imgs.length >= 3 ? null : el("span", {class:"collage-note", text:"Vos images viendront ici"}));
+  }
+  indexer([...v.querySelectorAll(".collage img, .collage .cadre-vide")]);
+  /* Parcours */
   const L = limites(), nImg = p.fiches.length, minTot = Object.keys(CATS).reduce((s, c) => s + minCat(c, L), 0), [r, t] = compteMoi();
   const assez = Object.keys(CATS).every(c => p.fiches.filter(f => f.cat === c).length >= minCat(c, L));
   const etapes = [
-    ["Ajouter des images", "Ce que vous aimez, rejetez, découvrez, et vos créations.", `${nImg} image${nImg > 1 ? "s" : ""}${assez ? "" : ` · ${minTot} pour commencer`}`, assez, "images"],
-    ["Parler de vous", "Vos goûts et votre projet, avec vos mots.", `${r} sur ${t} réponses`, r === t, "moi"],
-    ["Faire des duels", "Choisir entre deux images aide l'IA à trancher.", `${p.duels.length} duel${p.duels.length > 1 ? "s" : ""}`, p.duels.length >= 10, "duels"],
-    ["Lancer une séance", "Six étapes guidées pour avancer sur un projet.", etat.connecte ? "Quand vous êtes prêt" : "Configurez d'abord l'outil", false, "seance"]];
-  $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s, ok, id], k) => el("button", {class:"etape" + (ok ? " fait" : ""), onclick:() => aller(id)},
-    el("span", {class:"n", text:String(k + 1)}), el("h3", {text:h}), el("p", {text:d}), el("span", {class:"statut"}, ok ? el("span", {class:"coche", "aria-hidden":"true"}) : null, s))));
-  indexer([...$("#etapesAccueil").children]); indexer([...document.querySelectorAll(".mosaique img")]);
+    ["Vos images", "Ce que vous aimez, ce que vous rejetez, ce qui vous intrigue, et vos propres créations.", `${nImg} image${nImg > 1 ? "s" : ""}${assez ? "" : ` · ${minTot} pour commencer`}`, assez, "images"],
+    ["Vos mots", "Vos goûts et votre projet en cours, écrits une fois et gardés.", `${r} sur ${t} réponses`, r === t, "moi"],
+    ["Vos choix", "Des duels entre deux images, pour apprendre à l'IA ce qui compte quand il faut trancher.", `${p.duels.length} duel${p.duels.length > 1 ? "s" : ""}`, p.duels.length >= 10, "duels"],
+    ["La séance", "Quatre assistants proposent, contredisent, critiquent et résument. Vous décidez.", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"]];
+  $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s2, ok, id], k) => el("li", {}, el("button", {class:"ligne" + (ok ? " fait" : ""), onclick:() => aller(id)},
+    el("span", {class:"num", text:String(k + 1).padStart(2, "0")}), el("div", {}, el("h3", {text:h}), el("p", {text:d})),
+    el("span", {class:"etat-l"}, ok ? el("span", {class:"coche", "aria-hidden":"true"}) : null, s2), el("span", {class:"fleche", "aria-hidden":"true"})))));
+  /* Bouton principal : la prochaine chose utile */
+  const cta = $("#ctaPrincipal");
+  const suite = !etat.connecte ? ["Configurer l'outil", () => { $("#config").open = true; etat.configTouchee = true; $("#config").scrollIntoView({behavior:"smooth", block:"start"}); }]
+    : !assez ? ["Ajouter mes images", () => aller("images")]
+    : r < t ? ["Parler de moi", () => aller("moi")]
+    : ["Lancer une séance", () => aller("seance")];
+  cta.textContent = suite[0]; cta.onclick = suite[1];
+  $("#etatLigne").replaceChildren(
+    el("span", {}, el("span", {class:"pastille " + (etat.connecte ? "ok" : "err")}), etat.connecte ? "IA prête" : "IA pas encore connectée"),
+    el("span", {text:`${nImg} image${nImg > 1 ? "s" : ""}`}), el("span", {text:`${p.duels.length} duel${p.duels.length > 1 ? "s" : ""}`}));
 }
 
 /* ===== Sauvegarde ===== */
@@ -2404,6 +2510,7 @@ function appliquerProjet(p){
   const v = projetVide(); etat.projet = Object.assign(v, p || {});
   const P = etat.projet;
   P.style = Object.assign(STYLE_DEFAUT(), P.style || {}); P.style.noms = P.style.noms || {};
+  if (!P.style.phrase || P.style.phrase === "Mon IA locale pour réfléchir à mes images. Elle ne crée jamais à ma place.") P.style.phrase = STYLE_DEFAUT().phrase;
   P.reglages = Object.assign({url:"http://localhost:1234", modele:"", contexte:"auto", niveau:"equilibre", niveauChoisi:false}, P.reglages || {});
   if (P.reglages.contexte === 16384 && !P.reglages.contexteChoisi) P.reglages.contexte = "auto";
   niveauAuto();
@@ -2428,6 +2535,7 @@ function appliquerProjet(p){
 document.querySelectorAll("[data-onglet]").forEach(b => b.addEventListener("click", () => aller(b.dataset.onglet)));
 document.querySelectorAll("[data-aller]").forEach(b => b.addEventListener("click", () => aller(b.dataset.aller)));
 $("#btnTester").addEventListener("click", tester);
+$("#ctaSecond").addEventListener("click", () => $("#commentCa").scrollIntoView({behavior:"smooth", block:"start"}));
 $("#btnChercher").addEventListener("click", chercherServeur);
 let minuterieUrl = null;
 $("#url").addEventListener("input", () => { clearTimeout(minuterieUrl); minuterieUrl = setTimeout(() => { if (/^https?:\/\/[^/]+/.test($("#url").value.trim())) tester(); }, 900); });
@@ -2529,11 +2637,24 @@ $("#btnTheme").addEventListener("click", () => {
 });
 mediaSombre?.addEventListener?.("change", () => { if (etat.projet.style.fond === "auto") majBoutonTheme(); });
 
+/* ===== Animation d'ouverture ===== */
+function jouerIntro(){
+  const intro = $("#intro"); if (!intro) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
+  const nom = etat.projet.style.nom || "Partenaire Créatif";
+  $("#introNom").replaceChildren(...[...nom].map((c, i) => el("span", {style:`--i:${i}`, text:c})));
+  setTimeout(() => { intro.classList.add("part"); document.body.classList.add("ouverture"); }, 1250);
+  setTimeout(() => { intro.classList.add("fini"); }, 2100);
+  setTimeout(() => document.body.classList.remove("ouverture"), 3200);
+  intro.addEventListener("click", () => { intro.classList.add("part"); setTimeout(() => intro.classList.add("fini"), 700); });
+}
+
 /* ===== Démarrage ===== */
 (async () => {
   try { await navigator.storage?.persist?.(); } catch (e) {}
   etat.detecte = detecterMateriel();
   appliquerProjet(await BASE.lire());
+  jouerIntro();
   majStatut(); placerIndicateur(); document.fonts?.ready.then(placerIndicateur); tester(true);
 })();
 </script>
