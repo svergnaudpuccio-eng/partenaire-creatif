@@ -3167,7 +3167,7 @@ function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
-  const PHRASES = ["Des pages blanches à longueur de journée ?", "La peur de perdre votre patte ?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
+  const PHRASES = ["Des pages blanches à longueur de journée ?", "La peur de perdre votre patte artistique ?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
   const scenes = PHRASES.map((t, s) => {
     const lettres = [];
     const p = el("p", {class:"intro-phrase"}, t.split(" ").flatMap((m, k, tout) => {
@@ -3212,7 +3212,7 @@ function jouerIntro(){
       p.style.filter = sortie > 0 ? `blur(${sortie * 8}px)` : "none";
       p.style.visibility = u < -0.02 || sortie >= 1 ? "hidden" : "visible";
     });
-    /* pendant « La peur de perdre votre patte ? », le fond prend l'autre couleur du thème, puis revient */
+    /* pendant « La peur de perdre votre patte artistique ? », le fond prend l'autre couleur du thème, puis revient */
     const u2 = (affiche - seg) / seg;
     const invCible = lisse(borne((u2 + .35) / .5)) * (1 - lisse(borne((u2 - .72) / .5)));   /* plein noir pendant toute la phrase */
     invAff += (invCible - invAff) * Math.min(1, dtCourant / 500);        /* le changement de couleur prend son temps */
