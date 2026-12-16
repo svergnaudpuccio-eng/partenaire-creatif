@@ -2045,7 +2045,8 @@ function limites(){
   const faites = etat.projet.fiches.filter(f => f.statut === "fait");
   const parFiche = faites.length >= 3 ? faites.reduce((s, f) => s + tokens(ficheTexte(f, n.detail)), 0) / faites.length : n.parFiche;
   const dispo = ctx - n.reponse - fixe, parFamille = Math.floor(dispo / (3 * parFiche));
-  return {ctx, n, fixe, parFiche:Math.round(parFiche), max:Math.max(3, Math.min(n.plafond, parFamille)), serre:parFamille < 3};
+  /* à une image près du plafond, on arrondit au plafond : la marge de 1 500 tokens couvre l'écart */
+  return {ctx, n, fixe, parFiche:Math.round(parFiche), max:Math.max(3, parFamille >= n.plafond - 1 ? n.plafond : Math.min(n.plafond, parFamille)), serre:parFamille < 3};
 }
 const minCat = (c, L) => Math.min(CATS[c].min, (L || limites()).max);
 const nf = x => Number(x).toLocaleString("fr-FR");
