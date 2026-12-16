@@ -1080,6 +1080,8 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 #demarche .doc-partie ul{padding-left:20px}
 #demarche .tableau-d{margin:8px 0 14px}
 .pas-a .lien-mini{font-size:inherit;color:var(--ink);border-bottom:1px solid currentColor}
+#demarche .doc-tete p.doc-acces{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;font-size:15px}
+#demarche .doc-acces .btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -1102,8 +1104,8 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
     <button role="tab" data-onglet="profil" aria-selected="false">Profil</button>
     <button role="tab" data-onglet="duels" aria-selected="false">Duels</button>
     <button role="tab" data-onglet="seance" aria-selected="false">Séance</button>
-    <button role="tab" data-onglet="reglages" aria-selected="false">Réglages</button>
     <button role="tab" data-onglet="demarche" aria-selected="false">Démarche</button>
+    <button role="tab" data-onglet="reglages" aria-selected="false">Réglages</button>
   </nav>
   <div class="droite">
     <button class="etat" id="btnEtat" title="Configuration de l'IA"><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></button>
@@ -1316,16 +1318,16 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 
 <!-- DÉMARCHE -->
 <section id="demarche" hidden>
-  <header class="doc-tete"><p class="doc-sur">Documentation · Workshop « Designers du nouveau monde industriel » · Université Bordeaux Montaigne · décembre 2026</p><h2>Partenaire Créatif : documentation et recherche</h2><p>Comment comprendre, reproduire et adapter notre outil, entièrement en local. Charlotte, Stan et Elisa.</p></header>
+  <header class="doc-tete"><p class="doc-sur">Documentation · Workshop « Designers du nouveau monde industriel » · Université Bordeaux Montaigne · décembre 2026</p><h2>Partenaire Créatif : documentation et recherche</h2><p>Comment comprendre, reproduire et adapter notre outil, entièrement en local. Charlotte, Stan et Elisa.</p><p class="doc-acces"><a class="btn plein" href="partenaire-creatif.zip" download>Télécharger le projet (.zip)</a><a class="btn" href="#d-fichiers" data-ancre>Tous les fichiers</a><a class="btn" href="#d-local" data-ancre>Le tutoriel</a></p></header>
   <div class="doc">
     <nav class="doc-sommaire" aria-label="Sommaire"><p class="doc-sommaire-titre">Sommaire</p>
       <a href="#d-intention"><i>01</i>Situation et intention</a>
-      <a href="#d-local"><i>02</i>Tout faire en local</a>
-      <a href="#d-carnet"><i>04</i>Carnet de recherche</a>
-      <a href="#d-services"><i>05</i>Services et choix</a>
+      <a href="#d-local"><i>02</i>Tutoriel : tout faire en local</a>
+      <a href="#d-fichiers"><i>03</i>Fichiers à télécharger</a>
+      <a href="#d-services"><i>04</i>Services et choix</a>
+      <a href="#d-carnet"><i>05</i>Carnet de recherche</a>
       <a href="#d-critique"><i>06</i>Analyse critique</a>
-      <a href="#d-fichiers"><i>07</i>Fichiers</a>
-      <a href="#d-equipe"><i>08</i>Équipe et licences</a>
+      <a href="#d-equipe"><i>07</i>Équipe et licences</a>
     </nav>
     <div class="doc-corps">
 
@@ -1487,169 +1489,22 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <p><a class="btn" href="fichiers/08-tout-en-local.md" download>Télécharger ce tutoriel (Markdown)</a></p>
     </div></article>
 
-    <article class="doc-partie" id="d-carnet"><div>
-      <h3><span class="n">3.</span> Carnet de recherche</h3>
-      <p>Vingt essais, dans l'ordre où nous les avons faits : nos doutes, nos galères et ce que nous en avons retenu. Pour chaque test, l'<b>outil et les réglages</b> sont notés en petit, et la <b>décision</b> est en fin d'entrée.</p>
-      <div class="carnet">
-
-        <h4 class="jour">Jeudi 10 décembre · cadrage</h4>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 01</span> Un double, ou un partenaire ?</h5>
-          <p>Notre première idée s'appelait le « double créatif » : une IA à qui l'on donne ses goûts, ses couleurs, ses typographies et ses références, pour qu'elle propose des idées dans notre univers. En la formulant, un malaise est apparu : un double <i>imite</i>. Il finit par faire à notre place, et c'est précisément ce que l'on craint.</p>
-          <p class="retenu"><b>Décision :</b> Le projet devient le <b>Partenaire Créatif</b> : il ne produit aucune image, il nous aide à regarder nos propres choix.</p>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 02</span> Lire la liste d'outils avec la règle du workshop</h5>
-          <p>La consigne interdit d'envoyer des documents personnels à un service d'IA. Or nos références, nos travaux et nos goûts <i>sont</i> des documents personnels. Ce point a orienté tous nos tests : chercher d'abord ce qui tourne en local, et qui sait regarder une image.</p>
-          <p class="retenu"><b>Décision :</b> Deux critères pour la suite : <b>local</b> et <b>capable de voir</b>.</p>
-        </div></article>
-
-        <h4 class="jour">Du 11 au 14 décembre · tests d'outils</h4>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 03</span> Ollama et AnythingLLM, sur Mac</h5>
-          <p class="meta">Ollama · AnythingLLM · Mac</p>
-          <p>Premier essai : un modèle local avec Ollama, et AnythingLLM pour lui donner nos documents. L'installation se fait, la conversation fonctionne.</p>
-          <p class="a-completer">À compléter : ce qui a bloqué sur Mac (vitesse, mémoire, images ?).</p>
-          <p class="retenu"><b>Décision :</b> Nous cherchons une autre machine et un autre logiciel.</p>
-          <figure class="capture" data-src="captures/carnet-01-mac.png"><figcaption>Les premiers essais sur Mac.</figcaption></figure>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 04</span> La tentation du « semi-LLM »</h5>
-          <p class="meta">modèle local + Gemini en ligne</p>
-          <p>Pour gagner en puissance, nous avons imaginé un montage hybride : le modèle local pour les documents sensibles, Gemini en ligne pour le reste. Sur le papier, le meilleur des deux.</p>
-          <p>En pratique, la frontière entre « sensible » et « pas sensible » est floue : une référence aimée dit déjà beaucoup de nous. Et le montage dépend d'un compte et d'un service que nous ne maîtrisons pas.</p>
-          <p class="retenu"><b>Décision :</b> Abandon. <b>Tout en local</b>, quitte à travailler avec un modèle plus modeste.</p>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 05</span> Claude, assistant de conception</h5>
-          <p class="meta">Claude (Anthropic) · en ligne · aucune image ni donnée personnelle envoyée</p>
-          <p>Nous avons utilisé Claude pour comprendre les outils, écrire les tutoriels, puis coder le site. Deux limites sont vite apparues : le quota de messages, qui coupe le travail au milieu, et le fait de dépendre d'un service en ligne pour un outil qui veut justement s'en passer.</p>
-          <p class="retenu"><b>Décision :</b> Claude sert à <b>fabriquer l'outil</b> (axe 1), jamais à traiter nos images ou nos goûts. L'outil, lui, tourne sans lui.</p>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 06</span> LM Studio, sur un PC avec carte graphique</h5>
-          <p class="meta">LM Studio · Windows · NVIDIA RTX 4070 Super, 12 Go</p>
-          <p>Nous passons sur un PC Windows équipé d'une carte graphique de 12 Go, avec LM Studio : gratuit, une interface claire, un réglage du contexte, et surtout un serveur local auquel d'autres programmes peuvent parler.</p>
-          <p class="retenu"><b>Décision :</b> LM Studio devient notre base de travail.</p>
-          <figure class="capture" data-src="captures/carnet-02-lmstudio.png"><figcaption>LM Studio sur le PC.</figcaption></figure>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 07</span> Trouver un modèle qui voit les images</h5>
-          <p class="meta">Qwen3-VL-8B-Instruct · quantification Q4_K_M · environ 5 Go</p>
-          <p>Un modèle de texte seul ne peut pas décrire une affiche : il faut un modèle « vision ». Il doit aussi tenir dans 12 Go avec assez de place pour la conversation. Qwen3-VL-8B, compressé en Q4_K_M, coche les deux cases.</p>
-          <p class="retenu"><b>Décision :</b> Un modèle ouvert (licence Apache 2.0), qui voit, et qui tourne chez nous.</p>
-          <figure class="capture" data-src="captures/carnet-03-modele.png"><figcaption>Le modèle choisi dans LM Studio.</figcaption></figure>
-        </div></article>
-
-        <h4 class="jour">Mardi 15 décembre · brief et protocole</h4>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 08</span> Quatre conversations, quatre rôles</h5>
-          <p class="meta">LM Studio · 4 discussions · Cartographe, Éclaireur, Critique, Contradicteur</p>
-          <p>Un seul assistant qui fait tout donne des réponses molles et complaisantes. Nous avons ouvert quatre conversations dans LM Studio, chacune avec sa consigne : faire le point, proposer des pistes, critiquer un essai, contredire une décision.</p>
-          <p>L'Éclaireur est ensuite devenu l'<b>Archiviste</b> : son vrai travail est de fouiller nos références, pas d'aller ailleurs.</p>
-          <p class="retenu"><b>Décision :</b> Un assistant, un rôle, une température : 0,2 pour faire le point, 0,7 pour contredire.</p>
-          <figure class="capture" data-src="captures/carnet-04-quatre-fils.png"><figcaption>Les quatre discussions dans LM Studio.</figcaption></figure>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 09</span> Les premières réponses de l'Archiviste</h5>
-          <p class="meta">Qwen3-VL-8B · température 0,6</p>
-          <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté au « hors champ »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
-          <p class="retenu"><b>Décision :</b> Les pistes deviennent vérifiables : on sait d'où elles viennent.</p>
-          <figure class="capture" data-src="captures/carnet-05-archiviste-avant.png"><figcaption>Une réponse avant la réécriture.</figcaption></figure>
-          <figure class="capture" data-src="captures/carnet-06-archiviste-apres.png"><figcaption>La même demande après.</figcaption></figure>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 10</span> Décrire une image sans l'admirer</h5>
-          <p class="meta">consigne d'analyse · température 0,1 · réponse en JSON</p>
-          <p>Laissé libre, le modèle décrit une image avec des adjectifs flatteurs. Nous avons construit une <b>fiche</b> : huit caractéristiques à choix fermés (grille, densité, typographie, graisse, couleur, matière, tension…), la part de vide, le point focal, trois phrases factuelles. Nous avons ajouté l'axe « <b>Tension visuelle</b> », qui manquait pour parler de composition.</p>
-          <p class="retenu"><b>Décision :</b> Une fiche qu'on peut <b>vérifier et corriger</b>, et comparer d'une image à l'autre.</p>
-          <p>Pour gagner en précision, nous avons ensuite ajouté une <b>définition de chaque valeur</b> (ce que « modulaire » ou « saturée » veut dire), et une <b>lecture en deux temps</b> quand la machine le permet : le modèle observe d'abord l'image zone par zone, puis remplit la fiche en s'appuyant sur ses observations. La taille de l'image envoyée s'adapte à la mémoire de la carte graphique.</p>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 11</span> L'ordre de la séance</h5>
-          <p>Dans quel ordre appeler les assistants ? Nous avons fixé : <b>Profil → Pistes → Décision → Fabrication sans IA → Critique → Bilan</b>. L'étape de fabrication reste volontairement humaine : c'est là que le geste de design se joue.</p>
-          <p class="retenu"><b>Décision :</b> Six étapes, une seule sans IA, et c'est la plus importante.</p>
-        </div></article>
-
-        <h4 class="jour">Mercredi 16 décembre · expérimentation</h4>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 12</span> « HTTP 400 »</h5>
-          <p class="meta">serveur LM Studio · format de réponse JSON imposé</p>
-          <p>Les premières analyses par le serveur échouaient avec une erreur 400 : le serveur refusait la forme de notre demande, en particulier le format de réponse strict (JSON) que nous imposions.</p>
-          <p class="retenu"><b>Décision :</b> Un format de secours : si le format strict est refusé, on redemande en texte simple, puis on lit le JSON.</p>
-          <figure class="capture" data-src="captures/carnet-07-erreur-400.png"><figcaption>L'erreur 400.</figcaption></figure>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 13</span> « Channel Error »</h5>
-          <p class="meta">grandes images · contexte trop long</p>
-          <p>Deuxième mur : une « Channel Error » sans explication. Nous avons compris qu'elle venait de la mémoire : des images envoyées en pleine taille et un contexte trop long pour la carte.</p>
-          <p class="retenu"><b>Décision :</b> Les images sont réduites avant l'envoi, et les erreurs sont traduites en français avec la marche à suivre. Puis enfin : « c'est bon, ça marche ».</p>
-          <figure class="capture" data-src="captures/carnet-08-channel-error.png"><figcaption>La « Channel Error » dans LM Studio.</figcaption></figure>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 14</span> Montrer ses choix, pas seulement les dire</h5>
-          <p>Nos goûts écrits ne suffisaient pas : on aime parfois des choses contradictoires. Nous avons ajouté les <b>duels</b> (deux images, un choix, une raison) et la possibilité de joindre une image de son essai à l'étape Critique.</p>
-          <p class="retenu"><b>Décision :</b> L'IA apprend ce que l'on choisit quand il faut trancher.</p>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 15</span> Du tutoriel à l'outil</h5>
-          <p class="meta">une page HTML · stockage dans le navigateur · GitHub Pages</p>
-          <p>À la main, la méthode demande de copier-coller fiches et consignes d'une conversation à l'autre : long, et source d'erreurs. Nous avons d'abord écrit un tutoriel très détaillé, puis décidé d'en faire un site d'une seule page qui parle directement à LM Studio et garde tout dans le navigateur.</p>
-          <p class="retenu"><b>Décision :</b> La méthode reste reproductible avec les consignes fournies (fichiers 00 à 07) ; le site la rend simplement plus rapide.</p>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 16</span> Une analyse qui ne s'arrête plus</h5>
-          <p>Une analyse d'image a tourné beaucoup trop longtemps, en consommant des tokens, sans qu'on sache comment l'arrêter.</p>
-          <p class="retenu"><b>Décision :</b> Un bouton pour arrêter, une barre de progression en direct, et un nombre d'images limité selon la mémoire du modèle et le matériel (20 par famille au maximum).</p>
-          <figure class="capture" data-src="captures/carnet-09-analyse.png"><figcaption>L'analyse bloquée.</figcaption></figure>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 17</span> « LM Studio ne répond pas »</h5>
-          <p>Le site affichait que LM Studio ne répondait pas, alors qu'il était ouvert. Il fallait démarrer le serveur et <b>cocher CORS</b>, sinon le navigateur bloque la connexion.</p>
-          <p class="retenu"><b>Décision :</b> Le site surveille LM Studio en continu, détecte seul le modèle chargé et dit quoi faire, étape par étape.</p>
-          <figure class="capture" data-src="captures/carnet-10-cors.png"><figcaption>L'option CORS dans LM Studio.</figcaption></figure>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 18</span> Que les assistants se parlent, mais par nous</h5>
-          <p>Au début, chaque assistant ignorait ce que disait le précédent. Fallait-il tout transmettre automatiquement ? Non : ce serait laisser la machine choisir ce qui compte.</p>
-          <p class="retenu"><b>Décision :</b> Sous chaque réponse, un lien « Envoyer à l'étape suivante » : c'est nous qui choisissons ce qui passe.</p>
-        </div></article>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 19</span> Une interface qui ne fait pas « IA »</h5>
-          <p>Les premières versions ressemblaient à toutes les interfaces d'IA : des cartes, des icônes, des dégradés. Nous les avons retirées une à une : du noir et blanc, beaucoup d'air, des numéros plutôt que des pictogrammes, une page par étape, une ouverture qui pose la question avant de montrer l'outil.</p>
-          <p class="retenu"><b>Décision :</b> Un outil qui ressemble à un carnet de designer plutôt qu'à un assistant.</p>
-          <figure class="capture" data-src="captures/carnet-11-site-avant.png"><figcaption>Une première version du site.</figcaption></figure>
-          <figure class="capture" data-src="captures/carnet-12-site-apres.png"><figcaption>La version finale.</figcaption></figure>
-        </div></article>
-
-        <h4 class="jour">Jeudi 17 décembre · ce que l'on retient</h4>
-
-        <article class="essai"><div>
-          <h5><span class="n">Essai 20</span> Questions ouvertes</h5>
-          <p>Le profil calculé reflète-t-il notre patte, ou seulement les images que nous avons choisi de montrer ? Un modèle de 8 milliards de paramètres voit-il assez finement une trame ou un grain ? Et un outil codé avec une IA peut-il défendre une pratique sans IA ?</p>
-          <p class="retenu"><b>Pour la discussion :</b> Nous n'avons pas de réponse définitive : c'est ce que nous souhaitons discuter.</p>
-        </div></article>
-
-      </div>
+    <article class="doc-partie" id="d-fichiers"><div>
+      <h3><span class="n">3.</span> Fichiers à télécharger</h3>
+      <ul class="fichiers">
+        <li><a href="partenaire-creatif.zip" download><b>Tout le projet</b> (.zip)</a><span>site + fichiers ci-dessous</span></li>
+        <li><a href="index.html" download="partenaire-creatif.html"><b>Le site</b> (un seul fichier HTML)</a><span>s'ouvre hors ligne, à côté de LM Studio</span></li>
+        <li><a href="fichiers/00-methode-sans-le-site.md" download><b>00</b> · La méthode sans le site</a><span>Markdown</span></li>
+        <li><a href="fichiers/01-consigne-analyse-image.md" download><b>01</b> · Consigne d'analyse d'image</a><span>Markdown</span></li>
+        <li><a href="fichiers/02-modele-fiche-image.md" download><b>02</b> · Modèle de fiche image</a><span>Markdown</span></li>
+        <li><a href="fichiers/03-modele-moi-et-mes-gouts.md" download><b>03</b> · Moi, mon projet et mes goûts</a><span>Markdown</span></li>
+        <li><a href="fichiers/04-assistant-cartographe.md" download><b>04</b> · Le Cartographe</a><span>prompt système</span></li>
+        <li><a href="fichiers/05-assistant-archiviste.md" download><b>05</b> · L'Archiviste</a><span>prompt système</span></li>
+        <li><a href="fichiers/06-assistant-contradicteur.md" download><b>06</b> · Le Contradicteur</a><span>prompt système</span></li>
+        <li><a href="fichiers/07-assistant-critique.md" download><b>07</b> · Le Critique</a><span>prompt système</span></li>
+        <li><a href="fichiers/08-tout-en-local.md" download><b>08</b> · Tout faire en local : le tutoriel complet</a><span>Markdown</span></li>
+        <li><a href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener"><b>Code source</b> sur GitHub</a><span>dépôt public</span></li>
+      </ul>
     </div></article>
 
     <article class="doc-partie" id="d-services"><div>
@@ -1666,8 +1521,21 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       </table></div>
     </div></article>
 
+    <article class="doc-partie" id="d-carnet"><div>
+      <h3><span class="n">5.</span> Carnet de recherche</h3>
+      <p>Vingt essais, dans l'ordre où nous les avons faits : nos doutes, nos galères et ce que nous en avons retenu. Pour chaque test, l'<b>outil et les réglages</b> sont notés en petit, et la <b>décision</b> est en fin d'entrée.</p>
+      <div class="carnet">
+
+        <h4 class="jour">Jeudi 10 décembre · cadrage</h4>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 01</span> Un double, ou un partenaire ?</h5>
+          <p>Notre première idée s'appelait le « double créatif » : une IA à qui l'on donne ses goûts, ses couleurs, ses typographies et ses références, pour qu'elle propose des idées dans notre univers. En la formulant, un malaise est apparu : un double <i>imite</i>. Il finit par faire à notre place, et c'est précisément ce que l'on craint.</p>
+          <p class="retenu"><b>Décision :</b> Le projet devient le <b>Partenaire Créatif</b> : il ne produit aucune image, il nous aide à regarder nos propres choix.</p>
+        </div></article>
+
     <article class="doc-partie" id="d-critique"><div>
-      <h3><span class="n">5.</span> Analyse critique</h3>
+      <h3><span class="n">6.</span> Analyse critique</h3>
       <div class="deux-d">
         <div><h4>Délégué à l'IA</h4><ul><li>La <b>description</b> des images (vérifiée et corrigée par nous).</li><li>La <b>reformulation</b> : pistes, contradictions, critiques, bilan.</li><li>L'<b>écriture du code</b> du site (Claude).</li></ul></div>
         <div><h4>Pas délégué</h4><ul><li>Le <b>choix</b> des images et le « pourquoi ».</li><li>Le <b>calcul du profil</b> : un comptage, pas une déduction de l'IA.</li><li>La <b>décision</b> de la piste et ce qui passe d'un assistant à l'autre.</li><li>La <b>fabrication</b> et le jugement final.</li></ul></div>
@@ -1676,24 +1544,6 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <p><b>Coûts.</b> LM Studio et le modèle sont gratuits, mais il faut un ordinateur équipé d'une carte graphique : c'est une barrière d'accès. Le code a été écrit avec un service payant.</p>
       <p><b>Impacts.</b> Les données restent sur l'ordinateur. La carte graphique consomme jusqu'à environ 220 W pendant une analyse : c'est pourquoi le nombre d'images est limité et l'analyse peut être arrêtée. La fabrication du matériel reste le premier impact du numérique.</p>
       <p><b>Une contradiction assumée.</b> L'outil qui refuse de créer à notre place a lui-même été codé avec une IA générative. Nous l'assumons : c'est l'axe 1 du workshop, et nous avons gardé la main sur chaque choix de conception.</p>
-    </div></article>
-
-    <article class="doc-partie" id="d-fichiers"><div>
-      <h3><span class="n">6.</span> Fichiers à télécharger</h3>
-      <ul class="fichiers">
-        <li><a href="partenaire-creatif.zip" download><b>Tout le projet</b> (.zip)</a><span>site + fichiers ci-dessous</span></li>
-        <li><a href="index.html" download="partenaire-creatif.html"><b>Le site</b> (un seul fichier HTML)</a><span>s'ouvre hors ligne, à côté de LM Studio</span></li>
-        <li><a href="fichiers/00-methode-sans-le-site.md" download><b>00</b> · La méthode sans le site</a><span>Markdown</span></li>
-        <li><a href="fichiers/01-consigne-analyse-image.md" download><b>01</b> · Consigne d'analyse d'image</a><span>Markdown</span></li>
-        <li><a href="fichiers/02-modele-fiche-image.md" download><b>02</b> · Modèle de fiche image</a><span>Markdown</span></li>
-        <li><a href="fichiers/03-modele-moi-et-mes-gouts.md" download><b>03</b> · Moi, mon projet et mes goûts</a><span>Markdown</span></li>
-        <li><a href="fichiers/04-assistant-cartographe.md" download><b>04</b> · Le Cartographe</a><span>prompt système</span></li>
-        <li><a href="fichiers/05-assistant-archiviste.md" download><b>05</b> · L'Archiviste</a><span>prompt système</span></li>
-        <li><a href="fichiers/06-assistant-contradicteur.md" download><b>06</b> · Le Contradicteur</a><span>prompt système</span></li>
-        <li><a href="fichiers/07-assistant-critique.md" download><b>07</b> · Le Critique</a><span>prompt système</span></li>
-        <li><a href="fichiers/08-tout-en-local.md" download><b>08</b> · Tout faire en local : le tutoriel complet</a><span>Markdown</span></li>
-        <li><a href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener"><b>Code source</b> sur GitHub</a><span>dépôt public</span></li>
-      </ul>
     </div></article>
 
     <article class="doc-partie" id="d-equipe"><div>
@@ -3807,7 +3657,7 @@ function preparerCaptures(){
     img.src = f.dataset.src;
   });
 }
-document.querySelectorAll(".doc-sommaire a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"}); }));
+document.querySelectorAll(".doc-sommaire a, [data-ancre]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"}); }));
 $("#loupe").addEventListener("click", e => { if (e.target.id === "loupe") e.target.close(); });
 /* Sommaire : la partie où l'on se trouve est mise en évidence */
 function majSommaire(){
@@ -3816,7 +3666,7 @@ function majSommaire(){
   let cur = parts[0];
   parts.forEach(x => { if (x.getBoundingClientRect().top <= ligne) cur = x; });
   if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = parts[parts.length - 1];
-  document.querySelectorAll(".doc-sommaire a").forEach(a => a.classList.toggle("actif", a.getAttribute("href") === "#" + cur.id));
+  document.querySelectorAll(".doc-sommaire a, [data-ancre]").forEach(a => a.classList.toggle("actif", a.getAttribute("href") === "#" + cur.id));
 }
 let sommairePrevu = false;
 window.addEventListener("scroll", () => { if (!sommairePrevu) { sommairePrevu = true; requestAnimationFrame(() => { sommairePrevu = false; majSommaire(); }); } }, {passive:true});
