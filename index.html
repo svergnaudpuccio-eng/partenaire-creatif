@@ -921,6 +921,34 @@ body.ouverture main > section:not([hidden]){animation:none}
 
 body:has(#seance:not([hidden])) main{padding-bottom:0}
 body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{display:none}
+
+/* ===== Projets, évolution, correction, démarche, démo ===== */
+.barre-projets{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 28px;padding:14px 16px;border:1px solid var(--line);border-radius:calc(var(--r) + 4px);max-width:760px}
+.barre-projets .bp-label{font-size:13px;color:var(--muted)}
+.barre-projets select{width:auto;min-width:220px;flex:0 1 auto;font-weight:600}
+.barre-projets .bp-aide{flex-basis:100%;font-size:13px;color:var(--muted)}
+.barre-projets .bp-aide b{color:var(--ink);font-weight:600}
+.correction{margin:12px 0 4px}
+.correction textarea{min-height:70px}
+.cmp-choix{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:0 0 20px}
+.cmp-choix label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.cmp-choix select{min-width:220px}
+.cmp-resume{font-size:16px;margin:0 0 12px}
+.cmp-tableau{border-top:1px solid var(--line);max-width:760px}
+.cmp-ligne{display:grid;grid-template-columns:minmax(120px,1fr) 1fr 24px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cmp-ligne span{color:var(--muted)} .cmp-ligne b{font-weight:500;color:var(--muted)} .cmp-ligne i{font-style:normal;color:var(--muted);text-align:center}
+.cmp-ligne.bouge b:last-child{color:var(--ink);font-weight:700} .cmp-ligne.bouge i{color:var(--ink)}
+.liste-simple li.perdu{color:var(--muted)}
+.demarche{max-width:860px}
+.bloc-d{display:grid;grid-template-columns:clamp(64px,7vw,100px) minmax(0,1fr);gap:16px;padding:28px 0;border-top:1px solid var(--line)}
+.bloc-d:last-child{border-bottom:1px solid var(--line)}
+.num-d{font-family:var(--font-titre, var(--font));font-weight:700;font-size:clamp(36px,4vw,56px);line-height:.9;letter-spacing:-.04em;opacity:.55}
+.bloc-d h3{margin:0 0 8px;font-size:20px}
+.bloc-d p,.bloc-d li{color:var(--muted);line-height:1.65;margin:0}
+.bloc-d ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.bandeau.demo > div{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bandeau.demo b{color:var(--bg)}
+.bandeau.demo .btn.plein{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -944,6 +972,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
     <button role="tab" data-onglet="duels" aria-selected="false">Duels</button>
     <button role="tab" data-onglet="seance" aria-selected="false">Séance</button>
     <button role="tab" data-onglet="reglages" aria-selected="false">Réglages</button>
+    <button role="tab" data-onglet="demarche" aria-selected="false">Démarche</button>
   </nav>
   <div class="droite">
     <button class="etat" id="btnEtat" title="Configuration de l'IA"><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></button>
@@ -955,6 +984,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
   <div class="pa-globale" id="paGlobale" aria-hidden="true"><i></i></div>
 </header>
 <div class="bandeau" id="bandeau" hidden role="alert"></div>
+<div class="bandeau demo" id="bandeauDemo" hidden><div><span><b>Mode démo</b> · un faux projet pour montrer le parcours. Rien n'est enregistré, votre travail est intact.</span><span class="rangee" style="margin:0"><button class="btn mini plein" id="quitterDemo">Quitter la démo</button></span></div></div>
 <div class="bandeau synchro" id="bandeauSynchro" hidden><div><span><b>Fichier de synchronisation</b><span id="synchroTexte"></span></span><span class="rangee" style="margin:0"><button class="btn mini plein" id="synchroReprendre">Reprendre</button><button class="btn mini discret" id="synchroMasquer">Plus tard</button></span></div></div>
 
 <main>
@@ -1068,6 +1098,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 <section id="moi" hidden>
   <div class="tete"><h2>Moi</h2><p>Ce que l'IA doit savoir de vous. <b>Écrit une fois</b>, gardé, modifiable à tout moment.</p></div>
   <div class="progression"><div class="jauge"><i id="moiJauge"></i></div><span id="moiEtat"></span></div>
+  <div class="barre-projets" id="barreProjets"></div>
   <div class="formulaire">
     <div id="persoForm"></div>
     <div id="adnForm"></div>
@@ -1079,6 +1110,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 <section id="profil" hidden>
   <div class="tete"><h2>Mon profil</h2><p><b>Calculé à partir de vos images.</b> Corrigez une fiche et il change.</p></div>
   <div id="profilVue"></div>
+  <div class="evolution" id="evolution"></div>
   <div class="formulaire" id="regardForm" style="margin-top:48px"></div>
   <div class="lien-duels"><div><h3>Vous hésitez entre deux pistes ?</h3><p>Les duels apprennent à l'IA <b>ce que vous choisissez</b> quand il faut trancher.</p></div><button class="btn plein" data-aller="duels">Faire des duels</button></div>
   <details style="margin-top:40px"><summary>Voir ce que l'IA reçoit</summary><pre class="apercu" id="profilTexte"></pre></details>
@@ -1132,10 +1164,35 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <h3>Journal de séance</h3>
       <p class="petit" style="margin:0 0 8px">Ce que vous <b>gardez</b>, ce que vous <b>écartez</b>, et <b>pourquoi</b>.</p>
       <textarea id="journal" placeholder="Ex. : piste 2 gardée parce que… ; le Contradicteur m'a fait douter de…"></textarea>
-      <div class="rangee" style="margin-top:10px"><button class="btn mini" id="btnBilan">Faire le bilan avec le Cartographe</button></div>
+      <div class="rangee" style="margin-top:10px"><button class="btn mini" id="btnBilan">Faire le bilan avec le Cartographe</button><button class="btn mini plein" id="btnBilanPage">Bilan imprimable</button></div>
     </div>
     </div>
   </div>
+</section>
+
+<!-- DÉMARCHE -->
+<section id="demarche" hidden>
+  <div class="tete"><h2>Démarche</h2><p>Un partenaire qui <b>ne crée pas à votre place</b> : il vous aide à y voir plus clair.</p></div>
+  <div class="demarche">
+    <div class="bloc-d"><span class="num-d">01</span><div><h3>L'intention</h3>
+      <p>Deux peurs reviennent chez les designers : <b>la page blanche</b> et <b>la peur de perdre sa patte</b>. Plutôt qu'une IA qui génère des images, nous proposons un partenaire qui lit vos références, vos goûts et vos refus, pour vous renvoyer <b>une image plus nette de votre propre regard</b>.</p></div></div>
+    <div class="bloc-d"><span class="num-d">02</span><div><h3>Notre référence</h3>
+      <p>Anthony Masure, <i>Design sous artifice : la création au risque du machine learning</i>, HEAD – Genève, 2023. Nous en retenons une question : <b>que fait l'IA au geste du designer</b>, et comment l'utiliser sans lui déléguer le regard ? D'où un outil qui <b>questionne</b> plutôt qu'il ne produit.</p></div></div>
+    <div class="bloc-d"><span class="num-d">03</span><div><h3>Nos règles</h3>
+      <ul>
+        <li><b>Tout reste en local.</b> Le modèle (Qwen3-VL-8B) tourne dans LM Studio, sur l'ordinateur. Aucune image ni aucun texte n'est envoyé à un service en ligne.</li>
+        <li><b>L'IA ne crée aucune image.</b> Elle décrit, compare, contredit et résume.</li>
+        <li><b>Vous décidez.</b> C'est vous qui choisissez ce qu'un assistant transmet au suivant, et l'étape de fabrication se fait sans IA.</li>
+        <li><b>Vous corrigez la machine.</b> Chaque fiche se corrige, et votre correction passe avant ce que l'IA a vu.</li>
+      </ul></div></div>
+    <div class="bloc-d"><span class="num-d">04</span><div><h3>Comment ça marche</h3>
+      <p>Vos images deviennent des <b>fiches</b> (8 caractéristiques : grille, densité, typographie, couleur, matière, tension…). Votre <b>profil</b> est calculé en comptant ces caractéristiques, pas inventé par l'IA. Les <b>duels</b> montrent ce que vous choisissez quand il faut trancher. Puis <b>quatre assistants</b>, chacun avec un seul rôle, vous accompagnent de la page blanche au bilan.</p></div></div>
+    <div class="bloc-d"><span class="num-d">05</span><div><h3>Les limites</h3>
+      <p>Le modèle <b>peut se tromper</b> en décrivant une image, et le profil ne dit que ce que disent les images choisies. Un modèle local reste <b>plus modeste</b> qu'un service en ligne : c'est le prix de la confidentialité.</p></div></div>
+    <div class="bloc-d"><span class="num-d">06</span><div><h3>L'équipe</h3>
+      <p><b>Charlotte, Stan et Elisa</b> · L3 Design, Université Bordeaux Montaigne.<br>Workshop « Designers du nouveau monde industriel », 10–17 décembre 2026, avec <b>Anthony Ferretti</b>.</p></div></div>
+  </div>
+  <div class="rangee" style="margin-top:40px"><button class="btn plein" id="btnDemo2">Voir la démo</button></div>
 </section>
 
 <!-- RÉGLAGES -->
@@ -1143,7 +1200,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
   <div class="tete"><h2>Réglages</h2><p>Apparence de votre site et sauvegarde. La configuration de l'IA se fait sur <button class="lien" data-aller="accueil">l'accueil</button>.</p></div>
   <div class="reglages">
 
-    <div class="panneau" id="apparence">
+    <div class="panneau" id="apparence" hidden>
       <h3>Apparence</h3>
       <p>Faites de ce site <b>le vôtre</b>. Les changements s'appliquent tout de suite.</p>
       <div class="colonnes">
@@ -1175,6 +1232,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <div class="rangee">
         <button class="btn plein" id="btnExporter">Exporter mon projet</button>
         <button class="btn" id="btnImporter">Importer</button>
+        <button class="btn discret" id="btnDemo">Mode démo</button>
         <input type="file" id="fichierProjet" accept=".json,application/json" class="cache">
       </div>
       <h3 style="margin-top:32px">Retrouver mon travail sur un autre appareil</h3>
@@ -1208,6 +1266,12 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <label for="f_cat">Famille</label><select id="f_cat"></select>
       <label for="c_pourquoi" style="color:var(--ink);font-weight:500">Pourquoi cette image ?</label>
       <textarea id="c_pourquoi" placeholder="Avec vos mots. C'est ce qui aide le plus l'IA à vous comprendre."></textarea>
+      <div class="correction" id="zoneCorrection">
+        <button class="lien-mini" type="button" id="btnTrompee">L'IA s'est trompée ?</button>
+        <div id="champCorrection" hidden><label for="c_correction">Ce qui est faux, et ce qui est juste</label>
+          <textarea id="c_correction" placeholder="ex. Ce n'est pas une photo mais une sérigraphie ; il n'y a pas de texte, ce sont des formes."></textarea>
+          <p class="petit" style="margin:4px 0 0">Votre correction est envoyée avec la fiche et <b>passe avant</b> la description de l'IA.</p></div>
+      </div>
       <h3>Ce que l'IA a vu <span class="petit" style="font-weight:400">· à vérifier</span></h3>
       <div class="grille-champs" id="champs"></div>
       <details style="margin-top:20px"><summary>Plus de détails</summary><div class="grille-champs" id="champsPlus"></div></details>
@@ -1840,7 +1904,7 @@ const BASE = {
   }
 };
 let minuterie = null;
-function sauver(){ etat.projet.modifie = Date.now(); clearTimeout(minuterie); minuterie = setTimeout(() => { BASE.ecrire(etat.projet); SYNCHRO.planifier(); }, 400); }
+function sauver(){ if (etat.demo) return; etat.projet.modifie = Date.now(); clearTimeout(minuterie); minuterie = setTimeout(() => { BASE.ecrire(etat.projet); SYNCHRO.planifier(); }, 400); }
 
 /* ===== Fichier de synchronisation (File System Access API : Chrome, Edge) ===== */
 const SYNCHRO = {
@@ -2384,6 +2448,7 @@ function ouvrirFiche(id){
   $("#f_info").replaceChildren(...(f.statut === "erreur" ? [el("div", {class:"f-erreur"}, blocProbleme(expliquerErreur(f.erreur) || PROBLEMES.eteint, f.erreur))] : [$("#f_info").textContent]));
   $("#f_cat").replaceChildren(...Object.keys(CATS).map(k => { const o = el("option", {value:k, text:nomCat(k)}); if (k === f.cat) o.selected = true; return o; }));
   $("#c_pourquoi").value = f.pourquoi;
+  $("#c_correction").value = f.correction || ""; $("#champCorrection").hidden = !f.correction; $("#btnTrompee").hidden = !!f.correction;
   $("#champs").replaceChildren(...CARAC.map(k => select("c_" + k.cle, k.nom, k.valeurs, f.valeurs[k.cle])));
   $("#champsPlus").replaceChildren(texte("c_desc", "Ce qu'on voit", f.description, true, true), texte("c_point", "Point focal", f.point_focal, true),
     texte("c_couleurs", "Couleurs", f.couleurs), texte("c_vide", "Vide (%)", f.vide ?? ""), texte("c_mots", "Mots-clés", f.mots_cles, true),
@@ -2398,7 +2463,7 @@ function enregistrerFiche(){
   const lim = limites().max;
   if (nc !== f.cat && etat.projet.fiches.filter(x => x.cat === nc).length >= lim) { alert(`« ${nomCat(nc)} » est plein (${lim} images).`); return; }
   const v = id => $(id).value.trim();
-  f.nom = v("#f_nom") || f.nom; f.cat = nc; f.pourquoi = v("#c_pourquoi");
+  f.nom = v("#f_nom") || f.nom; f.cat = nc; f.pourquoi = v("#c_pourquoi"); f.correction = v("#c_correction");
   CARAC.forEach(k => { const x = $("#c_" + k.cle).value; if (x) f.valeurs[k.cle] = x; else delete f.valeurs[k.cle]; });
   const vi = parseInt(v("#c_vide"), 10); f.vide = Number.isFinite(vi) ? Math.max(0, Math.min(100, vi)) : null;
   f.description = v("#c_desc"); f.point_focal = v("#c_point"); f.couleurs = v("#c_couleurs"); f.mots_cles = v("#c_mots"); f.texte_lisible = v("#c_texte");
@@ -2412,6 +2477,7 @@ function ficheTexte(f, detail){
   if (detail === true) detail = "compact"; if (!detail) detail = "complet";
   const l = [`=== FICHE : ${f.nom} | AVIS : ${CATS[f.cat].avis} ===`];
   const ajoute = (n, v) => { if (v !== "" && v != null) l.push(`${n} : ${v}`); };
+  if (f.correction) l.push(`CORRECTION DE L'AUTEUR (prioritaire sur la description de l'IA) : ${f.correction}`);
   if (detail === "court") {
     l.push(CARAC.filter(c => f.valeurs[c.cle]).map(c => `${c.nom} : ${f.valeurs[c.cle]}`).join(" | "));
     ajoute("Point focal", court(f.point_focal, 120)); ajoute("Pourquoi (mon avis)", court(f.pourquoi, 200));
@@ -2513,6 +2579,7 @@ function dessinerProfil(){
       d.terr.length ? el("div", {class:"puces"}, d.terr.flatMap(t => t.vals.map(v => el("span", {text:v})))) : vide("Rien pour l'instant.")));
   indexer([...document.querySelectorAll("#profilVue .chiffre, #profilVue .trait")]);
   $("#profilTexte").textContent = calculerProfil();
+  dessinerEvolution();
 
 }
 
@@ -2552,7 +2619,7 @@ function dessinerFormulaire(cible, struct, valeurs, apres){
       const id = cible.id + "_" + c.cle, fac = !!(c.facultatif || sec.facultatif);
       const z = el("textarea", {id, rows:c.liste ? "2" : "1", placeholder:c.ex || "", "data-cle":c.cle, "data-fac":String(fac)});
       z.value = valeurs[c.cle] || "";
-      z.addEventListener("input", () => { valeurs[c.cle] = z.value; ajusterHauteur(z); apres(); sauver(); });
+      z.addEventListener("input", () => { valeurs[c.cle] = z.value; ajusterHauteur(z); apres(); sauver(); if (c.cle === "titre") { const o = $("#choixProjet")?.selectedOptions[0]; if (o) o.textContent = z.value.trim() || "Projet sans titre"; } });
       if (!c.liste) z.addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
       return el("div", {class:"champ"}, el("div", {class:"tete-champ"}, el("label", {for:id, text:c.label}), el("span", {class:"marque-champ"})),
         c.indice ? el("p", {class:"indice", text:c.indice}) : null, z, motsDuChamp(c, z, valeurs, apres));
@@ -3031,13 +3098,220 @@ function appliquerProjet(p){
   if (!P.perso || typeof P.perso !== "object") P.perso = persoDefaut();
   PERSO_CHAMPS.forEach(c => { if (typeof P.perso[c.cle] !== "string") P.perso[c.cle] = ""; });
   delete P.adn; etat.duel = null; etat.duelSuivant = null;
+  if (!P.projetId) P.projetId = uid(); if (!Array.isArray(P.projets)) P.projets = [];
+  if (!Array.isArray(P.historique)) P.historique = []; if (!P.transmis || typeof P.transmis !== "object") P.transmis = {};
+  P.fiches.forEach(f => { if (typeof f.correction !== "string") f.correction = ""; });
   $("#url").value = P.reglages.url; $("#journal").value = P.journal;
   appliquerStyle();
   dessinerFormulaire($("#persoForm"), PERSO_STRUCT.slice(0, 2), P.perso, majMoi);
   dessinerFormulaire($("#adnForm"), ADN_STRUCT, P.adnChamps, majMoi);
   dessinerFormulaire($("#regardForm"), PERSO_STRUCT.slice(2), P.perso, majRegard);
+  dessinerProjets();
   const ouvert = [...document.querySelectorAll("main > section")].find(s => !s.hidden);
   aller(ouvert ? ouvert.id : "accueil");
+}
+
+/* ===== Plusieurs projets : le brief, les fils et le journal changent ; vos images et vos goûts restent ===== */
+const CLES_PROJET = ["titre", "brief", "format", "public", "contraintes", "echeance"];
+function emballerProjet(){
+  const P = etat.projet;
+  return {id:P.projetId, perso:Object.fromEntries(CLES_PROJET.map(k => [k, P.perso[k] || ""])), fils:P.fils, journal:P.journal || "", transmis:P.transmis || {}};
+}
+function deballerProjet(x){
+  const P = etat.projet;
+  P.projetId = x.id; CLES_PROJET.forEach(k => P.perso[k] = x.perso?.[k] || "");
+  P.fils = x.fils || {}; Object.keys(ROLES).forEach(r => { if (!Array.isArray(P.fils[r])) P.fils[r] = []; });
+  P.journal = x.journal || ""; P.transmis = x.transmis || {};
+}
+const nomProjet = x => (x.perso?.titre || "").trim() || "Projet sans titre";
+function changerProjet(id){
+  const P = etat.projet; if (id === P.projetId) return;
+  const cible = P.projets.find(x => x.id === id); if (!cible) return;
+  P.projets = P.projets.filter(x => x.id !== id).concat(emballerProjet());
+  deballerProjet(cible); etat.etape = 0; etat.role = "cartographe"; sauver(); appliquerProjet(P);
+  toast("Projet : " + nomProjet(emballerProjet()));
+}
+function nouveauProjet(){
+  const P = etat.projet;
+  P.projets.push(emballerProjet());
+  deballerProjet({id:uid(), perso:{}, fils:{}, journal:"", transmis:{}});
+  etat.etape = 0; etat.role = "cartographe"; sauver(); appliquerProjet(P);
+  toast("Nouveau projet créé · vos images et vos goûts sont gardés");
+  setTimeout(() => $("#persoForm_titre")?.focus(), 400);
+}
+function supprimerProjet(){
+  const P = etat.projet;
+  if (!P.projets.length) return toast("C'est votre seul projet");
+  if (!confirm(`Supprimer « ${nomProjet(emballerProjet())} » (brief, fils et journal) ? Vos images et vos goûts sont gardés.`)) return;
+  deballerProjet(P.projets.shift()); sauver(); appliquerProjet(P); toast("Projet supprimé");
+}
+function dessinerProjets(){
+  const P = etat.projet, z = $("#barreProjets"); if (!z) return;
+  const tous = [{id:P.projetId, nom:nomProjet(emballerProjet())}, ...P.projets.map(x => ({id:x.id, nom:nomProjet(x)}))];
+  const sel = el("select", {id:"choixProjet", "aria-label":"Projet en cours"}, tous.map(x => { const o = el("option", {value:x.id, text:x.nom}); if (x.id === P.projetId) o.selected = true; return o; }));
+  sel.addEventListener("change", () => changerProjet(sel.value));
+  z.replaceChildren(el("span", {class:"bp-label", text:"Projet"}), sel,
+    el("button", {class:"btn mini", text:"+ Nouveau projet", onclick:nouveauProjet}),
+    tous.length > 1 ? el("button", {class:"btn mini discret", text:"Supprimer", onclick:supprimerProjet}) : null,
+    el("span", {class:"bp-aide", text:"Vos images, vos goûts et vos duels sont **communs** à tous vos projets."}));
+}
+
+/* ===== Le profil dans le temps : des « photos » datées, pour voir votre style évoluer ===== */
+function photoProfil(raison){
+  const d = donneesProfil(); if (!d.fiches.length) { toast("Pas encore de profil à garder"); return null; }
+  const ph = {id:uid(), date:new Date().toISOString(), raison:raison || "", projet:nomProjet(emballerProjet()),
+    compo:Object.fromEntries(d.compo.map(c => [c.cat, c.n])), dominant:{...d.dominant},
+    sig:d.sig.map(x => `${x.v} · ${x.nom}`), evi:d.evi.map(x => `${x.v} · ${x.nom}`)};
+  etat.projet.historique ||= []; etat.projet.historique.push(ph); sauver();
+  return ph;
+}
+const dateCourte = iso => new Date(iso).toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"numeric"}) + " · " + new Date(iso).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+function dessinerEvolution(){
+  const z = $("#evolution"); if (!z) return;
+  const H = etat.projet.historique || [];
+  const actuel = (() => { const d = donneesProfil(); return {date:null, dominant:d.dominant, sig:d.sig.map(x => `${x.v} · ${x.nom}`), evi:d.evi.map(x => `${x.v} · ${x.nom}`)}; })();
+  const tete = el("div", {class:"sous", style:"margin-top:64px"}, el("h3", {text:"Votre évolution"}),
+    el("p", {text:"Gardez une **photo de votre profil** à chaque séance, puis comparez : vous voyez ce qui reste **votre patte** et ce qui bouge."}));
+  const garder = el("button", {class:"btn plein", text:"Garder une photo de ce profil", onclick:() => { if (photoProfil("à la main")) { dessinerEvolution(); toast("Photo du profil gardée"); } }});
+  if (!H.length) { z.replaceChildren(tete, el("div", {class:"rangee"}, garder)); return; }
+  const opts = (sel, val) => { const s = el("select", {}, [...H.map(h => el("option", {value:h.id, text:dateCourte(h.date) + (h.projet ? " · " + h.projet : "")})), el("option", {value:"maintenant", text:"Maintenant"})]); s.value = val; return s; };
+  const sa = opts(null, H[0].id), sb = opts(null, "maintenant");
+  const res = el("div", {class:"compare"});
+  const comparer = () => {
+    const A = sa.value === "maintenant" ? actuel : H.find(h => h.id === sa.value), B = sb.value === "maintenant" ? actuel : H.find(h => h.id === sb.value);
+    const lignes = CARAC.map(c => { const a = A.dominant[c.nom] || "—", b = B.dominant[c.nom] || "—";
+      return el("div", {class:"cmp-ligne" + (a !== b ? " bouge" : "")}, el("span", {text:c.nom}), el("b", {text:a}), el("i", {"aria-hidden":"true", text:a !== b ? "→" : "="}), el("b", {text:b})); });
+    const garde = B.sig.filter(x => A.sig.includes(x)), nouv = B.sig.filter(x => !A.sig.includes(x)), perdu = A.sig.filter(x => !B.sig.includes(x));
+    const stables = lignes.filter(l => !l.classList.contains("bouge")).length;
+    res.replaceChildren(
+      el("p", {class:"cmp-resume", text:`**${stables} caractéristiques sur ${CARAC.length}** n'ont pas bougé.` + (stables >= 6 ? " Votre patte est bien là." : stables >= 4 ? " Votre style se déplace, sans se perdre." : " Votre regard change nettement : regardez ce qui a bougé.")}),
+      el("div", {class:"cmp-tableau"}, lignes),
+      el("div", {class:"deux", style:"margin-top:20px"},
+        el("div", {class:"liste-simple"}, el("h3", {text:"Signature gardée"}), garde.length ? el("ul", {}, garde.map(x => el("li", {text:x}))) : el("p", {class:"petit", text:"Rien en commun pour l'instant."})),
+        el("div", {class:"liste-simple"}, el("h3", {text:"Ce qui change"}), (nouv.length || perdu.length) ? el("ul", {}, [...nouv.map(x => el("li", {text:"+ " + x})), ...perdu.map(x => el("li", {class:"perdu", text:"− " + x}))]) : el("p", {class:"petit", text:"Aucun changement."}))));
+  };
+  sa.addEventListener("change", comparer); sb.addEventListener("change", comparer); comparer();
+  z.replaceChildren(tete, el("div", {class:"cmp-choix"}, el("label", {}, "Avant", sa), el("label", {}, "Après", sb), garder,
+    el("button", {class:"btn mini discret", text:"Effacer les photos", onclick:() => { if (confirm("Effacer toutes les photos du profil ?")) { etat.projet.historique = []; sauver(); dessinerEvolution(); } }})), res);
+}
+
+/* ===== Bilan imprimable : la preuve du chemin parcouru ===== */
+function ouvrirBilan(){
+  const P = etat.projet, d = donneesProfil(), esc = t => String(t ?? "").replace(/[&<>]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;"})[c]);
+  const md = t => { const n = rendre(t || ""); return n.outerHTML || (n instanceof DocumentFragment ? [...n.childNodes].map(x => x.outerHTML || esc(x.textContent)).join("") : esc(t)); };
+  const fil = r => P.fils[r] || [];
+  const reponses = r => fil(r).filter(m => m.role === "assistant" && m.texte);
+  const etapes = ETAPES.map((e, k) => {
+    if (!e.role) return `<section><h3><span>${num2(k)}</span> ${esc(e.titre)} · <em>vous, sans IA</em></h3><p class="muet">Fabrication du premier essai, sans IA. Les choix sont notés dans le journal.</p></section>`;
+    const R = reponses(e.role), m = e.role === "cartographe" ? (k === 0 ? R[0] : (R.length > 1 ? R[R.length - 1] : null)) : R[R.length - 1];
+    const T = P.transmis?.[k], suiv = etapeIASuivante(k), envoye = suiv >= 0 && P.transmis?.[suiv];
+    return `<section><h3><span>${num2(k)}</span> ${esc(e.titre)} · <em>${esc(ROLES[e.role].nom)}</em></h3>`
+      + (T ? `<div class="recu"><b>Reçu de ${esc(ROLES[T.role].nom)}, choisi par moi</b>${md(T.texte)}</div>` : "")
+      + (m ? `<div class="rep">${md(m.texte)}</div>` : `<p class="muet">Étape pas encore faite.</p>`)
+      + (envoye && m && envoye.texte === m.texte ? `<p class="choix">→ Transmis à l'étape ${num2(suiv)} par moi.</p>` : "") + `</section>`;
+  }).join("");
+  const brief = CLES_PROJET.filter(k => P.perso[k]).map(k => `<p><b>${esc(PERSO_CHAMPS.find(c => c.cle === k)?.label || k)} :</b> ${esc(P.perso[k])}</p>`).join("") || `<p class="muet">Brief non rempli.</p>`;
+  const dom = Object.entries(d.dominant).map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("");
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Bilan · ${esc(nomProjet(emballerProjet()))}</title><style>
+  @page{margin:16mm} *{box-sizing:border-box} body{font:15px/1.6 ${getComputedStyle(document.documentElement).getPropertyValue("--font") || "system-ui, sans-serif"};color:#151515;background:#fff;max-width:820px;margin:0 auto;padding:48px 28px}
+  h1,h2,h3{font-family:${getComputedStyle(document.documentElement).getPropertyValue("--font-titre") || "inherit"};letter-spacing:-.02em;line-height:1.1}
+  h1{font-size:44px;margin:6px 0 10px} h2{font-size:22px;margin:44px 0 12px;padding-top:16px;border-top:1px solid #ddd} h3{font-size:18px;margin:28px 0 8px} h3 span{opacity:.45;margin-right:6px} h3 em{font-style:normal;color:#777;font-weight:400}
+  .sur{color:#777;font-size:13px;margin:0} .muet{color:#888} .recu{background:#f3f3f1;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px} .rep{font-size:14px} .choix{font-size:13px;font-weight:600}
+  ul.dom{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px} ul.dom li{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0} ul.dom span{color:#777}
+  .journal{white-space:pre-wrap;background:#f3f3f1;border-radius:10px;padding:14px 16px} .pied{margin-top:48px;color:#888;font-size:12px;border-top:1px solid #ddd;padding-top:12px}
+  .barre{position:sticky;top:0;background:#fff;padding:10px 0;display:flex;gap:10px;justify-content:flex-end} .barre button{font:inherit;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid #151515;background:#151515;color:#fff;cursor:pointer}
+  @media print{.barre{display:none} body{padding:0} section{break-inside:avoid}}
+  </style></head><body>
+  <div class="barre"><button onclick="print()">Imprimer ou enregistrer en PDF</button></div>
+  <p class="sur">Bilan de séance · ${esc(new Date().toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}))}${P.perso.nom ? " · " + esc(P.perso.nom) : ""}</p>
+  <h1>${esc(nomProjet(emballerProjet()))}</h1>
+  <h2>Le brief</h2>${brief}
+  <h2>Mon profil au départ</h2><p class="muet">${d.fiches.length} images décrites. Valeur la plus fréquente dans ce que j'aime :</p><ul class="dom">${dom || "<li>Pas encore calculé.</li>"}</ul>
+  ${d.sig.length ? `<p><b>Ma signature :</b> ${d.sig.map(x => esc(x.v)).join(", ")}</p>` : ""}${d.evi.length ? `<p><b>Ce que j'évite :</b> ${d.evi.map(x => esc(x.v)).join(", ")}</p>` : ""}
+  <h2>Le parcours</h2>${etapes}
+  <h2>Mon journal</h2>${P.journal ? `<div class="journal">${esc(P.journal)}</div>` : `<p class="muet">Journal vide.</p>`}
+  <p class="pied">Partenaire Créatif · IA locale (aucune donnée envoyée en ligne) · l'IA n'a créé aucune image : elle a décrit, contredit et résumé, les choix sont les miens.</p>
+  </body></html>`;
+  const w = window.open("", "_blank");
+  if (!w) return toast("Autorisez les fenêtres pour ce site, puis réessayez");
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* ===== Mode démo : un faux projet complet, rien n'est enregistré ===== */
+function afficheDemo(type, mot, graine){
+  const c = document.createElement("canvas"), W = 480, H = 640; c.width = W; c.height = H; const x = c.getContext("2d");
+  let s = graine * 9301 + 49297; const R = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const papier = "#efe9dc", encre = "#161616";
+  const texte = (t, px, y, opt = {}) => { x.font = `${opt.poids || 800} ${px}px ${opt.famille || "Arial, Helvetica, sans-serif"}`; x.fillStyle = opt.couleur || encre; x.textAlign = opt.align || "left"; x.fillText(t, opt.x ?? 28, y); };
+  const fond = col => { x.fillStyle = col; x.fillRect(0, 0, W, H); };
+  if (type === "trame") { fond(papier); for (let i = 0; i < 30; i++) for (let j = 0; j < 38; j++) { const cx = 16 + i * 16, cy = 16 + j * 16, d = Math.hypot(cx - 300, cy - 260) / 300, r = Math.max(0, 6.5 * (1 - d) + R() * .8); x.fillStyle = encre; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); } texte(mot, 64, 600); }
+  else if (type === "grille") { fond("#f2f2ee"); x.strokeStyle = "#cfcfc8"; for (let i = 1; i < 6; i++) { x.beginPath(); x.moveTo(i * 80, 0); x.lineTo(i * 80, H); x.stroke(); } x.fillStyle = "#e6362b"; x.fillRect(240, 80, 160, 240); texte(mot, 70, 420); for (let i = 0; i < 6; i++) { x.fillStyle = encre; x.fillRect(28, 460 + i * 14, 140 + R() * 120, 5); } texte("2026", 22, 610, {x:400}); }
+  else if (type === "riso") { fond(papier); x.globalCompositeOperation = "multiply"; x.fillStyle = "#ff48b0"; x.beginPath(); x.arc(200, 260, 150, 0, 7); x.fill(); x.fillStyle = "#0078bf"; x.beginPath(); x.arc(290, 330, 150, 0, 7); x.fill(); x.globalCompositeOperation = "source-over"; texte(mot, 56, 590, {couleur:"#0078bf"}); }
+  else if (type === "pixel") { fond("#fff"); const t = 10; for (let i = 0; i < W / t; i++) for (let j = 0; j < 50; j++) { const v = (Math.sin(i * .35) + Math.cos(j * .3) + 2) / 4; if (R() < v) { x.fillStyle = encre; x.fillRect(i * t, j * t, t, t); } } x.fillStyle = "#fff"; x.fillRect(0, 520, W, 120); texte(mot, 44, 600, {famille:"Courier New, monospace", poids:700}); }
+  else if (type === "brillant") { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#6a3df0"); g.addColorStop(1, "#21c4ff"); fond(g); for (let i = 0; i < 14; i++) { x.fillStyle = `rgba(255,255,255,${.08 + R() * .15})`; x.beginPath(); x.arc(R() * W, R() * H, 20 + R() * 60, 0, 7); x.fill(); } const t = x.createLinearGradient(0, 260, 0, 330); t.addColorStop(0, "#fff"); t.addColorStop(1, "#b9c6d8"); texte(mot, 54, 330, {couleur:t, align:"center", x:W / 2}); }
+  else if (type === "dore") { fond("#14110c"); const g = x.createLinearGradient(0, 250, 0, 330); g.addColorStop(0, "#f6e3a1"); g.addColorStop(1, "#b8862b"); x.strokeStyle = "#b8862b"; x.strokeRect(40, 40, W - 80, H - 80); texte(mot, 58, 330, {couleur:g, align:"center", x:W / 2, famille:"Georgia, serif", poids:400}); texte("PRESTIGE", 16, 380, {couleur:"#b8862b", align:"center", x:W / 2, poids:400}); }
+  else if (type === "flat") { fond("#fde7d9"); ["#7ec4cf", "#f5a97f", "#9bb7d4", "#f7d488"].forEach((col, i) => { x.fillStyle = col; x.beginPath(); x.roundRect ? x.roundRect(60 + i * 90, 200 + (i % 2) * 40, 70, 160, 35) : x.rect(60 + i * 90, 200, 70, 160); x.fill(); x.beginPath(); x.arc(95 + i * 90, 170 + (i % 2) * 40, 26, 0, 7); x.fill(); }); texte(mot, 40, 470, {align:"center", x:W / 2, poids:600, couleur:"#3a3a5a"}); }
+  else if (type === "dense") { fond("#ffeb00"); for (let i = 0; i < 60; i++) { x.save(); x.translate(R() * W, R() * H); x.rotate((R() - .5) * .8); x.fillStyle = ["#e6362b", "#0057ff", encre, "#00b050", "#fff"][Math.floor(R() * 5)]; x.fillRect(-30, -12, 40 + R() * 90, 14 + R() * 40); x.restore(); } texte(mot, 78, 380, {couleur:encre}); }
+  else if (type === "serif") { fond("#f4f1ea"); for (let i = 0; i < 9; i++) { x.strokeStyle = `rgba(22,22,22,${.15 + i * .07})`; x.beginPath(); x.arc(W / 2, 260, 40 + i * 22, 0, 7); x.stroke(); } texte(mot, 84, 560, {famille:"Georgia, 'Times New Roman', serif", poids:400, align:"center", x:W / 2}); }
+  else { fond("#e9efe6"); x.strokeStyle = "#1f5c3a"; x.lineWidth = 34; x.lineCap = "round"; x.beginPath(); for (let i = 0; i <= 60; i++) { const yy = 90 + i * 7.5, xx = W / 2 + Math.sin(i * .22 + graine) * 120; i ? x.lineTo(xx, yy) : x.moveTo(xx, yy); } x.stroke(); x.fillStyle = "#e9efe6"; for (let i = 0; i < 60; i += 3) { const yy = 90 + i * 7.5, xx = W / 2 + Math.sin(i * .22 + graine) * 120; x.beginPath(); x.arc(xx, yy, 4, 0, 7); x.fill(); } texte(mot, 66, 600, {couleur:"#1f5c3a"}); texte("rue du Mirail", 18, 626, {couleur:"#1f5c3a", poids:500}); }
+  return c.toDataURL("image/jpeg", .84);
+}
+function projetDemo(){
+  const v = (medium, grille, densite, typographie, graisse, chromatique, matiere, tension) => ({medium, grille, densite, typographie, graisse, chromatique, matiere, tension});
+  const L = [
+    ["trame", "TRAME", "aime", v("affiche","asymétrique","aérée","linéale","grasse","monochrome","grain/trame","déséquilibrée"), "La trame fait vibrer le noir sans couleur, et le titre en bas laisse respirer.", "noir, papier crème", 38],
+    ["grille", "FESTIVAL", "aime", v("affiche","modulaire","aérée","linéale","grasse","contrasté","vectoriel plat","hiérarchisée"), "Une grille franche et un seul rouge : tout est clair au premier regard.", "rouge, noir, gris clair", 45],
+    ["riso", "RISO", "aime", v("affiche","asymétrique","aérée","linéale","grasse","duotone","grain/trame","cinétique"), "Deux couleurs qui se superposent : la troisième couleur naît de l'impression.", "rose, bleu, violet", 40],
+    ["pixel", "SIGNAL", "aime", v("affiche","éclatée","dense","monospace","normale","monochrome","grain/trame","rythmée"), "Le pixel comme matière, pas comme effet rétro.", "noir, blanc", 20],
+    ["trame", "MIRAIL", "aime", v("affiche","asymétrique","aérée","linéale","grasse","monochrome","grain/trame","déséquilibrée"), "Même famille que TRAME : je reviens toujours au noir tramé.", "noir, papier", 42],
+    ["grille", "ARCHIVE", "aime", v("édition","modulaire","aérée","linéale","contrastée","contrasté","vectoriel plat","hiérarchisée"), "Une page d'archive : rigoureuse mais pas froide.", "rouge, noir", 50],
+    ["riso", "QUARTIER", "aime", v("affiche","asymétrique","aérée","linéale","grasse","duotone","grain/trame","déséquilibrée"), "", "rose, bleu", 36],
+    ["serif", "Légende", "aime", v("affiche","centrée","vide","empattement","fine","monochrome","vectoriel plat","statique"), "Le calme de la serif fine, presque silencieux.", "noir, crème", 60],
+    ["brillant", "SUPER APP", "pasaime", v("interface","centrée","aérée","linéale","normale","saturé","photographique","statique"), "Les dégradés brillants font produit, pas affiche.", "violet, cyan", 30],
+    ["dore", "Luxe", "pasaime", v("affiche","symétrique","vide","empattement","fine","contrasté","photographique","statique"), "Le doré fait cliché de luxe.", "noir, doré", 55],
+    ["flat", "Welcome!", "pasaime", v("illustration","centrée","aérée","linéale","normale","pastel","vectoriel plat","statique"), "Le flat design générique : on l'a vu mille fois.", "pastels", 35],
+    ["brillant", "NEXT LEVEL", "pasaime", v("interface","centrée","dense","display","grasse","saturé","3D","statique"), "", "bleu, violet", 25],
+    ["dense", "BRUIT", "horschamp", v("affiche","éclatée","saturée","display","grasse","saturé","vectoriel plat","cinétique"), "Je n'oserais jamais autant saturer, mais ça fonctionne.", "jaune, rouge, bleu", 5],
+    ["serif", "Opéra", "horschamp", v("affiche","centrée","aérée","empattement","contrastée","monochrome","vectoriel plat","hiérarchisée"), "Une élégance classique très loin de moi.", "noir, crème", 55],
+    ["dense", "COLLAGE", "horschamp", v("affiche","éclatée","saturée","mixte","grasse","trichromie","scan/imprimé","cinétique"), "", "jaune, bleu, vert", 8],
+    ["pixel", "DATA", "horschamp", v("motion","modulaire","dense","monospace","normale","monochrome","grain/trame","rythmée"), "Le rythme d'un écran, pas d'une page.", "noir, blanc", 22],
+    ["serpent", "BASILIC", "mestravaux", v("affiche","asymétrique","aérée","linéale","grasse","monochrome","vectoriel plat","cinétique"), "Mon affiche pour le Basilic : le serpent devient la rue.", "vert sombre, vert pâle", 48],
+    ["serpent", "BASILIC II", "mestravaux", v("affiche","centrée","aérée","linéale","grasse","duotone","grain/trame","cinétique"), "Deuxième version, plus tramée.", "vert, crème", 46],
+    ["trame", "ESSAI", "mestravaux", v("affiche","asymétrique","dense","linéale","grasse","monochrome","grain/trame","déséquilibrée"), "Un essai abandonné : trop dense.", "noir", 25]
+  ];
+  const fiches = L.map(([type, mot, cat, valeurs, pourquoi, couleurs, vide], i) => {
+    const img = afficheDemo(type, mot, i + 3);
+    return Object.assign(nouvelleFiche(mot.charAt(0) + mot.slice(1).toLowerCase() + ".jpg", cat), {vignette:img, image:img, valeurs, pourquoi, couleurs, vide, statut:"fait", modele:"démo",
+      point_focal:"le titre " + mot, description:`Une affiche (démo) avec le mot « ${mot} ».`, axe1:"Matière & Rendu"});
+  });
+  const P = projetVide();
+  Object.assign(P.perso, {nom:"Camille (démo)", contexte:"L3 Design, workshop « Designers du nouveau monde industriel »", outils:"Illustrator, InDesign, risographie",
+    titre:"Affiche · La légende du Basilic", brief:"Une affiche qui raconte la légende du Basilic de la rue du Mirail, pour donner envie de redécouvrir le quartier.", format:"affiche 40 × 60 cm, riso deux couleurs", public:"habitants du quartier, 20-35 ans", contraintes:"pas de photo, deux couleurs maximum", echeance:"17 décembre"});
+  Object.assign(P.adnChamps, {interet:"les légendes et le folklore, la mémoire des lieux", pratique:"affiche, risographie, je travaille par séries",
+    grille:"asymétrie, grands blancs", typographie:"linéales, contrastes d'échelle", chromatique:"palette réduite, monochrome, aplats francs", matiere:"grain, trame et demi-teinte, rendu riso", tension:"déséquilibre maîtrisé, point focal fort",
+    anti:"les dégradés brillants façon application\nle luxe doré\nle flat design générique"});
+  P.fiches = fiches;
+  P.duels = [{a:"Trame.jpg", b:"Riso.jpg", gagnant:"Trame.jpg", pourquoi:"le noir seul est plus fort"}, {a:"Festival.jpg", b:"Légende.jpg", gagnant:"Festival.jpg", pourquoi:"la grille guide l'œil"}, {a:"Signal.jpg", b:"Quartier.jpg", gagnant:"Quartier.jpg", pourquoi:"le duotone est plus chaleureux"}];
+  const piste = "**PISTE 1 · La légende en trame** : le Basilic n'apparaît que dans la trame, on le devine plus qu'on ne le voit. Fidèle à votre signature (monochrome, grain/trame).\n\n**PISTE 2 · Le serpent-rue** : la silhouette du serpent dessine le plan de la rue du Mirail, en duotone riso.\n\n**PISTE 3 · Friction** : emprunter la saturation de « Bruit » (Hors champ) pour un Basilic éclaté. Loin de vous : à tester, pas à imiter.";
+  P.fils = {
+    cartographe:[{role:"user", texte:"Résume mon profil graphique en 5 lignes, puis liste mes angles morts."}, {role:"assistant", texte:"**Profil** : affiches **monochromes** et **tramées**, grille **asymétrique**, **linéales grasses**, beaucoup d'**air**.\n\n**Angles morts** : jamais de couleurs saturées, jamais de composition centrée, très peu de typographie à empattements."}],
+    archiviste:[{role:"user", texte:"Propose 3 pistes pour mon projet en cours."}, {role:"assistant", texte:piste}],
+    contradicteur:[{role:"user", texte:"Je pars sur la piste 2. Contredis-moi."}, {role:"assistant", texte:"**Contre-hypothèse** : le serpent-rue risque de devenir un plan illustré, lisible mais **sans mystère**. Votre public connaît déjà la rue : la légende, elle, se joue dans ce qu'on ne montre pas.\n\n**Question** : qu'est-ce qui, dans votre affiche, fait encore **peur** ?"}],
+    critique:[{role:"user", texte:"Voici mon essai, compare-le à mon profil."}, {role:"assistant", texte:"**Fidèle à votre profil** : monochrome, trame, grille asymétrique.\n\n**Écart** : la densité (dense au lieu d'aérée).\n\n**Critère 1, lisibilité** : le titre tient à 3 m. **Critère 2** : le serpent se lit au second regard, c'est voulu."}]
+  };
+  P.transmis = {2:{de:1, role:"archiviste", texte:piste.split("\n\n")[1]}};
+  P.journal = "Piste 2 gardée : le serpent qui dessine la rue.\nLe Contradicteur m'a fait douter : j'ajoute de la trame pour garder le mystère.\nEssai 1 : trop dense, je réouvre des blancs.";
+  return P;
+}
+function entrerDemo(){
+  if (etat.demo) return;
+  etat.vrai = etat.projet; etat.demo = true;
+  const P = projetDemo(); P.style = etat.vrai.style; P.reglages = {...etat.vrai.reglages, contexte:32768, niveau:"equilibre", niveauChoisi:true};   /* la démo ne dépend pas de la machine */
+  appliquerProjet(P); $("#bandeauDemo").hidden = false; aller("accueil"); toast("Mode démo : rien n'est enregistré");
+}
+async function quitterDemo(){
+  etat.demo = false; $("#bandeauDemo").hidden = true;
+  appliquerProjet(await BASE.lire()); aller("accueil"); toast("Retour à votre projet");
 }
 
 /* ===== Événements ===== */
@@ -3092,8 +3366,12 @@ $("#imageEssai").addEventListener("change", async e => {
   const pb = formatRefuse(f); if (pb) { $("#imageJointe").textContent = pb; return; }
   try { etat.imageEssai = await reduire(await lireFichier(f), COTE_ANALYSE); $("#imageJointe").textContent = "Image jointe : " + f.name; $("#btnImage").classList.add("actif"); } catch (x) { $("#imageJointe").textContent = x.message; }
 });
+$("#btnTrompee").addEventListener("click", () => { $("#champCorrection").hidden = false; $("#btnTrompee").hidden = true; $("#c_correction").focus(); });
+$("#btnDemo").addEventListener("click", entrerDemo); $("#btnDemo2").addEventListener("click", entrerDemo);
+$("#quitterDemo").addEventListener("click", quitterDemo);
+$("#btnBilanPage").addEventListener("click", ouvrirBilan);
 $("#btnIdees").addEventListener("click", () => { const r = $("#raccourcis"); r.hidden = !r.hidden; $("#btnIdees").classList.toggle("actif", !r.hidden); });
-$("#btnBilan").addEventListener("click", () => { allerEtape(5); envoyer("Voici mes notes de séance :\n" + etat.projet.journal + "\n\nFais le bilan."); });
+$("#btnBilan").addEventListener("click", () => { photoProfil("bilan de séance"); allerEtape(5); envoyer("Voici mes notes de séance :\n" + etat.projet.journal + "\n\nFais le bilan."); });
 $("#dlgFermer").addEventListener("click", fermerDialogue);
 $("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) fermerDialogue(); });
 $("#dlg").addEventListener("cancel", e => { e.preventDefault(); fermerDialogue(); });
