@@ -95,9 +95,9 @@ Image envoyée : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite car
 ## 9. Sauvegarder
 
 - Les données restent dans le navigateur de cet ordinateur : même dossier, même navigateur.
-- Après chaque séance : Réglages → Exporter mon projet → `exports/2026-12-17-basilic.json`.
-- Autre ordinateur : copiez le dossier, ouvrez `index.html`, Réglages → Importer.
-- Option : Réglages → « Retrouver mon travail sur un autre appareil » → `exports/partenaire-creatif.json` dans un dossier synchronisé.
+- Après chaque séance : ⚙ Réglages → Exporter mon projet → `exports/2026-12-17-basilic.json`.
+- Autre ordinateur : copiez le dossier, ouvrez `index.html`, ⚙ Réglages → Importer.
+- Option : ⚙ Réglages → « Retrouver mon travail sur un autre appareil » → `exports/partenaire-creatif.json` dans un dossier synchronisé.
 
 ## 10. Si ça ne marche pas
 

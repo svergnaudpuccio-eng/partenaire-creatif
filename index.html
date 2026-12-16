@@ -1018,54 +1018,54 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 .doc-sommaire a.actif::before{height:70%}
 
 /* ===== Démarche : une documentation sobre, comme un mémoire de recherche ===== */
-#demarche{--doc-texte:var(--ink)}
-#demarche .doc-tete{max-width:760px;margin:0 0 40px;padding-bottom:28px;border-bottom:1px solid var(--line)}
-#demarche .doc-sur{font-size:13px;color:var(--muted);margin:0 0 14px}
-#demarche .doc-tete h2{font-size:clamp(30px,3.4vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:600}
-#demarche .doc-tete p:last-child{font-size:17px;color:var(--muted);margin:0;max-width:62ch}
-#demarche .doc{grid-template-columns:200px minmax(0,1fr);gap:56px}
-#demarche .doc-sommaire{top:100px;gap:0}
-#demarche .doc-sommaire-titre{font-size:12px;font-weight:600;color:var(--ink);margin:0 0 8px;text-transform:none}
-#demarche .doc-sommaire a{padding:5px 0 5px 12px;font-size:14px}
-#demarche .doc-sommaire a i{display:none}
-#demarche .doc-corps{max-width:720px}
-#demarche .doc-partie{display:block;padding:0;margin:0 0 56px;border:0}
-#demarche .num-d{display:none}
-#demarche .doc-partie h3{font-size:26px;font-weight:600;letter-spacing:-.015em;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-#demarche h3 .n,#demarche h5 .n{color:var(--muted);font-weight:500;margin-right:4px}
-#demarche .doc-partie p,#demarche .doc-partie li,#demarche .doc-partie dd,#demarche .tableau-d td{color:var(--doc-texte);font-size:16px;line-height:1.7}
-#demarche .doc-partie b{font-weight:600}
-#demarche .doc-partie a:not(.btn){text-decoration:underline;text-underline-offset:3px}
-#demarche .regles,#demarche .pas{padding-left:22px;gap:8px}
-#demarche .pas li::marker{font-weight:600}
-#demarche .carnet{margin-top:8px}
-#demarche .carnet .jour{font-size:18px;font-weight:600;text-transform:none;letter-spacing:-.01em;margin:40px 0 4px;padding:0;border:0}
-#demarche .essai{display:block;padding:18px 0 20px;border-bottom:1px solid var(--line)}
-#demarche .essai h5{font-size:16px;margin:0 0 4px}
-#demarche .essai .meta{margin:0 0 10px}
-#demarche .essai .retenu{margin:10px 0 0}
-#demarche .essai .retenu::before{content:none}
-#demarche .a-completer{color:var(--muted) !important}
-#demarche .capture .capture-vide{min-height:90px;border-radius:4px;background:var(--surface);border:0}
-#demarche .capture img{border-radius:4px}
-#demarche .tableau-d th{font-size:13px;border-bottom:1px solid var(--ink)}
-#demarche .tableau-d td{font-size:14px}
-#demarche .deux-d{gap:28px}
-#demarche .deux-d > div{border-top:1px solid var(--line)}
-#demarche .fichiers li{padding:10px 0}
-#demarche .fichiers a{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:900px){#demarche .doc{grid-template-columns:1fr;gap:24px}#demarche .doc-sommaire{flex-direction:column}}
+:is(#demarche,#tuto){--doc-texte:var(--ink)}
+:is(#demarche,#tuto) .doc-tete{max-width:760px;margin:0 0 40px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+:is(#demarche,#tuto) .doc-sur{font-size:13px;color:var(--muted);margin:0 0 14px}
+:is(#demarche,#tuto) .doc-tete h2{font-size:clamp(30px,3.4vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:600}
+:is(#demarche,#tuto) .doc-tete p:last-child{font-size:17px;color:var(--muted);margin:0;max-width:62ch}
+:is(#demarche,#tuto) .doc{grid-template-columns:200px minmax(0,1fr);gap:56px}
+:is(#demarche,#tuto) .doc-sommaire{top:100px;gap:0}
+:is(#demarche,#tuto) .doc-sommaire-titre{font-size:12px;font-weight:600;color:var(--ink);margin:0 0 8px;text-transform:none}
+:is(#demarche,#tuto) .doc-sommaire a{padding:5px 0 5px 12px;font-size:14px}
+:is(#demarche,#tuto) .doc-sommaire a i{display:none}
+:is(#demarche,#tuto) .doc-corps{max-width:720px}
+:is(#demarche,#tuto) .doc-partie{display:block;padding:0;margin:0 0 56px;border:0}
+:is(#demarche,#tuto) .num-d{display:none}
+:is(#demarche,#tuto) .doc-partie h3{font-size:26px;font-weight:600;letter-spacing:-.015em;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+:is(#demarche,#tuto) h3 .n,:is(#demarche,#tuto) h5 .n{color:var(--muted);font-weight:500;margin-right:4px}
+:is(#demarche,#tuto) .doc-partie p,:is(#demarche,#tuto) .doc-partie li,:is(#demarche,#tuto) .doc-partie dd,:is(#demarche,#tuto) .tableau-d td{color:var(--doc-texte);font-size:16px;line-height:1.7}
+:is(#demarche,#tuto) .doc-partie b{font-weight:600}
+:is(#demarche,#tuto) .doc-partie a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+:is(#demarche,#tuto) .regles,:is(#demarche,#tuto) .pas{padding-left:22px;gap:8px}
+:is(#demarche,#tuto) .pas li::marker{font-weight:600}
+:is(#demarche,#tuto) .carnet{margin-top:8px}
+:is(#demarche,#tuto) .carnet .jour{font-size:18px;font-weight:600;text-transform:none;letter-spacing:-.01em;margin:40px 0 4px;padding:0;border:0}
+:is(#demarche,#tuto) .essai{display:block;padding:18px 0 20px;border-bottom:1px solid var(--line)}
+:is(#demarche,#tuto) .essai h5{font-size:16px;margin:0 0 4px}
+:is(#demarche,#tuto) .essai .meta{margin:0 0 10px}
+:is(#demarche,#tuto) .essai .retenu{margin:10px 0 0}
+:is(#demarche,#tuto) .essai .retenu::before{content:none}
+:is(#demarche,#tuto) .a-completer{color:var(--muted) !important}
+:is(#demarche,#tuto) .capture .capture-vide{min-height:90px;border-radius:4px;background:var(--surface);border:0}
+:is(#demarche,#tuto) .capture img{border-radius:4px}
+:is(#demarche,#tuto) .tableau-d th{font-size:13px;border-bottom:1px solid var(--ink)}
+:is(#demarche,#tuto) .tableau-d td{font-size:14px}
+:is(#demarche,#tuto) .deux-d{gap:28px}
+:is(#demarche,#tuto) .deux-d > div{border-top:1px solid var(--line)}
+:is(#demarche,#tuto) .fichiers li{padding:10px 0}
+:is(#demarche,#tuto) .fichiers a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){:is(#demarche,#tuto) .doc{grid-template-columns:1fr;gap:24px}:is(#demarche,#tuto) .doc-sommaire{flex-direction:column}}
 
-#demarche .doc-partie .essai .meta{font-size:12.5px;color:var(--muted);line-height:1.5}
-#demarche .doc-partie .capture figcaption{font-size:13px;color:var(--muted)}
-#demarche .doc-partie .fichiers span{font-size:13px;color:var(--muted)}
+:is(#demarche,#tuto) .doc-partie .essai .meta{font-size:12.5px;color:var(--muted);line-height:1.5}
+:is(#demarche,#tuto) .doc-partie .capture figcaption{font-size:13px;color:var(--muted)}
+:is(#demarche,#tuto) .doc-partie .fichiers span{font-size:13px;color:var(--muted)}
 
 #installation li{margin-bottom:14px}
 #installation .capture{margin:10px 0 0;max-width:520px}
 #installation .capture:not(:has(img)){display:none}   /* à l'accueil, on ne montre que les captures déjà fournies */
 #installation .capture img{border-radius:6px}
 
-#demarche pre.arbo{font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;font-size:13px;line-height:1.55;background:var(--surface);color:var(--ink);padding:14px 16px;border-radius:4px;overflow-x:auto;margin:10px 0 4px;white-space:pre}
+:is(#demarche,#tuto) pre.arbo{font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;font-size:13px;line-height:1.55;background:var(--surface);color:var(--ink);padding:14px 16px;border-radius:4px;overflow-x:auto;margin:10px 0 4px;white-space:pre}
 
 /* Pas-à-pas de l'accueil */
 .pas-accueil{margin:96px 0 0}
@@ -1076,20 +1076,20 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 .pas-a h3{margin:2px 0 6px;font-size:19px}
 .pas-a p{margin:0;color:var(--muted);line-height:1.65;max-width:70ch}
 .pas-a b{color:var(--ink);font-weight:600}
-#demarche .sous-titre{font-size:17px;font-weight:600;margin:32px 0 10px;color:var(--ink)}
-#demarche .doc-partie ul{padding-left:20px}
-#demarche .tableau-d{margin:8px 0 14px}
+:is(#demarche,#tuto) .sous-titre{font-size:17px;font-weight:600;margin:32px 0 10px;color:var(--ink)}
+:is(#demarche,#tuto) .doc-partie ul{padding-left:20px}
+:is(#demarche,#tuto) .tableau-d{margin:8px 0 14px}
 .pas-a .lien-mini{font-size:inherit;color:var(--ink);border-bottom:1px solid currentColor}
-#demarche .doc-tete p.doc-acces{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;font-size:15px}
-#demarche .doc-acces .btn{text-decoration:none}
+:is(#demarche,#tuto) .doc-tete p.doc-acces{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;font-size:15px}
+:is(#demarche,#tuto) .doc-acces .btn{text-decoration:none}
 body:has(#accueil:not([hidden])) .pied{display:none}
 
 /* Chaîne et calcul */
-#demarche .chaine{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:0;border-top:1px solid var(--line)}
-#demarche .chaine li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
-#demarche .chaine .qui{font-family:ui-monospace, Menlo, Consolas, monospace;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-#demarche .chaine .qui.vous{color:var(--ink);font-weight:700}
-#demarche .chaine b{margin-right:6px}
+:is(#demarche,#tuto) .chaine{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:0;border-top:1px solid var(--line)}
+:is(#demarche,#tuto) .chaine li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+:is(#demarche,#tuto) .chaine .qui{font-family:ui-monospace, Menlo, Consolas, monospace;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+:is(#demarche,#tuto) .chaine .qui.vous{color:var(--ink);font-weight:700}
+:is(#demarche,#tuto) .chaine b{margin-right:6px}
 .calcul{margin-top:8px}
 .calcul > p{color:var(--muted);max-width:760px;line-height:1.65}
 .calcul .tableau-d{max-height:440px;overflow:auto;margin-top:10px}
@@ -1107,6 +1107,17 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 .act-ok{font-size:13px;color:var(--muted);padding:7px 4px}
 .act-ok::before{content:"✓ ";color:var(--ink)}
 .act-note{font-size:13px;color:var(--muted);font-style:italic}
+
+/* Navigation resserrée : sous-onglets de « Mon univers », réglages en icône */
+.sous-onglets{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 8px;padding:4px;background:var(--surface);border-radius:999px;width:max-content;max-width:100%}
+.sous-onglets[hidden]{display:none}
+.sous-onglets button{font:inherit;font-size:14px;padding:8px 18px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:background-color .25s var(--fluide),color .25s}
+.sous-onglets button:hover{color:var(--ink)}
+.sous-onglets button[aria-current="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#btnReglages{display:grid;place-items:center}
+#btnReglages svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--fluide)}
+#btnReglages:hover svg{transform:rotate(60deg)}
+#btnReglages.actif{background:var(--ink);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -1124,16 +1135,14 @@ body:has(#accueil:not([hidden])) .pied{display:none}
   <nav class="onglets" role="tablist" aria-label="Sections">
     <span class="indicateur" id="indicateur" aria-hidden="true"></span>
     <button role="tab" data-onglet="accueil" aria-selected="true">Accueil</button>
-    <button role="tab" data-onglet="images" aria-selected="false">Images</button>
-    <button role="tab" data-onglet="moi" aria-selected="false">Moi</button>
-    <button role="tab" data-onglet="profil" aria-selected="false">Profil</button>
-    <button role="tab" data-onglet="duels" aria-selected="false">Duels</button>
+    <button role="tab" data-onglet="tuto" aria-selected="false">Tuto</button>
+    <button role="tab" data-onglet="univers" aria-selected="false">Mon univers</button>
     <button role="tab" data-onglet="seance" aria-selected="false">Séance</button>
     <button role="tab" data-onglet="demarche" aria-selected="false">Documentation</button>
-    <button role="tab" data-onglet="reglages" aria-selected="false">Réglages</button>
   </nav>
   <div class="droite">
     <button class="etat" id="btnEtat" title="Configuration de l'IA"><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></button>
+    <button class="theme" id="btnReglages" aria-label="Réglages et sauvegarde" title="Réglages et sauvegarde"><svg class="engrenage" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="theme" id="btnTheme" aria-label="Passer en mode sombre" title="Mode clair / sombre">
       <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
       <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -1178,7 +1187,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
           <h3>Installer LM Studio et le modèle conseillé</h3>
           <div class="reco" id="reco"></div>
           <ol class="pas-a-pas" id="installation"></ol>
-          <p class="petit" style="margin:10px 0 0">Le tutoriel complet, avec tous les réglages, est dans l'onglet <button class="lien-mini" type="button" data-aller="demarche">Documentation</button>.</p>
+          <p class="petit" style="margin:10px 0 0">Le tutoriel complet, avec tous les réglages, est dans l'onglet <button class="lien-mini" type="button" data-aller="tuto">Tuto</button>.</p>
         </div>
       </li>
       <li class="cfg" id="cfg3">
@@ -1214,7 +1223,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
   </details>
   <div class="parcours-accueil" id="commentCa">
     <h2>Pas-à-pas</h2>
-    <p class="chapo-petit">De l'installation au bilan, <b>dans l'ordre</b>. Vous <b>gardez la main</b> à chaque étape.</p>
+    <p class="chapo-petit">Dans l'ordre. Le détail de chaque étape est dans <button class="lien-mini" type="button" data-aller="tuto">Tuto</button>.</p>
     <ol class="lignes" id="etapesAccueil"></ol>
   </div>
   <div class="credits">
@@ -1229,8 +1238,11 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 </section>
 
 <!-- IMAGES -->
+<nav class="sous-onglets" id="sousUnivers" hidden aria-label="Mon univers">
+  <button data-sous="images">Images</button><button data-sous="moi">Moi</button><button data-sous="profil">Profil</button><button data-sous="duels">Duels</button>
+</nav>
 <section id="images" hidden>
-  <div class="tete"><h2>Mes images</h2><p>Rangez vos images en <b>quatre familles</b>. L'IA décrit chacune ; vous <b>vérifiez</b> et dites <b>pourquoi</b> vous l'avez choisie.</p></div>
+  <div class="tete"><h2>Mes images</h2><p>Quatre familles. L'IA décrit, vous <b>vérifiez</b> et dites <b>pourquoi</b>.</p></div>
   <div class="familles" id="familles"></div>
   <div class="avertissements" id="avertImages"></div>
   <p class="famille-aide" id="familleAide"></p>
@@ -1254,7 +1266,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 
 <!-- MOI -->
 <section id="moi" hidden>
-  <div class="tete"><h2>Moi</h2><p>Ce que l'IA doit savoir de vous. <b>Écrit une fois</b>, gardé, modifiable à tout moment. Sous les champs, <b>cliquez les mots proposés</b>, puis <b>précisez avec vos mots</b> : c'est la nuance qui rend le profil juste.</p></div>
+  <div class="tete"><h2>Moi</h2><p>Ce que l'IA doit savoir de vous. <b>Cliquez les mots proposés</b>, puis <b>précisez avec les vôtres</b>.</p></div>
   <div class="progression"><div class="jauge"><i id="moiJauge"></i></div><span id="moiEtat"></span></div>
   <div class="barre-projets" id="barreProjets"></div>
   <div class="formulaire">
@@ -1277,7 +1289,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 
 <!-- DUELS -->
 <section id="duels" hidden>
-  <div class="tete"><h2>Duels</h2><p><b>Deux images, un choix, une raison.</b> Vos choix montrent à l'IA ce qui compte pour vous quand il faut trancher entre deux pistes.</p></div>
+  <div class="tete"><h2>Duels</h2><p><b>Deux images, un choix, une raison.</b></p></div>
   <div class="duel-info" id="duelInfo"></div>
   <p class="duel-question">Laquelle choisissez-vous ?</p>
   <div class="swipe-zone">
@@ -1329,14 +1341,193 @@ body:has(#accueil:not([hidden])) .pied{display:none}
   </div>
 </section>
 
+<!-- TUTO -->
+<section id="tuto" hidden>
+  <header class="doc-tete"><p class="doc-sur">Tutoriel</p><h2>Prendre en main Partenaire Créatif</h2><p>Le parcours sur le site, puis l'installation complète en local, avec tous les réglages.</p></header>
+  <div class="doc">
+    <nav class="doc-sommaire" aria-label="Sommaire du tutoriel"><p class="doc-sommaire-titre">Sommaire</p>
+      <a href="#t-prise">Prise en main du site</a>
+      <a href="#d-local">Tout faire en local</a>
+    </nav>
+    <div class="doc-corps">
+    <article class="doc-partie" id="t-prise"><div>
+      <h3><span class="n">1.</span> Prise en main du site</h3>
+      <p>Une fois LM Studio prêt (partie 2), voici le parcours complet, dans l'ordre.</p>
+      <ol class="pas">
+        <li><b>Configurer l'outil.</b> Accueil → Configuration : vérifiez la carte graphique détectée, cliquez sur <b>Tester</b>, choisissez le niveau de détail (Équilibré pour une carte de 12 Go).</li>
+        <li><b>Déposer vos images.</b> Mon univers → <b>Images</b> : au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA décrit chaque image toute seule. Ouvrez-les une à une : <b>vérifiez</b> ce qu'elle a vu, corrigez avec « L'IA s'est trompée ? », et écrivez le <b>pourquoi</b> avec vos mots.</li>
+        <li><b>Parler de vous.</b> Mon univers → <b>Moi</b> : qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos <b>goûts</b> sur les cinq axes. Cliquez les mots proposés sous les champs, puis <b>précisez avec vos mots</b>. Plusieurs projets ? Le menu « Projet » en haut de Moi garde vos images et vos goûts communs.</li>
+        <li><b>Lire votre profil.</b> Mon univers → <b>Profil</b> : votre signature, ce que vous évitez, vos tendances graphiques. « Comment ce profil est calculé » montre tous les chiffres. Écrivez ce qui vous semble faux dans « Mon regard », et gardez une <b>photo du profil</b> pour le comparer plus tard.</li>
+        <li><b>Trancher en duels.</b> Mon univers → <b>Duels</b> : touchez l'image que vous gardez (ou flèches ← →), puis donnez une raison. Une dizaine suffit.</li>
+        <li><b>Faire une séance.</b> Onglet <b>Séance</b>, une page par étape :
+          <ul>
+            <li><b>01 Profil</b> (Cartographe) : faire le point sur votre profil ;</li>
+            <li><b>02 Pistes</b> (Archiviste) : donner le brief, recevoir trois pistes ;</li>
+            <li><b>03 Décision</b> (Contradicteur) : sous la réponse de l'Archiviste, <b>Envoyer à 03 Décision</b>, puis <b>Aller à 03 Décision</b> ; il attaque votre choix ;</li>
+            <li><b>04 Fabrication</b> : sans IA, notez vos choix dans le journal ;</li>
+            <li><b>05 Critique</b> (Critique) : joignez une image de votre essai (icône image à gauche du champ) ;</li>
+            <li><b>06 Bilan</b> (Cartographe) : « Faire le bilan avec le Cartographe ».</li>
+          </ul>
+          Dans chaque étape, « Détails » montre ce que l'assistant lit et règle sa température.</li>
+        <li><b>Garder une trace.</b> « Bilan imprimable » (étapes 04 et 06), puis l'engrenage ⚙ en haut à droite → <b>Exporter mon projet</b>.</li>
+      </ol>
+    </div></article>
+
+    <article class="doc-partie" id="d-local"><div>
+      <h3><span class="n">2.</span> Tout faire en local : installer et régler LM Studio</h3>
+      <p>Ce tutoriel permet de reproduire l'outil <b>entièrement sur votre ordinateur</b> : LM Studio fait tourner le modèle, le site s'ouvre depuis un fichier, et aucune image ni aucun texte ne sort de la machine. Comptez environ <b>30 minutes</b> la première fois, dont le téléchargement du modèle.</p>
+
+      <h4 class="sous-titre">2.1 Le matériel</h4>
+      <div class="tableau-d"><table>
+        <thead><tr><th>Élément</th><th>Minimum</th><th>Conseillé (notre configuration)</th></tr></thead>
+        <tbody>
+          <tr><td>Carte graphique</td><td>6 à 8 Go de mémoire vidéo</td><td>NVIDIA RTX 4070 Super, 12 Go</td></tr>
+          <tr><td>Mémoire vive</td><td>16 Go</td><td>32 Go</td></tr>
+          <tr><td>Espace disque libre</td><td>10 Go</td><td>20 Go (pour essayer plusieurs versions du modèle)</td></tr>
+          <tr><td>Système</td><td colspan="2">Windows 10 ou 11, macOS sur puce Apple (M1 et suivantes), ou Linux</td></tr>
+          <tr><td>Navigateur</td><td colspan="2">Chrome ou Edge (les plus fiables pour parler à LM Studio depuis un fichier)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Sans carte graphique, tout fonctionne, mais sur le processeur : comptez une à plusieurs minutes par image.</p>
+
+      <h4 class="sous-titre">2.2 Récupérer le projet et ranger ses dossiers</h4>
+      <ol class="pas">
+        <li>Téléchargez <a href="partenaire-creatif.zip" download>partenaire-creatif.zip</a>.</li>
+        <li>Décompressez-le dans <b>Documents</b> (Windows : clic droit → « Extraire tout… » ; Mac : double-clic).</li>
+        <li>Vous obtenez ce dossier, déjà rangé. Chaque sous-dossier contient un <code>LISEZMOI.txt</code> qui dit quoi y mettre :
+<pre class="arbo">Documents/
+└── partenaire-creatif/
+    ├── index.html            ← le site : double-cliquez pour l'ouvrir
+    ├── README.md
+    ├── LICENSE
+    ├── fichiers/             ← consignes et modèles (00 à 08)
+    ├── mes-images/
+    │   ├── 1-j-aime/         ← 8 à 20 images
+    │   ├── 2-je-n-aime-pas/  ← 4 à 20 images
+    │   ├── 3-hors-champ/     ← 4 à 20 images
+    │   └── 4-mes-creations/  ← 3 à 20 images
+    ├── mes-fiches/           ← si vous notez vos fiches à part
+    ├── seances/              ← une séance par dossier (ex. 2026-12-17-basilic/)
+    └── exports/              ← vos sauvegardes du site (.json)</pre></li>
+        <li><b>Nommez vos fichiers sans espaces ni accents</b> : <code>trame-noire.jpg</code>, pas <code>Trame noire (1).jpg</code>. Formats acceptés : JPG, PNG, WebP, GIF, AVIF, BMP, SVG. Les HEIC (iPhone) et TIFF doivent être convertis en JPG.</li>
+      </ol>
+
+      <h4 class="sous-titre">2.3 Installer LM Studio</h4>
+      <ol class="pas">
+        <li>Téléchargez LM Studio sur <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a> (gratuit) et installez-le.</li>
+        <li>Au premier lancement, passez l'écran d'accueil sans télécharger le modèle proposé.</li>
+        <li>En bas de la fenêtre, passez en mode <b>Power User</b> ou <b>Developer</b> : c'est ce qui affiche l'onglet <b>Developer</b> (le serveur) et tous les réglages de chargement.</li>
+      </ol>
+      <figure class="capture" data-src="captures/pas-01-lmstudio.png"><figcaption>LM Studio installé, en mode Power User.</figcaption></figure>
+
+      <h4 class="sous-titre">2.4 Télécharger le bon modèle</h4>
+      <ol class="pas">
+        <li>Ouvrez l'onglet de recherche (la loupe) et tapez <code>Qwen3-VL-8B-Instruct</code>.</li>
+        <li>Choisissez la version selon votre carte :
+          <div class="tableau-d"><table>
+            <thead><tr><th>Mémoire vidéo</th><th>Modèle</th><th>Version (quantification)</th><th>Taille</th></tr></thead>
+            <tbody>
+              <tr><td>12 Go ou plus</td><td>Qwen3-VL-8B-Instruct</td><td><b>Q6_K</b> (plus précis) ou <b>Q4_K_M</b> (plus rapide)</td><td>≈ 7 Go / ≈ 5 Go</td></tr>
+              <tr><td>8 Go</td><td>Qwen3-VL-8B-Instruct</td><td><b>Q4_K_M</b></td><td>≈ 5 Go</td></tr>
+              <tr><td>6 Go ou moins, ou sans carte</td><td>Qwen3-VL-4B-Instruct</td><td><b>Q4_K_M</b></td><td>≈ 3 Go</td></tr>
+            </tbody>
+          </table></div></li>
+        <li>Vérifiez que le modèle porte la mention <b>Vision</b> (une petite icône d'œil) : sans elle, il ne peut pas lire les images. LM Studio télécharge avec lui le petit fichier qui lui permet de voir.</li>
+        <li>Les modèles se rangent seuls dans <code>.lmstudio/models</code>, dans votre dossier utilisateur (ex. <code>C:\Users\votre-nom\.lmstudio\models\</code>). Ne les déplacez pas à la main.</li>
+      </ol>
+      <figure class="capture" data-src="captures/pas-02-modele.png"><figcaption>Le modèle et ses versions dans la recherche de LM Studio.</figcaption></figure>
+
+      <h4 class="sous-titre">2.5 Charger le modèle avec les bons réglages</h4>
+      <p>En haut de LM Studio, cliquez sur « Select a model to load », choisissez le modèle et ouvrez ses réglages avant de valider :</p>
+      <div class="tableau-d"><table>
+        <thead><tr><th>Réglage</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
+        <tbody>
+          <tr><td><b>Context Length</b></td><td>16 384 (12 Go) · 8 192 à 12 288 (8 Go) · 8 192 (petite carte)</td><td>La mémoire de travail du modèle. Trop haut, elle déborde de la carte et tout devient très lent.</td></tr>
+          <tr><td><b>GPU Offload</b></td><td>au maximum (36 / 36 pour le 8B)</td><td>Tout le modèle sur la carte graphique.</td></tr>
+          <tr><td><b>Flash Attention</b></td><td>activé, si l'option existe</td><td>Réduit la mémoire utilisée par le contexte.</td></tr>
+          <tr><td><b>Keep Model in Memory</b></td><td>activé</td><td>Évite de recharger le modèle entre deux demandes.</td></tr>
+          <tr><td><b>Remember settings</b></td><td>coché</td><td>Garde ces réglages pour les prochaines fois.</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Vérifier :</b> pendant une réponse, ouvrez le Gestionnaire des tâches (Ctrl + Maj + Échap) → Performances → GPU. La mémoire GPU dédiée doit rester sous le maximum de la carte, et la mémoire GPU partagée proche de zéro. Sinon, baissez le Context Length.</p>
+      <figure class="capture" data-src="captures/pas-03-chargement.png"><figcaption>Les réglages de chargement.</figcaption></figure>
+
+      <h4 class="sous-titre">2.6 Démarrer le serveur local</h4>
+      <ol class="pas">
+        <li>Onglet <b>Developer</b> (icône verte à gauche) : passez <b>Status</b> sur <b>Running</b>.</li>
+        <li>Ouvrez les réglages du serveur (Settings) :
+          <ul>
+            <li><b>Server Port</b> : 1234 (valeur par défaut) ;</li>
+            <li><b>Enable CORS</b> : <b>activé</b>, sinon le navigateur bloque le site ;</li>
+            <li><b>Serve on Local Network</b> : <b>désactivé</b> (inutile, et tout reste sur votre machine) ;</li>
+            <li><b>Just-in-Time Model Loading</b> : au choix (charge le modèle à la première demande).</li>
+          </ul></li>
+        <li>Notez l'adresse affichée : en général <code>http://localhost:1234</code>.</li>
+        <li>Pour vérifier, ouvrez <code>http://localhost:1234/v1/models</code> dans le navigateur : le nom du modèle doit apparaître.</li>
+      </ol>
+      <figure class="capture" data-src="captures/pas-04-serveur-cors.png"><figcaption>Le serveur en marche, CORS activé.</figcaption></figure>
+
+      <h4 class="sous-titre">2.7 Ouvrir et régler le site</h4>
+      <ol class="pas">
+        <li>Double-cliquez sur <code>partenaire-creatif/index.html</code>. L'adresse commence par <code>file:///</code>. Ajoutez-la aux favoris.</li>
+        <li>Accueil → Configuration de l'outil :
+          <ul>
+            <li><b>Votre matériel</b> : vérifiez la carte détectée, corrigez si besoin ;</li>
+            <li><b>Connecter</b> : laissez <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> ; le site affiche le modèle, s'il lit les images et le contexte chargé ;</li>
+            <li><b>Niveau de détail</b> : <b>Équilibré</b> pour 12 Go, <b>Léger</b> pour une petite carte, <b>Approfondi</b> seulement avec 32 768 de contexte.</li>
+          </ul></li>
+      </ol>
+
+      <h4 class="sous-titre">2.8 Les réglages utilisés par l'outil</h4>
+      <p>Le site règle seul ces paramètres à chaque demande. Ils sont donnés ici pour la traçabilité, et pour qui voudrait les reproduire dans LM Studio :</p>
+      <div class="tableau-d"><table>
+        <thead><tr><th>Usage</th><th>Température</th><th>top_p</th><th>Longueur maximale</th></tr></thead>
+        <tbody>
+          <tr><td>Analyse d'image : observation (temps 1)</td><td>0,1</td><td>0,8</td><td>700 tokens</td></tr>
+          <tr><td>Analyse d'image : fiche (temps 2)</td><td>0,1</td><td>0,8</td><td>900 tokens, réponse en JSON</td></tr>
+          <tr><td>Le Cartographe (01 Profil, 06 Bilan)</td><td>0,2</td><td>0,9</td><td rowspan="4">1 500 (Léger) · 2 500 (Équilibré) · 4 000 (Approfondi)</td></tr>
+          <tr><td>L'Archiviste (02 Pistes)</td><td>0,6</td><td>0,9</td></tr>
+          <tr><td>Le Contradicteur (03 Décision)</td><td>0,7</td><td>0,9</td></tr>
+          <tr><td>Le Critique (05 Critique)</td><td>0,3</td><td>0,9</td></tr>
+        </tbody>
+      </table></div>
+      <p>Taille de l'image envoyée au modèle : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite carte ou niveau Léger), 896 px (sans carte). Lecture en deux temps à partir de 12 Go, ou en niveau Approfondi. Les consignes complètes sont dans les fichiers <code>01</code> et <code>04</code> à <code>07</code>.</p>
+
+      <h4 class="sous-titre">2.9 Sauvegarder son travail</h4>
+      <ul>
+        <li>Vos données restent <b>dans le navigateur</b> de cet ordinateur : gardez le dossier au même endroit et ouvrez-le toujours avec le même navigateur.</li>
+        <li>Après chaque séance : ⚙ Réglages → <b>Exporter mon projet</b>, rangé dans <code>exports/</code> avec la date (<code>exports/2026-12-17-basilic.json</code>).</li>
+        <li>Pour reprendre sur un autre ordinateur : copiez tout le dossier, ouvrez <code>index.html</code>, puis ⚙ Réglages → <b>Importer</b>.</li>
+        <li>Option : ⚙ Réglages → « Retrouver mon travail sur un autre appareil » → créez <code>exports/partenaire-creatif.json</code> dans un dossier synchronisé : le site y écrit seul à chaque modification.</li>
+      </ul>
+
+      <h4 class="sous-titre">2.10 Si ça ne marche pas</h4>
+      <div class="tableau-d"><table>
+        <thead><tr><th>Ce que vous voyez</th><th>Cause probable</th><th>Que faire</th></tr></thead>
+        <tbody>
+          <tr><td>« LM Studio ne répond pas »</td><td>Serveur arrêté, ou mauvaise adresse</td><td>Developer → Running ; vérifier <code>http://localhost:1234</code></td></tr>
+          <tr><td>« LM Studio bloque le site »</td><td>CORS désactivé</td><td>Activer Enable CORS, puis arrêter et redémarrer le serveur</td></tr>
+          <tr><td>« Ce modèle ne lit pas les images »</td><td>Modèle sans vision</td><td>Charger Qwen3-VL (mention Vision)</td></tr>
+          <tr><td>Erreur 400</td><td>Demande refusée par le serveur</td><td>Le site réessaie seul ; sinon mettre LM Studio à jour</td></tr>
+          <tr><td>« Channel Error », plantage</td><td>Mémoire de la carte saturée</td><td>Baisser le Context Length, recharger le modèle</td></tr>
+          <tr><td>Réponses très lentes</td><td>Le modèle déborde de la carte</td><td>Context Length à 16 384 ou moins, GPU Offload au maximum, fermer les autres logiciels lourds</td></tr>
+          <tr><td>Le site en ligne ne trouve pas LM Studio</td><td>Le navigateur bloque https → localhost</td><td>Ouvrir le site depuis le fichier <code>index.html</code> (ce tutoriel)</td></tr>
+        </tbody>
+      </table></div>
+      <p><a class="btn" href="fichiers/08-tout-en-local.md" download>Télécharger ce tutoriel (Markdown)</a></p>
+    </div></article>
+    </div>
+  </div>
+</section>
+
 <!-- DÉMARCHE -->
 <section id="demarche" hidden>
-  <header class="doc-tete"><p class="doc-sur">Documentation · Workshop « Designers du nouveau monde industriel » · Université Bordeaux Montaigne · décembre 2026</p><h2>Partenaire Créatif : documentation et recherche</h2><p>Comment comprendre, reproduire et adapter notre outil, entièrement en local. Charlotte, Stan et Elisa.</p><p class="doc-acces"><a class="btn plein" href="partenaire-creatif.zip" download>Télécharger le projet (.zip)</a><a class="btn" href="#d-fichiers" data-ancre>Tous les fichiers</a><a class="btn" href="#d-local" data-ancre>Le tutoriel</a></p></header>
+  <header class="doc-tete"><p class="doc-sur">Documentation · Workshop « Designers du nouveau monde industriel » · Université Bordeaux Montaigne · décembre 2026</p><h2>Partenaire Créatif : documentation et recherche</h2><p>Comment comprendre, reproduire et adapter notre outil, entièrement en local. Charlotte, Stan et Elisa.</p><p class="doc-acces"><a class="btn plein" href="partenaire-creatif.zip" download>Télécharger le projet (.zip)</a><a class="btn" href="#d-fichiers" data-ancre>Tous les fichiers</a><button class="btn" type="button" data-aller="tuto">Le tutoriel</button></p></header>
   <div class="doc">
     <nav class="doc-sommaire" aria-label="Sommaire"><p class="doc-sommaire-titre">Sommaire</p>
       <a href="#d-intention"><i>01</i>Situation et intention</a>
       <a href="#d-comptage"><i>02</i>Le profil : compter, pas deviner</a>
-      <a href="#d-local"><i>03</i>Tutoriel : tout faire en local</a>
+      <a href="#d-tuto"><i>03</i>Tutoriel</a>
       <a href="#d-fichiers"><i>03</i>Fichiers à télécharger</a>
       <a href="#d-services"><i>04</i>Services et choix</a>
       <a href="#d-carnet"><i>05</i>Carnet de recherche</a>
@@ -1415,148 +1606,9 @@ body:has(#accueil:not([hidden])) .pied{display:none}
       <p><b>Notre choix :</b> la nuance, nous la gardons pour <b>vos mots</b> (le « pourquoi », vos goûts, votre regard sur le profil) et pour la discussion avec les assistants. Le profil, lui, reste un <b>constat que l'on peut recompter</b> : c'est ce qui permet de le contester, et donc de garder la main.</p>
     </div></article>
 
-    <article class="doc-partie" id="d-local"><div>
-      <h3><span class="n">3.</span> Tout faire en local : le tutoriel complet</h3>
-      <p>Ce tutoriel permet de reproduire l'outil <b>entièrement sur votre ordinateur</b> : LM Studio fait tourner le modèle, le site s'ouvre depuis un fichier, et aucune image ni aucun texte ne sort de la machine. Comptez environ <b>30 minutes</b> la première fois, dont le téléchargement du modèle.</p>
-
-      <h4 class="sous-titre">3.1 Le matériel</h4>
-      <div class="tableau-d"><table>
-        <thead><tr><th>Élément</th><th>Minimum</th><th>Conseillé (notre configuration)</th></tr></thead>
-        <tbody>
-          <tr><td>Carte graphique</td><td>6 à 8 Go de mémoire vidéo</td><td>NVIDIA RTX 4070 Super, 12 Go</td></tr>
-          <tr><td>Mémoire vive</td><td>16 Go</td><td>32 Go</td></tr>
-          <tr><td>Espace disque libre</td><td>10 Go</td><td>20 Go (pour essayer plusieurs versions du modèle)</td></tr>
-          <tr><td>Système</td><td colspan="2">Windows 10 ou 11, macOS sur puce Apple (M1 et suivantes), ou Linux</td></tr>
-          <tr><td>Navigateur</td><td colspan="2">Chrome ou Edge (les plus fiables pour parler à LM Studio depuis un fichier)</td></tr>
-        </tbody>
-      </table></div>
-      <p>Sans carte graphique, tout fonctionne, mais sur le processeur : comptez une à plusieurs minutes par image.</p>
-
-      <h4 class="sous-titre">3.2 Récupérer le projet et ranger ses dossiers</h4>
-      <ol class="pas">
-        <li>Téléchargez <a href="partenaire-creatif.zip" download>partenaire-creatif.zip</a>.</li>
-        <li>Décompressez-le dans <b>Documents</b> (Windows : clic droit → « Extraire tout… » ; Mac : double-clic).</li>
-        <li>Vous obtenez ce dossier, déjà rangé. Chaque sous-dossier contient un <code>LISEZMOI.txt</code> qui dit quoi y mettre :
-<pre class="arbo">Documents/
-└── partenaire-creatif/
-    ├── index.html            ← le site : double-cliquez pour l'ouvrir
-    ├── README.md
-    ├── LICENSE
-    ├── fichiers/             ← consignes et modèles (00 à 08)
-    ├── mes-images/
-    │   ├── 1-j-aime/         ← 8 à 20 images
-    │   ├── 2-je-n-aime-pas/  ← 4 à 20 images
-    │   ├── 3-hors-champ/     ← 4 à 20 images
-    │   └── 4-mes-creations/  ← 3 à 20 images
-    ├── mes-fiches/           ← si vous notez vos fiches à part
-    ├── seances/              ← une séance par dossier (ex. 2026-12-17-basilic/)
-    └── exports/              ← vos sauvegardes du site (.json)</pre></li>
-        <li><b>Nommez vos fichiers sans espaces ni accents</b> : <code>trame-noire.jpg</code>, pas <code>Trame noire (1).jpg</code>. Formats acceptés : JPG, PNG, WebP, GIF, AVIF, BMP, SVG. Les HEIC (iPhone) et TIFF doivent être convertis en JPG.</li>
-      </ol>
-
-      <h4 class="sous-titre">3.3 Installer LM Studio</h4>
-      <ol class="pas">
-        <li>Téléchargez LM Studio sur <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a> (gratuit) et installez-le.</li>
-        <li>Au premier lancement, passez l'écran d'accueil sans télécharger le modèle proposé.</li>
-        <li>En bas de la fenêtre, passez en mode <b>Power User</b> ou <b>Developer</b> : c'est ce qui affiche l'onglet <b>Developer</b> (le serveur) et tous les réglages de chargement.</li>
-      </ol>
-      <figure class="capture" data-src="captures/pas-01-lmstudio.png"><figcaption>LM Studio installé, en mode Power User.</figcaption></figure>
-
-      <h4 class="sous-titre">3.4 Télécharger le bon modèle</h4>
-      <ol class="pas">
-        <li>Ouvrez l'onglet de recherche (la loupe) et tapez <code>Qwen3-VL-8B-Instruct</code>.</li>
-        <li>Choisissez la version selon votre carte :
-          <div class="tableau-d"><table>
-            <thead><tr><th>Mémoire vidéo</th><th>Modèle</th><th>Version (quantification)</th><th>Taille</th></tr></thead>
-            <tbody>
-              <tr><td>12 Go ou plus</td><td>Qwen3-VL-8B-Instruct</td><td><b>Q6_K</b> (plus précis) ou <b>Q4_K_M</b> (plus rapide)</td><td>≈ 7 Go / ≈ 5 Go</td></tr>
-              <tr><td>8 Go</td><td>Qwen3-VL-8B-Instruct</td><td><b>Q4_K_M</b></td><td>≈ 5 Go</td></tr>
-              <tr><td>6 Go ou moins, ou sans carte</td><td>Qwen3-VL-4B-Instruct</td><td><b>Q4_K_M</b></td><td>≈ 3 Go</td></tr>
-            </tbody>
-          </table></div></li>
-        <li>Vérifiez que le modèle porte la mention <b>Vision</b> (une petite icône d'œil) : sans elle, il ne peut pas lire les images. LM Studio télécharge avec lui le petit fichier qui lui permet de voir.</li>
-        <li>Les modèles se rangent seuls dans <code>.lmstudio/models</code>, dans votre dossier utilisateur (ex. <code>C:\Users\votre-nom\.lmstudio\models\</code>). Ne les déplacez pas à la main.</li>
-      </ol>
-      <figure class="capture" data-src="captures/pas-02-modele.png"><figcaption>Le modèle et ses versions dans la recherche de LM Studio.</figcaption></figure>
-
-      <h4 class="sous-titre">3.5 Charger le modèle avec les bons réglages</h4>
-      <p>En haut de LM Studio, cliquez sur « Select a model to load », choisissez le modèle et ouvrez ses réglages avant de valider :</p>
-      <div class="tableau-d"><table>
-        <thead><tr><th>Réglage</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
-        <tbody>
-          <tr><td><b>Context Length</b></td><td>16 384 (12 Go) · 8 192 à 12 288 (8 Go) · 8 192 (petite carte)</td><td>La mémoire de travail du modèle. Trop haut, elle déborde de la carte et tout devient très lent.</td></tr>
-          <tr><td><b>GPU Offload</b></td><td>au maximum (36 / 36 pour le 8B)</td><td>Tout le modèle sur la carte graphique.</td></tr>
-          <tr><td><b>Flash Attention</b></td><td>activé, si l'option existe</td><td>Réduit la mémoire utilisée par le contexte.</td></tr>
-          <tr><td><b>Keep Model in Memory</b></td><td>activé</td><td>Évite de recharger le modèle entre deux demandes.</td></tr>
-          <tr><td><b>Remember settings</b></td><td>coché</td><td>Garde ces réglages pour les prochaines fois.</td></tr>
-        </tbody>
-      </table></div>
-      <p><b>Vérifier :</b> pendant une réponse, ouvrez le Gestionnaire des tâches (Ctrl + Maj + Échap) → Performances → GPU. La mémoire GPU dédiée doit rester sous le maximum de la carte, et la mémoire GPU partagée proche de zéro. Sinon, baissez le Context Length.</p>
-      <figure class="capture" data-src="captures/pas-03-chargement.png"><figcaption>Les réglages de chargement.</figcaption></figure>
-
-      <h4 class="sous-titre">3.6 Démarrer le serveur local</h4>
-      <ol class="pas">
-        <li>Onglet <b>Developer</b> (icône verte à gauche) : passez <b>Status</b> sur <b>Running</b>.</li>
-        <li>Ouvrez les réglages du serveur (Settings) :
-          <ul>
-            <li><b>Server Port</b> : 1234 (valeur par défaut) ;</li>
-            <li><b>Enable CORS</b> : <b>activé</b>, sinon le navigateur bloque le site ;</li>
-            <li><b>Serve on Local Network</b> : <b>désactivé</b> (inutile, et tout reste sur votre machine) ;</li>
-            <li><b>Just-in-Time Model Loading</b> : au choix (charge le modèle à la première demande).</li>
-          </ul></li>
-        <li>Notez l'adresse affichée : en général <code>http://localhost:1234</code>.</li>
-        <li>Pour vérifier, ouvrez <code>http://localhost:1234/v1/models</code> dans le navigateur : le nom du modèle doit apparaître.</li>
-      </ol>
-      <figure class="capture" data-src="captures/pas-04-serveur-cors.png"><figcaption>Le serveur en marche, CORS activé.</figcaption></figure>
-
-      <h4 class="sous-titre">3.7 Ouvrir et régler le site</h4>
-      <ol class="pas">
-        <li>Double-cliquez sur <code>partenaire-creatif/index.html</code>. L'adresse commence par <code>file:///</code>. Ajoutez-la aux favoris.</li>
-        <li>Accueil → Configuration de l'outil :
-          <ul>
-            <li><b>Votre matériel</b> : vérifiez la carte détectée, corrigez si besoin ;</li>
-            <li><b>Connecter</b> : laissez <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> ; le site affiche le modèle, s'il lit les images et le contexte chargé ;</li>
-            <li><b>Niveau de détail</b> : <b>Équilibré</b> pour 12 Go, <b>Léger</b> pour une petite carte, <b>Approfondi</b> seulement avec 32 768 de contexte.</li>
-          </ul></li>
-      </ol>
-
-      <h4 class="sous-titre">3.8 Les réglages utilisés par l'outil</h4>
-      <p>Le site règle seul ces paramètres à chaque demande. Ils sont donnés ici pour la traçabilité, et pour qui voudrait les reproduire dans LM Studio :</p>
-      <div class="tableau-d"><table>
-        <thead><tr><th>Usage</th><th>Température</th><th>top_p</th><th>Longueur maximale</th></tr></thead>
-        <tbody>
-          <tr><td>Analyse d'image : observation (temps 1)</td><td>0,1</td><td>0,8</td><td>700 tokens</td></tr>
-          <tr><td>Analyse d'image : fiche (temps 2)</td><td>0,1</td><td>0,8</td><td>900 tokens, réponse en JSON</td></tr>
-          <tr><td>Le Cartographe (01 Profil, 06 Bilan)</td><td>0,2</td><td>0,9</td><td rowspan="4">1 500 (Léger) · 2 500 (Équilibré) · 4 000 (Approfondi)</td></tr>
-          <tr><td>L'Archiviste (02 Pistes)</td><td>0,6</td><td>0,9</td></tr>
-          <tr><td>Le Contradicteur (03 Décision)</td><td>0,7</td><td>0,9</td></tr>
-          <tr><td>Le Critique (05 Critique)</td><td>0,3</td><td>0,9</td></tr>
-        </tbody>
-      </table></div>
-      <p>Taille de l'image envoyée au modèle : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite carte ou niveau Léger), 896 px (sans carte). Lecture en deux temps à partir de 12 Go, ou en niveau Approfondi. Les consignes complètes sont dans les fichiers <code>01</code> et <code>04</code> à <code>07</code>.</p>
-
-      <h4 class="sous-titre">3.9 Sauvegarder son travail</h4>
-      <ul>
-        <li>Vos données restent <b>dans le navigateur</b> de cet ordinateur : gardez le dossier au même endroit et ouvrez-le toujours avec le même navigateur.</li>
-        <li>Après chaque séance : Réglages → <b>Exporter mon projet</b>, rangé dans <code>exports/</code> avec la date (<code>exports/2026-12-17-basilic.json</code>).</li>
-        <li>Pour reprendre sur un autre ordinateur : copiez tout le dossier, ouvrez <code>index.html</code>, puis Réglages → <b>Importer</b>.</li>
-        <li>Option : Réglages → « Retrouver mon travail sur un autre appareil » → créez <code>exports/partenaire-creatif.json</code> dans un dossier synchronisé : le site y écrit seul à chaque modification.</li>
-      </ul>
-
-      <h4 class="sous-titre">3.10 Si ça ne marche pas</h4>
-      <div class="tableau-d"><table>
-        <thead><tr><th>Ce que vous voyez</th><th>Cause probable</th><th>Que faire</th></tr></thead>
-        <tbody>
-          <tr><td>« LM Studio ne répond pas »</td><td>Serveur arrêté, ou mauvaise adresse</td><td>Developer → Running ; vérifier <code>http://localhost:1234</code></td></tr>
-          <tr><td>« LM Studio bloque le site »</td><td>CORS désactivé</td><td>Activer Enable CORS, puis arrêter et redémarrer le serveur</td></tr>
-          <tr><td>« Ce modèle ne lit pas les images »</td><td>Modèle sans vision</td><td>Charger Qwen3-VL (mention Vision)</td></tr>
-          <tr><td>Erreur 400</td><td>Demande refusée par le serveur</td><td>Le site réessaie seul ; sinon mettre LM Studio à jour</td></tr>
-          <tr><td>« Channel Error », plantage</td><td>Mémoire de la carte saturée</td><td>Baisser le Context Length, recharger le modèle</td></tr>
-          <tr><td>Réponses très lentes</td><td>Le modèle déborde de la carte</td><td>Context Length à 16 384 ou moins, GPU Offload au maximum, fermer les autres logiciels lourds</td></tr>
-          <tr><td>Le site en ligne ne trouve pas LM Studio</td><td>Le navigateur bloque https → localhost</td><td>Ouvrir le site depuis le fichier <code>index.html</code> (ce tutoriel)</td></tr>
-        </tbody>
-      </table></div>
-      <p><a class="btn" href="fichiers/08-tout-en-local.md" download>Télécharger ce tutoriel (Markdown)</a></p>
+    <article class="doc-partie" id="d-tuto"><div>
+      <h3><span class="n">3.</span> Tutoriel</h3>
+      <p>Le tutoriel complet (prise en main du site, puis installation et réglages de LM Studio, entièrement en local) est dans l'onglet <button class="lien-mini" type="button" data-aller="tuto">Tuto</button>. Il est aussi téléchargeable en Markdown : <a href="fichiers/08-tout-en-local.md" download>08-tout-en-local.md</a>.</p>
     </div></article>
 
     <article class="doc-partie" id="d-fichiers"><div>
@@ -2444,12 +2496,19 @@ function formatRefuse(f){
   return FORMATS_AIDE[ext] || `le format .${ext} n'est pas accepté.`;
 }
 function ajusterHauteur(t){ t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
+const UNIVERS = ["images", "moi", "profil", "duels"];
 function aller(id){
-  document.querySelectorAll(".onglets button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.onglet === id)));
+  if (id === "univers") { let d = "images"; try { d = localStorage.getItem("pc-univers") || d; } catch (e) {} id = UNIVERS.includes(d) ? d : "images"; }
+  const onglet = UNIVERS.includes(id) ? "univers" : id;
+  if (UNIVERS.includes(id)) { try { localStorage.setItem("pc-univers", id); } catch (e) {} }
+  $("#sousUnivers").hidden = onglet !== "univers";
+  document.querySelectorAll("#sousUnivers button").forEach(b => b.setAttribute("aria-current", String(b.dataset.sous === id)));
+  document.querySelectorAll(".onglets button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.onglet === onglet)));
+  $("#btnReglages").classList.toggle("actif", id === "reglages");
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== id; s.classList.remove("entree"); });
   const sec = $("#" + id); void sec.offsetWidth; sec.classList.add("entree"); placerIndicateur();
   window.scrollTo({top:0}); if (typeof majDefilement === "function") majDefilement();
-  ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }, demarche:() => { preparerCaptures(); requestAnimationFrame(majSommaire); }}[id] || (() => {}))();
+  ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }, demarche:() => { preparerCaptures(); requestAnimationFrame(majSommaire); }, tuto:() => { preparerCaptures(); requestAnimationFrame(majSommaire); }}[id] || (() => {}))();
   requestAnimationFrame(() => document.querySelectorAll(`#${id} .champ textarea`).forEach(ajusterHauteur));
   animerTitre(sec.querySelector(".tete h2, h1"));
   revelerPage(sec);
@@ -3017,7 +3076,7 @@ function calculerProfil(){
 }
 function dessinerProfil(){
   const d = donneesProfil(), conseils = [];
-  d.compo.forEach(c => { if (c.n < c.min) conseils.push(`Ajoutez **au moins ${c.min - c.n} image${c.min - c.n > 1 ? "s" : ""}** dans « ${nomCat(c.cat)} » (minimum pour commencer, **20 maximum** par famille).`); });
+  { const m = d.compo.filter(c => c.n < c.min).map(c => `**${c.min - c.n}** « ${nomCat(c.cat)} »`); if (m.length) conseils.push(`Il manque au moins ${m.join(", ")} pour commencer (20 au maximum par famille).`); }
   if (d.sans) conseils.push(`${d.sans} image${d.sans > 1 ? "s n'ont" : " n'a"} pas encore de « pourquoi ».`);
   const vide = t => el("p", {class:"petit", style:"margin:10px 0 0", text:t});
   $("#profilVue").replaceChildren(
@@ -3543,13 +3602,13 @@ function dessinerAccueil(){
   const assez = Object.keys(CATS).every(c => p.fiches.filter(f => f.cat === c).length >= minCat(c, L));
   const d0 = donneesProfil();
   const etapes = [
-    ["Configurer l'outil", "Installez **LM Studio** et le modèle conseillé, démarrez le serveur avec **CORS**, puis cliquez sur **Tester**. Tout est dans la configuration ci-dessus ; le tutoriel complet est dans Documentation.", etat.connecte ? "Connecté" : "À faire", etat.connecte, "config"],
-    ["Vos images", "Au moins **8** « J'aime », **4** « Je n'aime pas », **4** « Hors champ », **3** « Mes créations » (20 au maximum par famille). L'IA les décrit ; **vérifiez**, corrigez et écrivez le **pourquoi**.", assez ? `${nImg} image${nImg > 1 ? "s" : ""}` : `${Math.min(nImg, minTot)}/${minTot} images minimum`, assez, "images"],
-    ["Vos mots", "Qui vous êtes, votre **projet en cours** et vos **goûts**. Cliquez les mots proposés, puis **précisez avec vos mots**.", `${r}/${t} réponses`, r === t, "moi"],
-    ["Votre profil", "Votre **signature**, ce que vous évitez, vos **tendances graphiques**. Dites ce qui vous semble faux et gardez une **photo du profil**.", d0.fiches.length ? "À lire" : "Après les images", false, "profil"],
-    ["Vos choix", "Une dizaine de **duels**, avec une raison à chaque fois : l'IA apprend **ce qui compte** quand il faut trancher.", p.duels.length >= 10 ? `${p.duels.length} duels` : `${p.duels.length}/10 duels`, p.duels.length >= 10, "duels"],
-    ["Votre séance", "Une page par étape : Profil, Pistes, Décision, **Fabrication sans IA**, Critique, Bilan. Vous choisissez ce qui passe d'un assistant à l'autre.", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"],
-    ["Garder une trace", "Le **bilan imprimable** (étapes 04 et 06), puis Réglages → **Exporter mon projet**.", "", false, "reglages"]];
+    ["Configurer l'outil", "LM Studio, le modèle, puis **Tester**.", etat.connecte ? "Connecté" : "À faire", etat.connecte, "config"],
+    ["Vos images", "Ce que vous **aimez**, **rejetez**, ce qui vous **intrigue**, vos **créations**.", assez ? `${nImg} image${nImg > 1 ? "s" : ""}` : `${Math.min(nImg, minTot)}/${minTot} images minimum`, assez, "images"],
+    ["Vos mots", "Qui vous êtes, votre **projet**, vos **goûts**.", `${r}/${t} réponses`, r === t, "moi"],
+    ["Votre profil", "Votre **signature**, calculée à partir de vos images.", d0.fiches.length ? "À lire" : "Après les images", false, "profil"],
+    ["Vos choix", "Des **duels** pour montrer ce qui compte.", p.duels.length >= 10 ? `${p.duels.length} duels` : `${p.duels.length}/10 duels`, p.duels.length >= 10, "duels"],
+    ["Votre séance", "Quatre assistants, une étape sans IA. **Vous décidez.**", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"],
+    ["Garder une trace", "Le **bilan imprimable** et l'**export**.", "", false, "reglages"]];
   $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s2, ok, id], k) => el("li", {}, el("button", {class:"ligne" + (ok ? " fait" : ""), onclick:() => id === "config" ? ($("#config").open = true, $("#config").scrollIntoView({behavior:"smooth", block:"start"})) : aller(id)},
     el("span", {class:"num", "aria-hidden":"true", text:String(k + 1).padStart(2, "0")}), el("div", {}, el("h3", {text:h}), el("p", {text:d})),
     el("span", {class:"etat-l"}, ok ? el("span", {class:"coche", "aria-hidden":"true"}) : null, s2), el("span", {class:"fleche", "aria-hidden":"true"})))));
@@ -3666,7 +3725,7 @@ function dessinerEvolution(){
   const H = etat.projet.historique || [];
   const actuel = (() => { const d = donneesProfil(); return {date:null, dominant:d.dominant, sig:d.sig.map(x => `${x.v} · ${x.nom}`), evi:d.evi.map(x => `${x.v} · ${x.nom}`)}; })();
   const tete = el("div", {class:"sous", style:"margin-top:64px"}, el("h3", {text:"Votre évolution"}),
-    el("p", {text:"Gardez une **photo de votre profil** à chaque séance, puis comparez : vous voyez ce qui reste **votre patte** et ce qui bouge."}));
+    el("p", {text:"Gardez une **photo du profil** à chaque séance, puis comparez."}));
   const garder = el("button", {class:"btn plein", text:"Garder une photo de ce profil", onclick:() => { if (photoProfil("à la main")) { dessinerEvolution(); toast("Photo du profil gardée"); } }});
   if (!H.length) { z.replaceChildren(tete, el("div", {class:"rangee"}, garder)); return; }
   const opts = (sel, val) => { const s = el("select", {}, [...H.map(h => el("option", {value:h.id, text:dateCourte(h.date) + (h.projet ? " · " + h.projet : "")})), el("option", {value:"maintenant", text:"Maintenant"})]); s.value = val; return s; };
@@ -3746,8 +3805,8 @@ document.querySelectorAll(".doc-sommaire a, [data-ancre]").forEach(a => a.addEve
 $("#loupe").addEventListener("click", e => { if (e.target.id === "loupe") e.target.close(); });
 /* Sommaire : la partie où l'on se trouve est mise en évidence */
 function majSommaire(){
-  if ($("#demarche").hidden) return;
-  const parts = [...document.querySelectorAll(".doc-partie")], ligne = window.innerHeight * .35;
+  const page = ["demarche", "tuto"].map(i => document.getElementById(i)).find(x => x && !x.hidden); if (!page) return;
+  const parts = [...page.querySelectorAll(".doc-partie")], ligne = window.innerHeight * .35;
   let cur = parts[0];
   parts.forEach(x => { if (x.getBoundingClientRect().top <= ligne) cur = x; });
   if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = parts[parts.length - 1];
@@ -3758,6 +3817,8 @@ window.addEventListener("scroll", () => { if (!sommairePrevu) { sommairePrevu = 
 
 /* ===== Événements ===== */
 document.querySelectorAll("[data-onglet]").forEach(b => b.addEventListener("click", () => aller(b.dataset.onglet)));
+document.querySelectorAll("#sousUnivers [data-sous]").forEach(b => b.addEventListener("click", () => aller(b.dataset.sous)));
+$("#btnReglages").addEventListener("click", () => aller("reglages"));
 document.querySelectorAll("[data-aller]").forEach(b => b.addEventListener("click", () => aller(b.dataset.aller)));
 $("#btnTester").addEventListener("click", tester);
 $("#ctaSecond").addEventListener("click", () => $("#commentCa").scrollIntoView({behavior:"smooth", block:"start"}));
