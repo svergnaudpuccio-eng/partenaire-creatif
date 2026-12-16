@@ -500,7 +500,10 @@ dialog.ferme{animation:fermeture .18s ease forwards}
 .pastille.alerte{background:#d4a017}
 .bandeau{position:sticky;top:64px;z-index:9;max-width:1280px;margin:0 auto;padding:0 28px}
 .bandeau > div{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:color-mix(in srgb, var(--err) 10%, var(--bg));
-  border:1px solid color-mix(in srgb, var(--err) 40%, transparent);border-radius:var(--r);padding:12px 16px;font-size:14px;animation:monte .3s var(--doux);backdrop-filter:blur(8px)}
+  border:1px solid color-mix(in srgb, var(--err) 40%, transparent);border-radius:var(--r);padding:12px 16px;font-size:14px;animation:monte .3s var(--doux)}
+.bandeau.synchro > div{background:var(--bg);border-color:var(--line)}
+.synchro-etat{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin:18px 0 10px}
+.synchro-etat .pastille{flex:none}
 .bandeau.alerte > div{background:color-mix(in srgb, #d4a017 12%, var(--bg));border-color:color-mix(in srgb, #d4a017 45%, transparent)}
 .bandeau b{font-weight:600;margin-right:6px}
 .diagnostic:empty{display:none}
@@ -771,6 +774,7 @@ body{overflow-x:clip}
   <div class="pa-globale" id="paGlobale" aria-hidden="true"><i></i></div>
 </header>
 <div class="bandeau" id="bandeau" hidden role="alert"></div>
+<div class="bandeau synchro" id="bandeauSynchro" hidden><div><span><b>Fichier de synchronisation</b><span id="synchroTexte"></span></span><span class="rangee" style="margin:0"><button class="btn mini plein" id="synchroReprendre">Reprendre</button><button class="btn mini discret" id="synchroMasquer">Plus tard</button></span></div></div>
 
 <main>
 <!-- ACCUEIL -->
@@ -986,6 +990,15 @@ body{overflow-x:clip}
         <button class="btn" id="btnImporter">Importer</button>
         <input type="file" id="fichierProjet" accept=".json,application/json" class="cache">
       </div>
+      <h3 style="margin-top:32px">Retrouver mon travail sur un autre appareil</h3>
+      <p>Reliez le site à un fichier rangé dans un dossier synchronisé (OneDrive, Google Drive, Dropbox…). Chaque modification y est écrite automatiquement. Sur l'autre ordinateur, ouvrez ce même fichier : vous reprenez là où vous en étiez. Le fichier reste chez vous : il ne passe par aucun service d'IA.</p>
+      <div class="synchro-etat"><span class="pastille" id="synchroPastille"></span><span id="synchroEtat">Aucun fichier relié.</span></div>
+      <div class="rangee" id="synchroBoutons">
+        <button class="btn plein" id="synchroCreer">Créer le fichier</button>
+        <button class="btn" id="synchroOuvrir">Ouvrir un fichier existant</button>
+        <button class="btn discret" id="synchroDelier" hidden>Délier</button>
+      </div>
+      <p class="aide-petite" id="synchroAide" style="font-size:13px;color:var(--muted)">Fonctionne dans Chrome et Edge sur ordinateur. Ne travaillez pas sur deux appareils en même temps : la dernière modification enregistrée l'emporte.</p>
       <details style="margin-top:20px"><summary>Fichiers texte et remise à zéro</summary>
         <div class="rangee" id="telechargements" style="margin:12px 0"></div>
         <button class="btn discret" id="btnEffacer">Tout effacer de ce navigateur</button>
@@ -1619,7 +1632,88 @@ const BASE = {
   }
 };
 let minuterie = null;
-function sauver(){ clearTimeout(minuterie); minuterie = setTimeout(() => BASE.ecrire(etat.projet), 400); }
+function sauver(){ etat.projet.modifie = Date.now(); clearTimeout(minuterie); minuterie = setTimeout(() => { BASE.ecrire(etat.projet); SYNCHRO.planifier(); }, 400); }
+
+/* ===== Fichier de synchronisation (File System Access API : Chrome, Edge) ===== */
+const SYNCHRO = {
+  poignee:null, ok:false, ecriture:null, minut:null, dernier:null, erreur:"",
+  possible: "showSaveFilePicker" in window && "showOpenFilePicker" in window,
+  async garderPoignee(h){
+    const db = await BASE.ouvrir(); if (!db) return;
+    try { await new Promise((ok, ko) => { const t = db.transaction("projet", "readwrite"); const o = t.objectStore("projet"); h ? o.put(h, "fichier") : o.delete("fichier"); t.oncomplete = ok; t.onerror = () => ko(t.error); }); } catch (e) {}
+  },
+  async lirePoignee(){
+    const db = await BASE.ouvrir(); if (!db) return null;
+    try { return await new Promise((ok, ko) => { const q = db.transaction("projet").objectStore("projet").get("fichier"); q.onsuccess = () => ok(q.result || null); q.onerror = () => ko(q.error); }); } catch (e) { return null; }
+  },
+  async permission(demander){
+    if (!this.poignee) return false;
+    const o = {mode:"readwrite"};
+    try { if (await this.poignee.queryPermission(o) === "granted") return true; return demander ? await this.poignee.requestPermission(o) === "granted" : false; }
+    catch (e) { return false; }
+  },
+  async lireFichier(){
+    const f = await this.poignee.getFile(), t = await f.text();
+    if (!t.trim()) return null;
+    const p = JSON.parse(t); if (!Array.isArray(p.fiches)) throw new Error("ce fichier n'est pas un projet Partenaire Créatif");
+    return p;
+  },
+  /* Relie le fichier : garde la version la plus récente des deux (ce navigateur ou le fichier) */
+  async relier(h, creation){
+    this.poignee = h; this.ok = true; this.erreur = ""; await this.garderPoignee(h);
+    let distant = null;
+    if (!creation) { try { distant = await this.lireFichier(); } catch (e) { this.erreur = e.message; this.ok = false; this.maj(); return toast("Fichier illisible"); } }
+    const local = etat.projet;
+    const localVide = !local.fiches.length && !local.duels.length && !(local.modifie);
+    if (distant && ((distant.modifie || 0) > (local.modifie || 0) || localVide)) {
+      appliquerProjet(distant); BASE.ecrire(etat.projet); this.dernier = new Date(); toast("Travail repris depuis " + h.name);
+    } else { await this.ecrire(); toast("Synchronisé avec " + h.name); }
+    this.maj(); $("#bandeauSynchro").hidden = true;
+  },
+  planifier(){ if (!this.poignee || !this.ok) return; clearTimeout(this.minut); this.minut = setTimeout(() => this.ecrire(), 1200); },
+  async ecrire(){
+    if (!this.poignee || !this.ok) return;
+    if (this.ecriture) { await this.ecriture; }
+    this.ecriture = (async () => {
+      try { const w = await this.poignee.createWritable(); await w.write(JSON.stringify(etat.projet)); await w.close(); this.dernier = new Date(); this.erreur = ""; }
+      catch (e) { this.erreur = "écriture impossible (" + (e.message || e.name) + ")"; if (e.name === "NotAllowedError") this.ok = false; }
+    })();
+    await this.ecriture; this.ecriture = null; this.maj();
+  },
+  maj(){
+    const e = $("#synchroEtat"); if (!e) return;
+    const nom = this.poignee?.name;
+    $("#synchroCreer").hidden = !!nom || !this.possible; $("#synchroOuvrir").hidden = !this.possible;
+    $("#synchroOuvrir").textContent = nom ? "Changer de fichier" : "Ouvrir un fichier existant";
+    $("#synchroDelier").hidden = !nom;
+    const pa = $("#synchroPastille"); pa.className = "pastille" + (nom && this.ok && !this.erreur ? " ok" : nom ? " alerte" : "");
+    if (!this.possible) e.textContent = "Ce navigateur ne peut pas relier de fichier. Utilisez Chrome ou Edge sur ordinateur, ou l'export / import.";
+    else if (!nom) e.textContent = "Aucun fichier relié.";
+    else if (this.erreur) e.textContent = `${nom} : ${this.erreur}`;
+    else if (!this.ok) e.textContent = `${nom} : cliquez sur « Reprendre » pour autoriser l'accès.`;
+    else e.textContent = `Relié à ${nom}` + (this.dernier ? ` · enregistré à ${this.dernier.toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit", second:"2-digit"})}` : "");
+  },
+  async demarrer(){
+    if (!this.possible) return this.maj();
+    const h = await this.lirePoignee(); if (!h) return this.maj();
+    this.poignee = h;
+    if (await this.permission(false)) await this.relier(h, false);
+    else { this.ok = false; $("#synchroTexte").textContent = ` Reprendre votre travail depuis « ${h.name} » ? Le navigateur va vous demander l'autorisation.`; $("#bandeauSynchro").hidden = false; }
+    this.maj();
+  }
+};
+const TYPES_JSON = [{description:"Projet Partenaire Créatif", accept:{"application/json":[".json"]}}];
+function brancherSynchro(){
+$("#synchroCreer").addEventListener("click", async () => {
+  try { const h = await showSaveFilePicker({suggestedName:"partenaire-creatif.json", types:TYPES_JSON}); await SYNCHRO.relier(h, true); } catch (e) { if (e.name !== "AbortError") toast("Fichier non créé"); }
+});
+$("#synchroOuvrir").addEventListener("click", async () => {
+  try { const [h] = await showOpenFilePicker({types:TYPES_JSON}); if (await h.requestPermission({mode:"readwrite"}) !== "granted") return toast("Accès refusé"); await SYNCHRO.relier(h, false); } catch (e) { if (e.name !== "AbortError") toast("Fichier non ouvert"); }
+});
+$("#synchroDelier").addEventListener("click", async () => { SYNCHRO.poignee = null; SYNCHRO.ok = false; SYNCHRO.dernier = null; SYNCHRO.erreur = ""; await SYNCHRO.garderPoignee(null); SYNCHRO.maj(); toast("Fichier délié (il reste sur votre disque)"); });
+$("#synchroReprendre").addEventListener("click", async () => { if (await SYNCHRO.permission(true)) await SYNCHRO.relier(SYNCHRO.poignee, false); else toast("Accès refusé"); });
+$("#synchroMasquer").addEventListener("click", () => { $("#bandeauSynchro").hidden = true; });
+}
 
 /* ===== Utilitaires ===== */
 const $ = s => document.querySelector(s);
@@ -2736,17 +2830,18 @@ function jouerIntro(){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
   const PHRASES = ["Des pages blanches à longueur de journée ?", "La peur de perdre votre patte ?", `Voici ${nom}.`, "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
-  const scenes = PHRASES.map(t => {
+  const scenes = PHRASES.map((t, s) => {
     const lettres = [];
     const p = el("p", {class:"intro-phrase"}, t.split(" ").flatMap((m, k, tout) => {
-      const mot = el("span", {class:"mot"}, [...m].map(c => { const l = el("span", {class:"l", text:c}); lettres.push(l); return l; }));
+      const cle = s === PHRASES.length - 1 && k >= tout.length - 4;      /* « y voir plus clair » : la mise au point */
+      const mot = el("span", {class:cle ? "mot cle" : "mot"}, [...m].map(c => { const l = el("span", {class:"l", text:c}); l.cle = cle; lettres.push(l); return l; }));
       return k < tout.length - 1 ? [mot, " "] : [mot];
     }));
     return {p, lettres};
   });
   $("#introScene").replaceChildren(...scenes.map(x => x.p));
   document.body.classList.add("intro-active");
-  const DISTANCE = 2600, FIN_TEXTE = .86;
+  const DISTANCE = 3000, FIN_TEXTE = .88;
   let cible = 0, affiche = 0, fini = false, dernier = performance.now(), invAff = 0, dtCourant = 16;
   const avancer = d => { if (fini) return; cible = Math.min(1, Math.max(0, cible + d / DISTANCE)); intro.classList.toggle("avance", cible > .01); };
   const molette = e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1); avancer(Math.max(-110, Math.min(110, d))); };
@@ -2761,10 +2856,15 @@ function jouerIntro(){
     scenes.forEach(({p, lettres}, k) => {
       const u = (affiche - k * seg) / seg;                              /* avancement dans cette phrase */
       const n = lettres.length, dernier = k === scenes.length - 1;
+      /* dernière phrase : « y voir plus clair » reste flou, puis la mise au point se fait et le reste s'efface un peu */
+      const net = dernier ? lisse(borne((u - .5) / .38)) : 1;
+      if (dernier) p.style.setProperty("--net", net.toFixed(3));
       lettres.forEach((l, i) => {
-        const t = lisse(borne((u / .62) * (1 + 10 / n) - i / n));       /* les lettres se dévoilent de gauche à droite */
-        l.style.opacity = String(.08 + .92 * t);
-        l.style.filter = t < 1 ? `blur(${(1 - t) * 6}px)` : "none";
+        const t = lisse(borne((u / (dernier ? .45 : .62)) * (1 + 10 / n) - i / n));   /* les lettres se dévoilent de gauche à droite */
+        const flou = l.cle ? Math.max((1 - t) * 6, (1 - net) * 9) : (1 - t) * 6;
+        const op = l.cle ? .08 + .92 * t * (.45 + .55 * net) : (.08 + .92 * t) * (dernier ? 1 - .62 * net : 1);
+        l.style.opacity = String(op);
+        l.style.filter = flou > .05 ? `blur(${flou.toFixed(2)}px)` : "none";
         l.style.transform = `translateY(${(1 - t) * .18}em)`;
       });
       const sortie = dernier ? 0 : lisse(borne((u - .8) / .2));         /* puis la phrase s'efface vers le haut */
@@ -2776,8 +2876,8 @@ function jouerIntro(){
     });
     /* pendant « La peur de perdre votre patte ? », le fond prend l'autre couleur du thème, puis revient */
     const u2 = (affiche - seg) / seg;
-    const invCible = lisse(borne((u2 + .35) / .7)) * (1 - lisse(borne((u2 - .65) / .7)));
-    invAff += (invCible - invAff) * Math.min(1, dtCourant / 900);        /* le changement de couleur prend son temps */
+    const invCible = lisse(borne((u2 + .5) / .9)) * (1 - lisse(borne((u2 - .55) / .95)));
+    invAff += (invCible - invAff) * Math.min(1, dtCourant / 1700);        /* le changement de couleur prend son temps */
     intro.style.setProperty("--inv", invAff.toFixed(3));
     const r = lisse(borne((affiche - FIN_TEXTE) / (1 - FIN_TEXTE)));    /* le site monte par-dessus, comme un rideau */
     $("#introRideau").style.transform = `translateY(${(1 - r) * 105}%)`;
@@ -2813,6 +2913,7 @@ function jouerIntro(){
   try { await navigator.storage?.persist?.(); } catch (e) {}
   etat.detecte = detecterMateriel();
   appliquerProjet(await BASE.lire());
+  brancherSynchro(); SYNCHRO.demarrer();
   majDefilement(); jouerIntro();
   majStatut(); placerIndicateur(); document.fonts?.ready.then(placerIndicateur); tester(true);
 })();
