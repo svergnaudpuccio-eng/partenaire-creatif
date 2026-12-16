@@ -2496,7 +2496,7 @@ function calculerProfil(){
 }
 function dessinerProfil(){
   const d = donneesProfil(), conseils = [];
-  d.compo.forEach(c => { if (c.n < c.min) conseils.push(`Ajoutez **au moins ${c.min - c.n} image${c.min - c.n > 1 ? "s" : ""}** dans « ${nomCat(c.cat)} » (minimum pour commencer, vous pouvez en mettre plus).`); });
+  d.compo.forEach(c => { if (c.n < c.min) conseils.push(`Ajoutez **au moins ${c.min - c.n} image${c.min - c.n > 1 ? "s" : ""}** dans « ${nomCat(c.cat)} » (minimum pour commencer, **20 maximum** par famille).`); });
   if (d.sans) conseils.push(`${d.sans} image${d.sans > 1 ? "s n'ont" : " n'a"} pas encore de « pourquoi ».`);
   const vide = t => el("p", {class:"petit", style:"margin:10px 0 0", text:t});
   $("#profilVue").replaceChildren(
