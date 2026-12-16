@@ -1132,6 +1132,59 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 .etape-tuto p{margin:0 !important}
 .etape-tuto .capture{margin:16px 0 0}
 .etape-tuto .capture img{border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+
+/* ===== Revue de design (décembre) ===== */
+/* Bandeau de problème : seulement là où l'on se sert de l'IA ; ailleurs la pastille suffit */
+body[data-page="accueil"] #bandeau,body[data-page="tuto"] #bandeau,body[data-page="demarche"] #bandeau,body[data-page="reglages"] #bandeau{display:none !important}
+#indicateur{transition:transform .45s var(--doux), width .45s var(--doux), opacity .25s}
+.o-court{display:none}
+/* Mon univers : les sous-onglets deviennent des onglets soulignés (comme les étapes de la séance) */
+.sous-onglets{background:none;border-radius:0;padding:0;gap:0;width:auto;border-bottom:1px solid var(--line);margin:0 0 28px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.sous-onglets button{border-radius:0;padding:10px 18px 12px;font-size:15px;position:relative;margin-bottom:-1px;border-bottom:2px solid transparent;flex:none}
+.sous-onglets button:first-child{padding-left:0}
+.sous-onglets button[aria-current="true"]{background:none;box-shadow:none;color:var(--ink);border-bottom-color:var(--ink)}
+/* Affichage de la grille : un simple choix en texte, plus une troisième rangée de pilules */
+.vue-grille{background:none !important;padding:0 !important;gap:14px;margin:0 0 14px}
+.vue-grille button{padding:4px 0 !important;font-size:13px !important;background:none !important;color:var(--muted) !important;border-radius:0 !important;border-bottom:1px solid transparent !important}
+.vue-grille button[aria-pressed="true"]{color:var(--ink) !important;border-bottom-color:var(--ink) !important;box-shadow:none !important}
+.vue-grille[hidden]{display:none !important}
+/* Accueil : des emplacements au trait, pas des blocs gris qui ressemblent à un chargement */
+.collage .cadre-vide{background:none !important;border:1px solid var(--line) !important;opacity:.7}
+/* Zones de clic : au moins 24 px de haut */
+.lien-mini{padding:4px 2px;margin:-4px 0;display:inline-block;line-height:1.2}
+details > summary{min-height:24px}
+.btn.mini{min-height:28px}
+:is(#demarche,#tuto) .doc-partie a{padding-block:3px}
+/* Documentation et Tuto : rien ne dépasse sur un petit écran */
+.doc{grid-template-columns:minmax(0,1fr)}
+.doc-corps,.doc-partie,.doc-partie > div{min-width:0}
+:is(#demarche,#tuto) code,:is(#demarche,#tuto) a,:is(#demarche,#tuto) b{overflow-wrap:anywhere}
+:is(#demarche,#tuto) pre.arbo{max-width:100%;white-space:pre}
+.pas,.regles{grid-template-columns:minmax(0,1fr)}
+.pas > li,.regles > li{min-width:0}
+@media (max-width:900px){
+  .une-visuel:has(.cadre-vide){order:1;height:200px !important;max-height:200px}
+}
+@media (max-width:640px){
+  .onglets{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}
+  .onglets button{padding:8px 2px;font-size:13px;text-align:center}
+  .o-long{display:none}.o-court{display:inline}
+  .droite .etat{padding:8px;margin:-8px 0}
+  .droite .etat .pastille{width:10px;height:10px}
+  /* Séance : six étapes visibles d'un coup, numéros seulement (le nom est le titre de la page) */
+  #seance .parcours{overflow:visible}
+  #seance .parcours button{min-width:0;flex:1 1 0;padding:8px 0 10px;text-align:center}
+  #seance .parcours button b{display:none}
+  #seance .parcours .p-haut{justify-content:center}
+  #seance .parcours .p-num{font-size:15px}
+  .choix-seg{flex-wrap:nowrap;max-width:100%}
+  .choix-seg button{padding:6px 10px;font-size:13px;white-space:nowrap}
+  .sous-onglets button{padding:10px 12px 12px;font-size:14px}
+  .bandeau > div{padding:8px 8px 8px 14px;flex-wrap:nowrap;gap:8px;font-size:13px}
+  .bandeau .b-texte{display:none}
+  .bandeau .rangee{flex-wrap:nowrap;gap:2px}
+  .bandeau .btn{white-space:nowrap;padding-inline:10px}
+}
 </style>
 </head>
 <body>
@@ -1150,9 +1203,9 @@ body:has(#accueil:not([hidden])) .pied{display:none}
     <span class="indicateur" id="indicateur" aria-hidden="true"></span>
     <button role="tab" data-onglet="accueil" aria-selected="true">Accueil</button>
     <button role="tab" data-onglet="tuto" aria-selected="false">Tuto</button>
-    <button role="tab" data-onglet="univers" aria-selected="false">Mon univers</button>
+    <button role="tab" data-onglet="univers" aria-selected="false" aria-label="Mon univers"><span class="o-long">Mon univers</span><span class="o-court" aria-hidden="true">Univers</span></button>
     <button role="tab" data-onglet="seance" aria-selected="false">Séance</button>
-    <button role="tab" data-onglet="demarche" aria-selected="false">Documentation</button>
+    <button role="tab" data-onglet="demarche" aria-selected="false" aria-label="Documentation"><span class="o-long">Documentation</span><span class="o-court" aria-hidden="true">Doc</span></button>
   </nav>
   <div class="droite">
     <button class="etat" id="btnEtat" title="Configuration de l'IA"><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></button>
@@ -1338,7 +1391,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
         <div class="saisie">
           <button class="btn btn-icone" id="btnImage" title="Joindre une image" aria-label="Joindre une image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg></button>
           <input type="file" id="imageEssai" class="cache">
-          <textarea id="message" rows="1" placeholder="Écrire à l'assistant…" aria-label="Message"></textarea>
+          <textarea id="message" rows="1" placeholder="Écrire à l'assistant…" data-court="Écrire…" aria-label="Message"></textarea>
           <button class="btn btn-idees" id="btnIdees" type="button" hidden>Idées</button>
           <button class="btn plein" id="btnEnvoyer">Envoyer</button>
         </div>
@@ -1659,6 +1712,158 @@ body:has(#accueil:not([hidden])) .pied{display:none}
           <p class="retenu"><b>Décision :</b> Le projet devient le <b>Partenaire Créatif</b> : il ne produit aucune image, il nous aide à mettre en question nos propres choix.</p>
         </div></article>
 
+        <article class="essai"><div>
+          <h5><span class="n">Essai 02</span> Lire la liste d'outils avec la règle du workshop</h5>
+          <p>La consigne interdit d'envoyer des documents personnels à un service d'IA. Or nos références, nos travaux et nos goûts <i>sont</i> des documents personnels. Ce point a orienté tous nos tests : chercher d'abord ce qui tourne en local, et qui sait regarder une image.</p>
+          <p class="retenu"><b>Décision :</b> Deux critères pour la suite : <b>local</b> et <b>capable de voir</b>.</p>
+        </div></article>
+
+        <h4 class="jour">Du 11 au 14 décembre · tests d'outils</h4>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 03</span> Ollama et AnythingLLM, sur Mac</h5>
+          <p class="meta">Ollama · AnythingLLM · Mac</p>
+          <p>Premier essai : un modèle local avec Ollama, et AnythingLLM pour lui donner nos documents. L'installation se fait, la conversation fonctionne.</p>
+          <p class="a-completer">À compléter : ce qui a bloqué sur Mac (vitesse, mémoire, images ?).</p>
+          <p class="retenu"><b>Décision :</b> Nous cherchons une autre machine et un autre logiciel.</p>
+          <figure class="capture" data-src="captures/carnet-01-mac.png"><figcaption>Les premiers essais sur Mac.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 04</span> La tentation du « semi-LLM »</h5>
+          <p class="meta">modèle local + Gemini en ligne</p>
+          <p>Pour gagner en puissance, nous avons imaginé un montage hybride : le modèle local pour les documents sensibles, Gemini en ligne pour le reste. Sur le papier, le meilleur des deux.</p>
+          <p>En pratique, la frontière entre « sensible » et « pas sensible » est floue : une référence aimée dit déjà beaucoup de nous. Et le montage dépend d'un compte et d'un service que nous ne maîtrisons pas.</p>
+          <p class="retenu"><b>Décision :</b> Abandon. <b>Tout en local</b>, quitte à travailler avec un modèle plus modeste.</p>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 05</span> Claude, assistant de conception</h5>
+          <p class="meta">Claude (Anthropic) · en ligne · aucune image ni donnée personnelle envoyée</p>
+          <p>Nous avons utilisé Claude pour comprendre les outils, écrire les tutoriels, puis coder le site. Deux limites sont vite apparues : le quota de messages, qui coupe le travail au milieu, et le fait de dépendre d'un service en ligne pour un outil qui veut justement s'en passer.</p>
+          <p class="retenu"><b>Décision :</b> Claude sert à <b>fabriquer l'outil</b> (axe 1), jamais à traiter nos images ou nos goûts. L'outil, lui, tourne sans lui.</p>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 06</span> LM Studio, sur un PC avec carte graphique</h5>
+          <p class="meta">LM Studio · Windows · NVIDIA RTX 4070 Super, 12 Go</p>
+          <p>Nous passons sur un PC Windows équipé d'une carte graphique de 12 Go, avec LM Studio : gratuit, une interface claire, un réglage du contexte, et surtout un serveur local auquel d'autres programmes peuvent parler.</p>
+          <p class="retenu"><b>Décision :</b> LM Studio devient notre base de travail.</p>
+          <figure class="capture" data-src="captures/carnet-02-lmstudio.png"><figcaption>LM Studio sur le PC.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 07</span> Trouver un modèle qui voit les images</h5>
+          <p class="meta">Qwen3-VL-8B-Instruct · quantification Q4_K_M · environ 5 Go</p>
+          <p>Un modèle de texte seul ne peut pas décrire une affiche : il faut un modèle « vision ». Il doit aussi tenir dans 12 Go avec assez de place pour la conversation. Qwen3-VL-8B, compressé en Q4_K_M, coche les deux cases.</p>
+          <p class="retenu"><b>Décision :</b> Un modèle ouvert (licence Apache 2.0), qui voit, et qui tourne chez nous.</p>
+          <figure class="capture" data-src="captures/carnet-03-modele.png"><figcaption>Le modèle choisi dans LM Studio.</figcaption></figure>
+        </div></article>
+
+        <h4 class="jour">Mardi 15 décembre · brief et protocole</h4>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 08</span> Quatre conversations, quatre rôles</h5>
+          <p class="meta">LM Studio · 4 discussions · Cartographe, Éclaireur, Critique, Contradicteur</p>
+          <p>Un seul assistant qui fait tout donne des réponses molles et complaisantes. Nous avons ouvert quatre conversations dans LM Studio, chacune avec sa consigne : faire le point, proposer des pistes, critiquer un essai, contredire une décision.</p>
+          <p>L'Éclaireur est ensuite devenu l'<b>Archiviste</b> : son vrai travail est de fouiller nos références, pas d'aller ailleurs.</p>
+          <p class="retenu"><b>Décision :</b> Un assistant, un rôle, une température : 0,2 pour faire le point, 0,7 pour contredire.</p>
+          <figure class="capture" data-src="captures/carnet-04-quatre-fils.png"><figcaption>Les quatre discussions dans LM Studio.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 09</span> Les premières réponses de l'Archiviste</h5>
+          <p class="meta">Qwen3-VL-8B · température 0,6</p>
+          <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté au « hors champ »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
+          <p class="retenu"><b>Décision :</b> Les pistes deviennent vérifiables : on sait d'où elles viennent.</p>
+          <figure class="capture" data-src="captures/carnet-05-archiviste-avant.png"><figcaption>Une réponse avant la réécriture.</figcaption></figure>
+          <figure class="capture" data-src="captures/carnet-06-archiviste-apres.png"><figcaption>La même demande après.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 10</span> Décrire une image sans l'admirer</h5>
+          <p class="meta">consigne d'analyse · température 0,1 · réponse en JSON</p>
+          <p>Laissé libre, le modèle décrit une image avec des adjectifs flatteurs. Nous avons construit une <b>fiche</b> : huit caractéristiques à choix fermés (grille, densité, typographie, graisse, couleur, matière, tension…), la part de vide, le point focal, trois phrases factuelles. Nous avons ajouté l'axe « <b>Tension visuelle</b> », qui manquait pour parler de composition.</p>
+          <p class="retenu"><b>Décision :</b> Une fiche qu'on peut <b>vérifier et corriger</b>, et comparer d'une image à l'autre.</p>
+          <p>Pour gagner en précision, nous avons ensuite ajouté une <b>définition de chaque valeur</b> (ce que « modulaire » ou « saturée » veut dire), et une <b>lecture en deux temps</b> quand la machine le permet : le modèle observe d'abord l'image zone par zone, puis remplit la fiche en s'appuyant sur ses observations. La taille de l'image envoyée s'adapte à la mémoire de la carte graphique.</p>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 11</span> L'ordre de la séance</h5>
+          <p>Dans quel ordre appeler les assistants ? Nous avons fixé : <b>Profil → Pistes → Décision → Fabrication sans IA → Critique → Bilan</b>. L'étape de fabrication reste volontairement humaine : c'est là que le geste de design se joue.</p>
+          <p class="retenu"><b>Décision :</b> Six étapes, une seule sans IA, et c'est la plus importante.</p>
+        </div></article>
+
+        <h4 class="jour">Mercredi 16 décembre · expérimentation</h4>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 12</span> « HTTP 400 »</h5>
+          <p class="meta">serveur LM Studio · format de réponse JSON imposé</p>
+          <p>Les premières analyses par le serveur échouaient avec une erreur 400 : le serveur refusait la forme de notre demande, en particulier le format de réponse strict (JSON) que nous imposions.</p>
+          <p class="retenu"><b>Décision :</b> Un format de secours : si le format strict est refusé, on redemande en texte simple, puis on lit le JSON.</p>
+          <figure class="capture" data-src="captures/carnet-07-erreur-400.png"><figcaption>L'erreur 400.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 13</span> « Channel Error »</h5>
+          <p class="meta">grandes images · contexte trop long</p>
+          <p>Deuxième mur : une « Channel Error » sans explication. Nous avons compris qu'elle venait de la mémoire : des images envoyées en pleine taille et un contexte trop long pour la carte.</p>
+          <p class="retenu"><b>Décision :</b> Les images sont réduites avant l'envoi, et les erreurs sont traduites en français avec la marche à suivre. Puis enfin : « c'est bon, ça marche ».</p>
+          <figure class="capture" data-src="captures/carnet-08-channel-error.png"><figcaption>La « Channel Error » dans LM Studio.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 14</span> Montrer ses choix, pas seulement les dire</h5>
+          <p>Nos goûts écrits ne suffisaient pas : on aime parfois des choses contradictoires. Nous avons ajouté les <b>duels</b> (deux images, un choix, une raison) et la possibilité de joindre une image de son essai à l'étape Critique.</p>
+          <p class="retenu"><b>Décision :</b> L'IA apprend ce que l'on choisit quand il faut trancher.</p>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 15</span> Du tutoriel à l'outil</h5>
+          <p class="meta">une page HTML · stockage dans le navigateur · GitHub Pages</p>
+          <p>À la main, la méthode demande de copier-coller fiches et consignes d'une conversation à l'autre : long, et source d'erreurs. Nous avons d'abord écrit un tutoriel très détaillé, puis décidé d'en faire un site d'une seule page qui parle directement à LM Studio et garde tout dans le navigateur.</p>
+          <p class="retenu"><b>Décision :</b> La méthode reste reproductible avec les consignes fournies (fichiers 00 à 07) ; le site la rend simplement plus rapide.</p>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 16</span> Une analyse qui ne s'arrête plus</h5>
+          <p>Une analyse d'image a tourné beaucoup trop longtemps, en consommant des tokens, sans qu'on sache comment l'arrêter.</p>
+          <p class="retenu"><b>Décision :</b> Un bouton pour arrêter, une barre de progression en direct, et un nombre d'images limité selon la mémoire du modèle et le matériel (20 par famille au maximum).</p>
+          <figure class="capture" data-src="captures/carnet-09-analyse.png"><figcaption>L'analyse bloquée.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 17</span> « LM Studio ne répond pas »</h5>
+          <p>Le site affichait que LM Studio ne répondait pas, alors qu'il était ouvert. Il fallait démarrer le serveur et <b>cocher CORS</b>, sinon le navigateur bloque la connexion.</p>
+          <p class="retenu"><b>Décision :</b> Le site surveille LM Studio en continu, détecte seul le modèle chargé et dit quoi faire, étape par étape.</p>
+          <figure class="capture" data-src="captures/carnet-10-cors.png"><figcaption>L'option CORS dans LM Studio.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 18</span> Que les assistants se parlent, mais par nous</h5>
+          <p>Au début, chaque assistant ignorait ce que disait le précédent. Fallait-il tout transmettre automatiquement ? Non : ce serait laisser la machine choisir ce qui compte.</p>
+          <p class="retenu"><b>Décision :</b> Sous chaque réponse, un lien « Envoyer à l'étape suivante » : c'est nous qui choisissons ce qui passe.</p>
+        </div></article>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 19</span> Une interface qui ne fait pas « IA »</h5>
+          <p>Les premières versions ressemblaient à toutes les interfaces d'IA : des cartes, des icônes, des dégradés. Nous les avons retirées une à une : du noir et blanc, beaucoup d'air, des numéros plutôt que des pictogrammes, une page par étape, une ouverture qui pose la question avant de montrer l'outil.</p>
+          <p class="retenu"><b>Décision :</b> Un outil qui ressemble à un carnet de designer plutôt qu'à un assistant.</p>
+          <figure class="capture" data-src="captures/carnet-11-site-avant.png"><figcaption>Une première version du site.</figcaption></figure>
+          <figure class="capture" data-src="captures/carnet-12-site-apres.png"><figcaption>La version finale.</figcaption></figure>
+        </div></article>
+
+        <h4 class="jour">Jeudi 17 décembre · ce que l'on retient</h4>
+
+        <article class="essai"><div>
+          <h5><span class="n">Essai 20</span> Questions ouvertes</h5>
+          <p>Le profil calculé reflète-t-il notre patte, ou seulement les images que nous avons choisi de montrer ? Un modèle de 8 milliards de paramètres voit-il assez finement une trame ou un grain ? Et un outil codé avec une IA peut-il défendre une pratique sans IA ?</p>
+          <p class="retenu"><b>Pour la discussion :</b> Nous n'avons pas de réponse définitive : c'est ce que nous souhaitons discuter.</p>
+        </div></article>
+
+      </div>
+    </div></article>
+
     <article class="doc-partie" id="d-critique"><div>
       <h3><span class="n">7.</span> Analyse critique</h3>
       <div class="deux-d">
@@ -1842,7 +2047,7 @@ Ne cherche pas à me convaincre : je veux décider en connaissance de cause.`},
 6. Deux ou trois questions ouvertes pour relancer ma fabrication. Pas de solution toute faite.`},
   cartographe:{nom:"Le Cartographe", resume:"profil au début, bilan à la fin", temperature:0.2,
     docs:["projet","profil","adn","duels"],
-    raccourcis:["Résume mon profil graphique en 5 lignes, puis liste mes angles morts.","Quelles contradictions y a-t-il entre mon adn et mes fiches J'AIME ?","Prépare 5 lignes pour une présentation : ce qu'on a délégué et ce qu'on a gardé."],
+    raccourcis:["Résume mon profil graphique en 5 lignes, puis liste mes angles morts.","Quelles contradictions y a-t-il entre mes goûts et mes images « J'aime » ?","Prépare 5 lignes pour une présentation : ce qu'on a délégué et ce qu'on a gardé."],
     prompt:`RÔLE : LE CARTOGRAPHE. Deux usages.
 A. Si je colle des notes de séance : synthétise-les en 4 rubriques, sans ajouter ce qui n'est pas dans mes notes :
 1. Décisions humaines (ce que j'ai décidé, et pourquoi)
@@ -1938,7 +2143,7 @@ const ADN_STRUCT = [
    intro:"Le Critique s'appuie sur **ces trois critères**. Gardez-les ou **réécrivez-les avec vos mots**.", champs:[
     {cle:"critere1", label:"Critère 1", defaut:"Elle ouvre une vraie question visuelle ou formelle plutôt que d'appliquer un réflexe."},
     {cle:"critere2", label:"Critère 2", defaut:"Elle assume un choix fort sur au moins deux des cinq axes graphiques."},
-    {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références J'AIME, mes travaux et mes images HORS CHAMP."}]},
+    {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références « J'aime », mes travaux et mes images « Hors champ »."}]},
   {num:"05", titre:"Notes libres", entete:"5. Notes libres", facultatif:true,
    intro:"**Facultatif** : tout ce qui ne rentre pas dans les cases (influences, contexte du projet, contraintes).", champs:[
     {cle:"notes", label:"Notes", ex:"ex. je travaille sur un édito autour d'une légende bordelaise ; j'aime le pixel art et le dither"}]}
@@ -2095,7 +2300,8 @@ function changerStyle(redessiner = true){ appliquerStyle(); sauver(); dessinerAc
 
 /* ===== Animations ===== */
 function placerIndicateur(){
-  const b = document.querySelector('.onglets button[aria-selected="true"]'), i = $("#indicateur"); if (!b || !i) return;
+  const b = document.querySelector('.onglets button[aria-selected="true"]'), i = $("#indicateur"); if (!i) return;
+  i.style.opacity = b ? "" : "0"; if (!b) return;
   i.style.width = b.offsetWidth + "px"; i.style.transform = `translateX(${b.offsetLeft}px)`;
 }
 window.addEventListener("resize", placerIndicateur);
@@ -2508,6 +2714,7 @@ function aller(id){
   document.querySelectorAll("#sousUnivers button").forEach(b => b.setAttribute("aria-current", String(b.dataset.sous === id)));
   document.querySelectorAll(".onglets button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.onglet === onglet)));
   $("#btnReglages").classList.toggle("actif", id === "reglages");
+  document.body.dataset.page = onglet;
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== id; s.classList.remove("entree"); });
   const sec = $("#" + id); void sec.offsetWidth; sec.classList.add("entree"); placerIndicateur();
   window.scrollTo({top:0}); if (typeof majDefilement === "function") majDefilement();
@@ -2763,9 +2970,9 @@ function afficherProblemes(){
   $("#diagnostic").replaceChildren(...l.map(P => blocProbleme(P, P.brut, [el("button", {class:"btn mini", text:"Vérifier à nouveau", onclick:() => tester()}), P === PROBLEMES.eteint || P === PROBLEMES.adresse ? el("button", {class:"btn mini", text:"Chercher automatiquement", onclick:chercherServeur}) : null].filter(Boolean))));
   /* Bandeau sur toutes les pages */
   const P = grave || alerte, b = $("#bandeau");
-  if (P && !(P === PROBLEMES.eteint && !etat.dejaConnecte && !$("#accueil").hidden)) {
+  if (P && !(P === PROBLEMES.eteint && !etat.dejaConnecte)) {
     b.hidden = false; b.className = "bandeau" + (grave ? "" : " alerte");
-    b.replaceChildren(el("div", {}, el("span", {}, el("b", {text:P.titre}), P.texte || ""), el("div", {class:"rangee"},
+    b.replaceChildren(el("div", {}, el("span", {}, el("b", {text:P.titre}), el("span", {class:"b-texte", text:P.texte || ""})), el("div", {class:"rangee"},
       el("button", {class:"btn mini", text:"Que faire ?", onclick:() => ouvrirAide(P, P.brut)}), el("button", {class:"btn mini discret", text:"Masquer", onclick:() => { b.hidden = true; etat.bandeauMasque = P.titre; }}))));
     if (etat.bandeauMasque === P.titre) b.hidden = true;
   } else b.hidden = true;
@@ -2918,7 +3125,7 @@ function dessinerFamilles(){
   $("#familles").replaceChildren(...Object.keys(CATS).map(c => el("button", {"aria-pressed":String(etat.cat === c), onclick:() => { etat.cat = c; const g = $("#grille"); g.classList.remove("anime"); dessinerImages(); void g.offsetWidth; g.classList.add("anime"); setTimeout(() => g.classList.remove("anime"), 1200); }},
     nomCat(c), el("small", {text:`${etat.projet.fiches.filter(f => f.cat === c).length}/${L.max}`}))));
   const n = etat.projet.fiches.filter(f => f.cat === etat.cat).length, mi = minCat(etat.cat, L);
-  riche($("#familleAide"), CATS[etat.cat].aide + (n < mi ? ` **Au moins ${mi}** pour commencer.` : n > L.max ? ` Seules **${L.max}** seront lues par l'IA (celles avec un « pourquoi » d'abord).` : ""));
+  riche($("#familleAide"), CATS[etat.cat].aide + (n < mi ? (mi >= L.max ? ` **${mi} images** : le nombre que votre niveau permet de lire.` : ` **Au moins ${mi}**, ${L.max} au plus.`) : n > L.max ? ` Seules **${L.max}** seront lues par l'IA (celles avec un « pourquoi » d'abord).` : ""));
   dessinerAvertissements("#avertImages", a => /Trop d'images|Mémoire trop juste|ne lit pas/.test(a.titre));
   $("#limiteTexte").replaceChildren(`${L.max} images maximum par famille · niveau ${L.n.nom} · mémoire ${nf(L.ctx)} tokens · analyse ${profilAnalyse().deuxTemps ? "en deux temps" : "directe"}, image ${profilAnalyse().cote} px · `, el("button", {text:"adapter", onclick:() => $("#btnEtat").click()}));
 }
@@ -2929,6 +3136,7 @@ function dessinerImages(){
   const badge = f => ({attente:["en attente",""], pause:["en pause",""], analyse:["description…",""], erreur:["erreur","erreur"], fait: f.pourquoi ? null : ["pourquoi ?",""]})[f.statut];
   const vue = etat.projet.style.vue || "images";
   $("#vueGrille").replaceChildren(...[["images","Images"],["analyse","Avec l'analyse"]].map(([k, t]) => el("button", {"aria-pressed":String(vue === k), text:t, onclick:() => { etat.projet.style.vue = k; sauver(); const g = $("#grille"); dessinerImages(); g.classList.remove("anime"); void g.offsetWidth; g.classList.add("anime"); setTimeout(() => g.classList.remove("anime"), 1200); }})));
+  $("#vueGrille").hidden = !fiches.length;
   $("#grille").classList.toggle("analyse", vue === "analyse");
   const resume = f => CARAC.filter(c => f.valeurs[c.cle]).map(c => f.valeurs[c.cle]);
   $("#grille").replaceChildren(...fiches.map(f => { const b = badge(f), vals = resume(f);
@@ -3436,6 +3644,8 @@ function ajusterSeance(){
   c.style.height = Math.max(280, window.innerHeight - haut - 20) + "px";
 }
 window.addEventListener("resize", () => requestAnimationFrame(ajusterSeance));
+function placeholderCourt(){ const t = $("#message"); if (!t) return; t.dataset.long ||= t.placeholder; t.placeholder = innerWidth < 560 ? t.dataset.court : t.dataset.long; }
+placeholderCourt(); window.addEventListener("resize", placeholderCourt);
 function dessinerSeance(){
   const fab = ETAPES[etat.etape].role === null, r = ROLES[etat.role], i = INFOS[etat.role];
   const E = ETAPES[etat.etape];
@@ -4035,7 +4245,7 @@ function jouerIntro(){
   etat.detecte = detecterMateriel();
   appliquerProjet(await BASE.lire());
   brancherSynchro(); SYNCHRO.demarrer();
-  majDefilement(); jouerIntro();
+  document.body.dataset.page ||= "accueil"; majDefilement(); jouerIntro();
   majStatut(); placerIndicateur(); document.fonts?.ready.then(placerIndicateur); tester(true);
 })();
 </script>
