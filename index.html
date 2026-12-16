@@ -798,6 +798,42 @@ details[open] > :not(summary){animation:net .5s var(--fluide) both}
 .mots button[aria-pressed="true"]{animation:net .35s var(--fluide)}
 body.ouverture main > section:not([hidden]){animation:none}
 @media (prefers-reduced-motion: reduce){.revele{opacity:1;filter:none;transform:none;transition:none}.msg,.role.change,details[open] > :not(summary),.mots button{animation:none}.parcours button[aria-current="step"]::after{animation:none;transform:none}}
+
+/* ===== Séance : une étape à la fois ===== */
+.espace.etape-seule{display:block;max-width:860px}
+.etape-tete{margin:8px 0 28px}
+.etape-tete .surtitre{margin:0;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.etape-tete h3{font-family:var(--font-titre, var(--font));font-size:clamp(34px,4.2vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:6px 0 12px}
+.etape-tete .accroche{font-size:18px;line-height:1.55;margin:0;max-width:60ch}
+.etape-tete .quand{font-size:14px;color:var(--muted);margin:8px 0 0}
+.etape-tete .options-etape{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+.etape-tete .options-etape details{flex:0 1 auto}
+.etape-tete .options-etape details[open]{flex-basis:100%;background:var(--surface);border-radius:var(--r);padding:14px 18px}
+.etape-tete ul{padding-left:18px;margin:8px 0;font-size:14px}
+.etape-tete .docs label{display:flex;gap:8px;align-items:center;color:var(--ink);margin:6px 0;font-size:14px}
+.etape-tete .docs input{accent-color:var(--ink)}
+.etape-tete .avert{margin-top:12px;font-size:13px;padding:10px 12px}
+.etape-tete.change{animation:net .55s var(--fluide) both}
+.etape-seule .fil{min-height:0;max-height:none;overflow:visible;padding:0 0 8px}
+.depart{border-top:1px solid var(--line);padding-top:22px}
+.depart-titre{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.depart-liste{list-style:none;margin:0;padding:0}
+.depart-liste button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px;line-height:1.45;color:var(--ink);transition:padding .25s var(--fluide), color .2s}
+.depart-liste button:hover{padding-left:12px}
+.depart-liste button i{font-style:normal;color:var(--muted);transition:transform .25s var(--fluide)}
+.depart-liste button:hover i{transform:translateX(4px);color:var(--ink)}
+.depart-liste button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.etape-seule .saisie{position:sticky;bottom:16px;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.06);margin-top:18px}
+.etape-nav{display:flex;justify-content:space-between;gap:16px;margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.nav-etape{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:6px 0}
+.nav-etape span{font-size:13px;color:var(--muted)}
+.nav-etape b{font-family:var(--font-titre, var(--font));font-weight:600;font-size:18px;transition:transform .25s var(--fluide)}
+.nav-etape.suivante{text-align:right;align-items:flex-end}
+.nav-etape:hover b{transform:translateX(-4px)} .nav-etape.suivante:hover b{transform:translateX(4px)}
+.nav-etape:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.etape-seule .journal{margin-top:56px}
+.etape-seule .raccourcis{margin:24px 0 0}
+.etape-seule #imageJointe:empty{display:none}
 </style>
 </head>
 <body>
@@ -986,9 +1022,8 @@ body.ouverture main > section:not([hidden]){animation:none}
 <section id="seance" hidden>
   <div class="tete"><h2>Séance</h2><p><b>Six étapes, dans l'ordre.</b> Chaque assistant a un seul rôle.</p></div>
   <div class="parcours" id="parcours"></div>
-  <p class="ici" id="ici" aria-live="polite"></p>
-  <div class="espace">
-    <aside class="role" id="role"></aside>
+  <div class="espace etape-seule">
+    <header class="etape-tete" id="role"></header>
     <div>
       <div class="fabrique" id="fabrique" hidden><h3>À vous de jouer</h3><p>Fabriquez un premier essai à partir de la piste choisie, <b>sans IA</b>. Notez vos choix dans le <b>journal</b>, puis passez à l'étape 5 avec <b>une image de l'essai</b>.</p></div>
       <div id="espaceFil">
@@ -1002,6 +1037,7 @@ body.ouverture main > section:not([hidden]){animation:none}
         </div>
         <p class="petit" id="imageJointe"></p>
       </div>
+      <nav class="etape-nav" id="etapeNav" aria-label="Étapes"></nav>
       <div class="journal">
         <h3>Journal de séance</h3>
         <p class="petit" style="margin:0 0 8px">Ce que vous <b>gardez</b>, ce que vous <b>écartez</b>, et <b>pourquoi</b>.</p>
@@ -1844,7 +1880,7 @@ function aller(id){
   revelerPage(sec);
 }
 /* Les blocs d'une page apparaissent quand on les atteint en défilant (une seule fois par visite de la page) */
-const REVELE = ".tete p, .une-texte .chapo, .une-texte .actions, .une-texte .etat-ligne, .parcours-accueil h2, .parcours-accueil .chapo-petit, .lignes > li, .bloc-form, .panneau, .lien-duels, .sous, .famille-aide, .duel-question, .ici, .espace > *, .tete-moi, .jauge-moi";
+const REVELE = ".tete p, .une-texte .chapo, .une-texte .actions, .une-texte .etat-ligne, .parcours-accueil h2, .parcours-accueil .chapo-petit, .lignes > li, .bloc-form, .panneau, .lien-duels, .sous, .famille-aide, .duel-question, .tete-moi, .jauge-moi";
 let observateurRevele = null;
 function revelerPage(sec){
   if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
@@ -2680,21 +2716,31 @@ function dessinerSeance(){
   $("#parcours").replaceChildren(...ETAPES.map((e, k) => el("button", {"aria-current": k === etat.etape ? "step" : "false", onclick:() => { etat.etape = k; if (e.role) etat.role = e.role; dessinerSeance(); }},
     el("span", {class:"p-haut"}, el("i", {class:"p-num", text:String(k + 1).padStart(2, "0")}), e.role ? ROLES[e.role].nom.replace(/^(Le |L')/, "") : "Vous"),
     el("b", {text:e.titre}))));
-  const E = ETAPES[etat.etape];
-  riche($("#ici"), (E.role ? `Fil ${/^L'/.test(ROLES[E.role].nom) ? "de l'" : /^La /.test(ROLES[E.role].nom) ? "de la " : "du "}**${ROLES[E.role].nom.replace(/^(Le |La |L')/, "")}**` + (ETAPES.filter(x => x.role === E.role).length > 1 ? ", aussi utilisé à l'étape " + (ETAPES.findIndex((x, j) => x.role === E.role && j !== etat.etape) + 1) : "") : "Étape **sans IA**"));
+  const E = ETAPES[etat.etape], num = k => String(k + 1).padStart(2, "0");
+  const partage = E.role && ETAPES.filter(x => x.role === E.role).length > 1 ? ETAPES.findIndex((x, j) => x.role === E.role && j !== etat.etape) : -1;
+  const ro = $("#role"); ro.classList.remove("change"); void ro.offsetWidth; ro.classList.add("change");
+  /* Navigation : étape précédente / suivante */
+  const vers = k => { etat.etape = k; if (ETAPES[k].role) etat.role = ETAPES[k].role; dessinerSeance(); $("#seance").scrollIntoView({behavior:"smooth"}); };
+  $("#etapeNav").replaceChildren(
+    etat.etape > 0 ? el("button", {class:"nav-etape", onclick:() => vers(etat.etape - 1)}, el("span", {text:"← Précédente"}), el("b", {text:`${num(etat.etape - 1)} ${ETAPES[etat.etape - 1].titre}`})) : el("span"),
+    etat.etape < ETAPES.length - 1 ? el("button", {class:"nav-etape suivante", onclick:() => vers(etat.etape + 1)}, el("span", {text:"Suivante →"}), el("b", {text:`${num(etat.etape + 1)} ${ETAPES[etat.etape + 1].titre}`})) : el("span"));
   $("#fabrique").hidden = !fab; $("#espaceFil").hidden = fab;
-  if (fab) { $("#role").replaceChildren(el("h3", {text:"Vous"}), el("p", {text:"C'est la part que vous ne déléguez pas."})); return; }
+  if (fab) { ro.replaceChildren(el("p", {class:"surtitre", text:`Étape ${num(etat.etape)} · Vous, sans IA`}), el("h3", {text:E.titre}), el("p", {class:"accroche", text:"C'est la part que vous **ne déléguez pas**."})); return; }
   const docs = el("div", {class:"docs"}, Object.keys(DOCS_ORDRE).map(c => { const x = el("input", {type:"checkbox"}); x.checked = docsCoches[etat.role].has(c);
     x.addEventListener("change", () => { x.checked ? docsCoches[etat.role].add(c) : docsCoches[etat.role].delete(c); majCompteur(); }); return el("label", {}, x, nomDoc(c)); }));
   const temp = el("input", {type:"text", inputmode:"decimal", id:"temperature"}); temp.value = etat.projet.reglages["t_" + etat.role] ?? r.temperature;
   temp.addEventListener("change", () => { etat.projet.reglages["t_" + etat.role] = temp.value; sauver(); });
-  const ro = $("#role"); ro.classList.remove("change"); void ro.offsetWidth; ro.classList.add("change");
-  $("#role").replaceChildren(el("h3", {text:r.nom}), el("p", {text:i.accroche}), el("p", {class:"quand", text:"Quand : " + i.quand[0].replace(/^Étape \d+, /, "").replace(/^./, c => c.toUpperCase())}),
-    el("details", {}, el("summary", {text:"En savoir plus"}), el("ul", {}, i.fait.map(t => el("li", {text:t}))), el("p", {class:"petit", text:"Pas pour : " + i.pas}), el("p", {class:"petit", text:"Ensuite : " + i.ensuite})),
-    el("details", {}, el("summary", {text:"Ce qu'il lit"}), docs, el("p", {class:"compteur", id:"compteur"}), el("label", {for:"temperature", text:"Température (créativité)"}), temp,
-      el("div", {class:"rangee", style:"margin-top:14px"}, el("button", {class:"btn mini", text:"Vider ce fil", onclick:() => { if (confirm("Vider ce fil ?")) { etat.projet.fils[etat.role] = []; sauver(); dessinerFil(); majCompteur(); } }}),
-        el("button", {class:"btn mini", text:"Copier", onclick:copierFil}))));
-  $("#raccourcis").replaceChildren(...r.raccourcis.map(t => el("button", {class:"btn mini", title:t, text:t.length > 44 ? t.slice(0, 42) + "…" : t, onclick:() => { $("#message").value = t; $("#message").focus(); }})));
+  ro.replaceChildren(
+    el("p", {class:"surtitre", text:`Étape ${num(etat.etape)} · ${r.nom}` + (partage >= 0 ? ` · même fil qu'à l'étape ${num(partage)}` : "")}),
+    el("h3", {text:E.titre}),
+    el("p", {class:"accroche", text:i.accroche}),
+    el("p", {class:"quand", text:"**Quand :** " + i.quand[0].replace(/^Étape \d+, /, "")}),
+    el("div", {class:"options-etape"},
+      el("details", {}, el("summary", {text:"Ce qu'il fait"}), el("ul", {}, i.fait.map(t => el("li", {text:t}))), el("p", {class:"petit", text:"**Pas pour :** " + i.pas}), el("p", {class:"petit", text:"**Ensuite :** " + i.ensuite})),
+      el("details", {}, el("summary", {text:"Ce qu'il lit"}), docs, el("p", {class:"compteur", id:"compteur"}), el("label", {for:"temperature", text:"Température (créativité)"}), temp,
+        el("div", {class:"rangee", style:"margin-top:14px"}, el("button", {class:"btn mini", text:"Vider ce fil", onclick:() => { if (confirm("Vider ce fil ?")) { etat.projet.fils[etat.role] = []; sauver(); dessinerFil(); majCompteur(); } }}),
+          el("button", {class:"btn mini", text:"Copier", onclick:copierFil})))));
+  $("#raccourcis").replaceChildren(...r.raccourcis.map(t => el("button", {class:"btn mini", title:t, text:t.length > 44 ? t.slice(0, 42) + "…" : t, onclick:() => { $("#message").value = t; ajusterHauteur($("#message")); $("#message").focus(); }})));
   dessinerFil(); majCompteur();
 }
 const DOCS_ORDRE = {projet:1, profil:1, adn:1, aime:1, pasaime:1, horschamp:1, mestravaux:1, duels:1};
@@ -2707,7 +2753,12 @@ function majCompteur(){
 }
 function dessinerFil(){
   const fil = $("#fil"), msgs = etat.projet.fils[etat.role];
-  if (!msgs.length) { fil.replaceChildren(el("p", {class:"fil-vide", text:"Commencez par une suggestion ci-dessous, ou écrivez votre message."})); return; }
+  $("#raccourcis").hidden = !msgs.length;
+  if (!msgs.length) {
+    fil.replaceChildren(el("div", {class:"depart"}, el("p", {class:"depart-titre", text:"**Par où commencer ?** Cliquez une demande, modifiez-la si besoin, puis envoyez."}),
+      el("ol", {class:"depart-liste"}, ROLES[etat.role].raccourcis.map(t => el("li", {}, el("button", {onclick:() => { $("#message").value = t; ajusterHauteur($("#message")); $("#message").focus(); }}, el("span", {text:t}), el("i", {"aria-hidden":"true", text:"→"})))))));
+    return;
+  }
   fil.replaceChildren(...msgs.map(m => el("div", {class:"msg " + m.role}, el("span", {class:"qui", text:m.role === "user" ? "Vous" : m.role === "erreur" ? "Problème" : ROLES[etat.role].nom}),
     m.role === "assistant" && m.texte ? [rendre(m.texte), blocCites(m.texte)] : m.role === "erreur" && expliquerErreur(m.texte) ? blocProbleme(expliquerErreur(m.texte), m.texte) : m.texte, m.image ? el("img", {src:m.image, alt:"Image jointe"}) : null)));
   fil.scrollTop = fil.scrollHeight;
