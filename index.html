@@ -1224,6 +1224,10 @@ body.mr-fige .mise-en-route{overflow:hidden}
 /* Captures animées du Tuto */
 .capture video{display:block;width:100%;aspect-ratio:1280/760;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
 .capture[hidden]{display:none}
+
+/* Pendant que le rideau de la configuration se lève, le bas de l'accueil attend : pas de saut quand elle reprend sa place */
+body.mr-sortie #accueil > :not(.une){visibility:hidden}
+#config.de-retour{animation:net .8s cubic-bezier(.2,.8,.2,1) both}
 </style>
 </head>
 <body>
@@ -2918,8 +2922,12 @@ function fermerMiseEnRoute(){
     m.hidden = true; m.classList.remove("joue", "part"); document.body.classList.remove("mise-active");
     if (configRetour) configRetour.parent.insertBefore(c, configRetour.suivant);
     c.open = !etat.connecte;
-    window.scrollTo({top:0}); animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
+    document.body.classList.remove("mr-sortie"); c.classList.add("de-retour"); setTimeout(() => c.classList.remove("de-retour"), 1000);
   };
+  /* l'accueil s'anime pendant que le rideau se lève (comme après l'intro), pas après : sinon le titre clignote */
+  window.scrollTo({top:0}); document.body.classList.add("mr-sortie");
+  document.body.classList.add("ouverture"); setTimeout(() => document.body.classList.remove("ouverture"), 1600);
+  animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fin();
   m.classList.add("part"); setTimeout(fin, 760);
 }
