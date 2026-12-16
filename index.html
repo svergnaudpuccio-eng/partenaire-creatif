@@ -1375,6 +1375,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
           <p class="meta">consigne d'analyse · température 0,1 · réponse en JSON</p>
           <p>Laissé libre, le modèle décrit une image avec des adjectifs flatteurs. Nous avons construit une <b>fiche</b> : huit caractéristiques à choix fermés (grille, densité, typographie, graisse, couleur, matière, tension…), la part de vide, le point focal, trois phrases factuelles. Nous avons ajouté l'axe « <b>Tension visuelle</b> », qui manquait pour parler de composition.</p>
           <p class="retenu">Une fiche qu'on peut <b>vérifier et corriger</b>, et comparer d'une image à l'autre.</p>
+          <p>Pour gagner en précision, nous avons ensuite ajouté une <b>définition de chaque valeur</b> (ce que « modulaire » ou « saturée » veut dire), et une <b>lecture en deux temps</b> quand la machine le permet : le modèle observe d'abord l'image zone par zone, puis remplit la fiche en s'appuyant sur ses observations. La taille de l'image envoyée s'adapte à la mémoire de la carte graphique.</p>
         </div></article>
 
         <article class="essai"><p class="essai-num">11</p><div>
@@ -1626,7 +1627,7 @@ const CARAC = [
   {cle:"tension", nom:"Tension visuelle", axe:"Tension visuelle", valeurs:["statique","cinétique","déséquilibrée","rythmée","hiérarchisée"]}
 ];
 const AXES = ["Grille & Espace","Typographie","Système chromatique","Matière & Rendu","Tension visuelle"];
-const COTE_ANALYSE = 1280, COTE_VIGNETTE = 360;
+const COTE_ANALYSE = 1600, COTE_VIGNETTE = 360;   /* image gardée ; la taille envoyée au modèle dépend du matériel (coteEnvoi) */
 
 const SCHEMA = {type:"object", properties:{}, required:[]};
 CARAC.forEach(c => SCHEMA.properties[c.cle] = {type:"string", enum:c.valeurs});
@@ -2372,7 +2373,7 @@ function animerTitre(h){
 
 /* ===== LM Studio ===== */
 const url = () => etat.projet.reglages.url.replace(/\/+$/, "");
-const DUREE_MAX_ANALYSE = 120000, DUREE_MAX_REPONSE = 300000;
+const DUREE_MAX_ANALYSE = 240000, DUREE_MAX_REPONSE = 300000;
 function arret(e){ const x = new Error(e === "delai" ? "trop long : arrêté au bout de 2 minutes" : "arrêté"); x.arret = e === "delai" ? "delai" : "stop"; return x; }
 async function api(chemin, corps, signal){
   let r;
@@ -2474,12 +2475,36 @@ async function analyser(image, sur){
   try { return await analyserAvec(image, ctrl.signal, sur); }
   finally { clearTimeout(minut); etat.controleur = null; }
 }
+/* Définitions des valeurs : le modèle choisit mieux quand il sait ce que chaque mot veut dire */
+const GLOSSAIRE = `DÉFINITIONS (choisis la valeur qui correspond à ces définitions, pas à l'impression générale) :
+grille : symétrique = deux moitiés en miroir autour d'un axe ; asymétrique = équilibre par contrepoids, sans axe ; modulaire = colonnes ou cases répétées visibles ; éclatée = éléments dispersés sans grille lisible ; centrée = tout est aligné sur l'axe vertical central.
+densite (doit concorder avec vide_pourcent) : vide = plus de 60 % de fond libre ; aérée = 35 à 60 % ; dense = 15 à 35 % ; saturée = moins de 15 %.
+typographie : empattement = lettres à empattements (serif) ; linéale = sans empattements ; display = caractère de titrage expressif, dessiné pour les grandes tailles ; manuscrite = écrite ou lettrée à la main ; monospace = toutes les lettres ont la même largeur ; mixte = plusieurs familles qui se répondent ; aucune = pas de texte.
+graisse : fine = traits minces ; normale = épaisseur de texte courant ; grasse = traits épais ; contrastée = fin et gras dans la même composition ; sans objet = pas de texte.
+chromatique : monochrome = une seule teinte (plus noir/blanc) ; duotone = deux encres ; trichromie = trois couleurs ; contrasté = couleurs opposées très marquées ; saturé = nombreuses couleurs vives ; pastel = couleurs claires et douces.
+matiere : vectoriel plat = aplats nets sans texture ; grain/trame = points, bruit, demi-teinte visibles ; photographique = photo ; 3D = volumes rendus avec ombres calculées ; scan/imprimé = traces d'impression, papier, photocopie ; mixte = plusieurs rendus.
+tension : statique = calme, posé ; cinétique = impression de mouvement, diagonales ; déséquilibrée = poids volontairement d'un côté ; rythmée = répétitions, alternances ; hiérarchisée = ordre de lecture clair du plus grand au plus petit.`;
+const CONSIGNE_OBSERVER = "Observe cette image comme un designer graphique, sans la juger. Réponds en points courts, en français :\n1) Zones : ce qu'il y a en haut, au centre, en bas, avec des proportions (ex. le titre occupe le tiers haut).\n2) Texte : recopie exacte de chaque bloc ; pour chacun : avec ou sans empattements, épaisseur des traits, taille relative, majuscules ou non.\n3) Couleurs : chaque couleur, plate ou dégradée, et sa part de la surface.\n4) Matière : aplat, trame, grain, photo, 3D, traces d'impression.\n5) Construction : alignements, marges, colonnes, axe, ce qui est répété.\n6) Fond libre : estimation en pourcentage.\nAucun adjectif de jugement.";
+/* Selon le matériel : taille de l'image envoyée, et lecture en deux temps quand la machine le permet */
+function profilAnalyse(){
+  const m = materiel(), u = memoireUtile(m), n = etat.projet.reglages.niveau;
+  const cote = m.integre || u == null ? 896 : u >= 10 ? 1536 : u >= 6 ? 1280 : 1024;
+  return {cote: n === "leger" ? Math.min(cote, 1024) : cote, deuxTemps: n === "approfondi" || (n === "equilibre" && u != null && u >= 10)};
+}
 async function analyserAvec(image, signal, sur){
+  const P = profilAnalyse();
+  try { image = await reduire(image, P.cote, .88); } catch (e) {}
+  let obs = "";
+  if (P.deuxTemps) {
+    obs = (await flux({model:etat.projet.reglages.modele, temperature:0.1, top_p:0.8, max_tokens:700,
+      messages:[{role:"user", content:[{type:"text", text:CONSIGNE_OBSERVER}, {type:"image_url", image_url:{url:image}}]}]}, signal, sur) || "").trim();
+  }
+  const consigne = CONSIGNE + "\n\n" + GLOSSAIRE + (obs ? "\n\nTES OBSERVATIONS DÉTAILLÉES DE CETTE IMAGE (appuie-toi dessus, vérifie-les sur l'image) :\n" + obs : "");
   const base = {model:etat.projet.reglages.modele, temperature:0.1, top_p:0.8, max_tokens:900,
-    messages:[{role:"user", content:[{type:"text", text:CONSIGNE}, {type:"image_url", image_url:{url:image}}]}]};
+    messages:[{role:"user", content:[{type:"text", text:consigne}, {type:"image_url", image_url:{url:image}}]}]};
   let brut;
   try { brut = await flux({...base, response_format:{type:"json_schema", json_schema:{name:"fiche", strict:true, schema:SCHEMA}}}, signal, sur); }
-  catch (e) { if (e.statut !== 400) throw e; const b = structuredClone(base); b.messages[0].content[0].text = CONSIGNE + CONSIGNE_JSON; brut = await flux(b, signal, sur); }
+  catch (e) { if (e.statut !== 400) throw e; const b = structuredClone(base); b.messages[0].content[0].text = consigne + CONSIGNE_JSON; brut = await flux(b, signal, sur); }
   const t = (brut || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
   try { const d = JSON.parse(t); if (d && typeof d === "object") return d; } catch (e) {}
   return {description:t};
@@ -2721,7 +2746,7 @@ function dessinerFamilles(){
   const n = etat.projet.fiches.filter(f => f.cat === etat.cat).length, mi = minCat(etat.cat, L);
   riche($("#familleAide"), CATS[etat.cat].aide + (n < mi ? ` **Au moins ${mi}** pour commencer.` : n > L.max ? ` Seules **${L.max}** seront lues par l'IA (celles avec un « pourquoi » d'abord).` : ""));
   dessinerAvertissements("#avertImages", a => /Trop d'images|Mémoire trop juste|ne lit pas/.test(a.titre));
-  $("#limiteTexte").replaceChildren(`${L.max} images maximum par famille · niveau ${L.n.nom} · mémoire ${nf(L.ctx)} tokens · `, el("button", {text:"adapter", onclick:() => $("#btnEtat").click()}));
+  $("#limiteTexte").replaceChildren(`${L.max} images maximum par famille · niveau ${L.n.nom} · mémoire ${nf(L.ctx)} tokens · analyse ${profilAnalyse().deuxTemps ? "en deux temps" : "directe"}, image ${profilAnalyse().cote} px · `, el("button", {text:"adapter", onclick:() => $("#btnEtat").click()}));
 }
 function dessinerImages(){
   if ($("#images").hidden && !$("#accueil").hidden) { dessinerAccueil(); return; }
