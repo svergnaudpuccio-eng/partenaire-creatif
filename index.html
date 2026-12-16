@@ -270,7 +270,13 @@ button:active:not(:disabled){transform:scale(.96)}
 @keyframes monte{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes apparait{from{opacity:0}to{opacity:1}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-section.entree{animation:monte .4s var(--doux)}
+section.entree{animation:entre-page .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entre-page{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* Titre de page : les lettres se dévoilent de gauche à droite, comme à l'ouverture */
+.t-mot{display:inline-block;white-space:nowrap}
+.t-l{display:inline-block;animation:t-lettre .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 24ms + 60ms)}
+@keyframes t-lettre{from{opacity:.06;filter:blur(7px);transform:translateY(.2em)}to{opacity:1;filter:blur(0);transform:none}}
+@media (prefers-reduced-motion: reduce){section.entree,.t-l{animation:none}}
 .grille.anime .carte-img,.mosaique img,.etape,.trait,.chiffre{animation:monte .45s var(--doux) both;animation-delay:calc(var(--i,0) * 35ms)}
 .msg{animation:monte .35s var(--doux)}
 .role.change{animation:apparait .3s ease}
@@ -647,7 +653,7 @@ main{padding-top:20px}
 .parcours button[aria-current="step"] span{opacity:1}
 .parcours{margin-bottom:20px}
 .parcours button{border-bottom-width:3px;position:relative}
-.parcours button[aria-current="step"]{background:var(--surface) !important;border-radius:10px 10px 0 0}
+
 .parcours .p-haut{display:flex !important;align-items:center;gap:8px}
 .parcours .p-num{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:11px;font-weight:600;flex:none}
 .parcours button[aria-current="step"] .p-num{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -1809,6 +1815,16 @@ function aller(id){
   window.scrollTo({top:0}); if (typeof majDefilement === "function") majDefilement();
   ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }}[id] || (() => {}))();
   requestAnimationFrame(() => document.querySelectorAll(`#${id} .champ textarea`).forEach(ajusterHauteur));
+  animerTitre(sec.querySelector(".tete h2, h1"));
+}
+function animerTitre(h){
+  if (!h) return;
+  const t = h.dataset.texte || h.textContent; h.dataset.texte = t; h.setAttribute("aria-label", t);
+  let i = 0;
+  h.replaceChildren(...t.split(" ").flatMap((m, k, tout) => {
+    const mot = el("span", {class:"t-mot", "aria-hidden":"true"}, [...m].map(c => { const l = el("span", {class:"t-l", text:c}); l.style.setProperty("--i", i++); return l; }));
+    return k < tout.length - 1 ? [mot, " "] : [mot];
+  }));
 }
 
 /* ===== LM Studio ===== */
@@ -2622,11 +2638,10 @@ function systeme(role){
 function dessinerSeance(){
   const fab = ETAPES[etat.etape].role === null, r = ROLES[etat.role], i = INFOS[etat.role];
   $("#parcours").replaceChildren(...ETAPES.map((e, k) => el("button", {"aria-current": k === etat.etape ? "step" : "false", onclick:() => { etat.etape = k; if (e.role) etat.role = e.role; dessinerSeance(); }},
-    el("span", {class:"p-haut"}, el("i", {class:"p-num", text:String(k + 1)}), e.role ? ROLES[e.role].nom.replace(/^(Le |L')/, "") : "Vous", k === etat.etape ? el("em", {class:"p-ici", text:"vous êtes ici"}) : null),
-    el("b", {text:e.titre}),
-    el("small", {class:"p-msg", text:e.role ? (n => n ? `${n} message${n > 1 ? "s" : ""}` : "fil vide")((etat.projet.fils[e.role] || []).length) : "sans IA"}))));
+    el("span", {class:"p-haut"}, el("i", {class:"p-num", text:String(k + 1)}), e.role ? ROLES[e.role].nom.replace(/^(Le |L')/, "") : "Vous"),
+    el("b", {text:e.titre}))));
   const E = ETAPES[etat.etape];
-  riche($("#ici"), `Étape **${etat.etape + 1} sur ${ETAPES.length}** · **${E.titre}** · ` + (E.role ? `fil ${/^L'/.test(ROLES[E.role].nom) ? "de l'" : /^La /.test(ROLES[E.role].nom) ? "de la " : "du "}**${ROLES[E.role].nom.replace(/^(Le |La |L')/, "")}**` + (ETAPES.filter(x => x.role === E.role).length > 1 ? " (partagé avec l'étape " + (ETAPES.findIndex((x, j) => x.role === E.role && j !== etat.etape) + 1) + ")" : "") : "sans IA"));
+  riche($("#ici"), (E.role ? `Fil ${/^L'/.test(ROLES[E.role].nom) ? "de l'" : /^La /.test(ROLES[E.role].nom) ? "de la " : "du "}**${ROLES[E.role].nom.replace(/^(Le |La |L')/, "")}**` + (ETAPES.filter(x => x.role === E.role).length > 1 ? ", aussi utilisé à l'étape " + (ETAPES.findIndex((x, j) => x.role === E.role && j !== etat.etape) + 1) : "") : "Étape **sans IA**"));
   $("#fabrique").hidden = !fab; $("#espaceFil").hidden = fab;
   if (fab) { $("#role").replaceChildren(el("h3", {text:"Vous"}), el("p", {text:"C'est la part que vous ne déléguez pas."})); return; }
   const docs = el("div", {class:"docs"}, Object.keys(DOCS_ORDRE).map(c => { const x = el("input", {type:"checkbox"}); x.checked = docsCoches[etat.role].has(c);
@@ -2651,7 +2666,6 @@ function majCompteur(){
   c.className = "compteur" + (n > lim ? " trop" : "");
 }
 function dessinerFil(){
-  document.querySelectorAll("#parcours .p-msg").forEach((m, k) => { const r = ETAPES[k]?.role; if (r) { const n = (etat.projet.fils[r] || []).length; m.textContent = n ? `${n} message${n > 1 ? "s" : ""}` : "fil vide"; } });
   const fil = $("#fil"), msgs = etat.projet.fils[etat.role];
   if (!msgs.length) { fil.replaceChildren(el("p", {class:"fil-vide", text:"Commencez par une suggestion ci-dessous, ou écrivez votre message."})); return; }
   fil.replaceChildren(...msgs.map(m => el("div", {class:"msg " + m.role}, el("span", {class:"qui", text:m.role === "user" ? "Vous" : m.role === "erreur" ? "Problème" : ROLES[etat.role].nom}),
