@@ -1064,6 +1064,8 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 #installation .capture{margin:10px 0 0;max-width:520px}
 #installation .capture:not(:has(img)){display:none}   /* à l'accueil, on ne montre que les captures déjà fournies */
 #installation .capture img{border-radius:6px}
+
+#demarche pre.arbo{font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;font-size:13px;line-height:1.55;background:var(--surface);color:var(--ink);padding:14px 16px;border-radius:4px;overflow-x:auto;margin:10px 0 4px;white-space:pre}
 </style>
 </head>
 <body>
@@ -1293,6 +1295,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <a href="#d-intention"><i>01</i>Situation et intention</a>
       <a href="#d-pas"><i>02</i>Pas-à-pas avec le site</a>
       <a href="#d-sans"><i>03</i>Sans le site</a>
+      <a href="#d-local"><i>04</i>Tout en local</a>
       <a href="#d-carnet"><i>04</i>Carnet de recherche</a>
       <a href="#d-services"><i>05</i>Services et choix</a>
       <a href="#d-critique"><i>06</i>Analyse critique</a>
@@ -1344,8 +1347,44 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <p><a class="btn" href="fichiers/00-methode-sans-le-site.md" download>Télécharger le guide complet sans le site</a></p>
     </div></article>
 
+    <article class="doc-partie" id="d-local"><div>
+      <h3><span class="n">4.</span> Tout faire en local</h3>
+      <p>Pour travailler <b>entièrement sur votre ordinateur</b>, sans le site en ligne : le site s'ouvre depuis un fichier, LM Studio tourne à côté, et rien ne sort de la machine.</p>
+      <ol class="pas">
+        <li><b>Récupérer le projet</b> : téléchargez <a href="partenaire-creatif.zip" download>partenaire-creatif.zip</a> et décompressez-le dans <b>Documents</b>. Le dossier est déjà rangé :
+<pre class="arbo">Documents/
+└── partenaire-creatif/
+    ├── index.html            ← le site : double-cliquez pour l'ouvrir
+    ├── fichiers/             ← consignes et modèles (00 à 08)
+    ├── mes-images/
+    │   ├── 1-j-aime/         ← 8 à 20 images
+    │   ├── 2-je-n-aime-pas/  ← 4 à 20 images
+    │   ├── 3-hors-champ/     ← 4 à 20 images
+    │   └── 4-mes-creations/  ← 3 à 20 images
+    ├── mes-fiches/           ← sans le site : une fiche par image
+    ├── seances/              ← une séance par dossier
+    └── exports/              ← vos sauvegardes du site (.json)</pre></li>
+        <li><b>Nommer ses fichiers</b> : pas d'espaces ni d'accents (<code>trame-noire.jpg</code>, pas <code>Trame noire (1).jpg</code>). Une fiche porte le nom de son image : <code>mes-images/1-j-aime/trame-noire.jpg</code> → <code>mes-fiches/trame-noire.md</code>.</li>
+        <li><b>Installer LM Studio et le modèle</b> (partie 2). Les modèles se rangent seuls dans <code>.lmstudio/models</code>, dans votre dossier utilisateur : ne les déplacez pas à la main.</li>
+        <li><b>Ouvrir le site</b> : double-cliquez sur <code>index.html</code>, de préférence dans <b>Chrome ou Edge</b> (adresse en <code>file:///</code>), ajoutez-le aux favoris, puis cliquez sur <b>Tester</b> dans l'accueil.</li>
+        <li><b>Ne rien perdre</b> : vos données restent dans le navigateur de cet ordinateur. Gardez le dossier au même endroit, ouvrez-le toujours avec le même navigateur, et après chaque séance faites Réglages → <b>Exporter</b> dans <code>exports/</code> (ex. <code>exports/2026-12-17-basilic.json</code>).</li>
+        <li><b>Sans le site, avec des préréglages LM Studio</b> : enregistrez chaque assistant comme préréglage (<i>preset</i>) : <code>Partenaire 0 · Analyse d'image</code>, <code>Partenaire 1 · Cartographe</code>, <code>Partenaire 2 · Archiviste</code>, <code>Partenaire 3 · Contradicteur</code>, <code>Partenaire 4 · Critique</code>, et rangez chaque séance dans son dossier :
+<pre class="arbo">seances/
+└── 2026-12-17-basilic/
+    ├── 00-brief.md
+    ├── 01-profil.md        ← Cartographe
+    ├── 02-pistes.md        ← Archiviste
+    ├── 03-decision.md      ← piste choisie + Contradicteur
+    ├── 04-fabrication/     ← vos essais, sans IA
+    ├── 05-critique.md      ← Critique
+    ├── 06-bilan.md         ← Cartographe
+    └── journal.md</pre></li>
+      </ol>
+      <p><a class="btn" href="fichiers/08-tout-en-local.md" download>Télécharger le guide « Tout en local »</a></p>
+    </div></article>
+
     <article class="doc-partie" id="d-carnet"><div>
-      <h3><span class="n">4.</span> Carnet de recherche</h3>
+      <h3><span class="n">5.</span> Carnet de recherche</h3>
       <p>Vingt essais, dans l'ordre où nous les avons faits : nos doutes, nos galères et ce que nous en avons retenu. Pour chaque test, l'<b>outil et les réglages</b> sont notés en petit, et la <b>décision</b> est en fin d'entrée.</p>
       <div class="carnet">
 
@@ -1467,7 +1506,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
           <h5><span class="n">Essai 15</span> Du tutoriel à l'outil</h5>
           <p class="meta">une page HTML · stockage dans le navigateur · GitHub Pages</p>
           <p>À la main, la méthode demande de copier-coller fiches et consignes d'une conversation à l'autre : long, et source d'erreurs. Nous avons d'abord écrit un tutoriel très détaillé, puis décidé d'en faire un site d'une seule page qui parle directement à LM Studio et garde tout dans le navigateur.</p>
-          <p class="retenu"><b>Décision :</b> La méthode reste faisable sans le site (partie 03), le site la rend simplement plus rapide.</p>
+          <p class="retenu"><b>Décision :</b> La méthode reste faisable sans le site (partie 3), le site la rend simplement plus rapide.</p>
         </div></article>
 
         <article class="essai"><div>
@@ -1510,7 +1549,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
     </div></article>
 
     <article class="doc-partie" id="d-services"><div>
-      <h3><span class="n">5.</span> Services utilisés et raisons de leur choix</h3>
+      <h3><span class="n">6.</span> Services utilisés et raisons de leur choix</h3>
       <div class="tableau-d"><table>
         <thead><tr><th>Service</th><th>Usage</th><th>Pourquoi</th><th>Éditeur · licence · coût</th></tr></thead>
         <tbody>
@@ -1524,7 +1563,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
     </div></article>
 
     <article class="doc-partie" id="d-critique"><div>
-      <h3><span class="n">6.</span> Analyse critique</h3>
+      <h3><span class="n">7.</span> Analyse critique</h3>
       <div class="deux-d">
         <div><h4>Délégué à l'IA</h4><ul><li>La <b>description</b> des images (vérifiée et corrigée par nous).</li><li>La <b>reformulation</b> : pistes, contradictions, critiques, bilan.</li><li>L'<b>écriture du code</b> du site (Claude).</li></ul></div>
         <div><h4>Pas délégué</h4><ul><li>Le <b>choix</b> des images et le « pourquoi ».</li><li>Le <b>calcul du profil</b> : un comptage, pas une déduction de l'IA.</li><li>La <b>décision</b> de la piste et ce qui passe d'un assistant à l'autre.</li><li>La <b>fabrication</b> et le jugement final.</li></ul></div>
@@ -1536,7 +1575,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
     </div></article>
 
     <article class="doc-partie" id="d-fichiers"><div>
-      <h3><span class="n">7.</span> Fichiers à télécharger</h3>
+      <h3><span class="n">8.</span> Fichiers à télécharger</h3>
       <ul class="fichiers">
         <li><a href="partenaire-creatif.zip" download><b>Tout le projet</b> (.zip)</a><span>site + fichiers ci-dessous</span></li>
         <li><a href="index.html" download="partenaire-creatif.html"><b>Le site</b> (un seul fichier HTML)</a><span>s'ouvre hors ligne, à côté de LM Studio</span></li>
@@ -1548,12 +1587,13 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
         <li><a href="fichiers/05-assistant-archiviste.md" download><b>05</b> · L'Archiviste</a><span>prompt système</span></li>
         <li><a href="fichiers/06-assistant-contradicteur.md" download><b>06</b> · Le Contradicteur</a><span>prompt système</span></li>
         <li><a href="fichiers/07-assistant-critique.md" download><b>07</b> · Le Critique</a><span>prompt système</span></li>
+        <li><a href="fichiers/08-tout-en-local.md" download><b>08</b> · Tout faire en local (installation et dossiers)</a><span>Markdown</span></li>
         <li><a href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener"><b>Code source</b> sur GitHub</a><span>dépôt public</span></li>
       </ul>
     </div></article>
 
     <article class="doc-partie" id="d-equipe"><div>
-      <h3><span class="n">8.</span> Équipe, contenus générés et licences</h3>
+      <h3><span class="n">9.</span> Équipe, contenus générés et licences</h3>
       <p><b>Charlotte et Elisa</b> : recherches et mise en page de la recherche. <b>Stan</b> : conception et développement de l'outil, tests de LM Studio.<br>L3 Design, Université Bordeaux Montaigne · workshop « Designers du nouveau monde industriel », 10–17 décembre 2026, avec <b>Anthony Ferretti</b>.</p>
       <p><b>Contenus générés.</b> Le code du site et les premiers jets de cette documentation ont été générés avec <b>Claude</b> (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions d'images et les réponses des assistants sont générées par <b>Qwen3-VL-8B-Instruct (Q4_K_M)</b> dans LM Studio ; températures : Cartographe 0,2, Critique 0,3, Archiviste 0,6, Contradicteur 0,7 ; analyse d'image 0,1 (top_p 0,8). Aucune image n'est générée.</p>
       <p><b>Licences.</b> Documentation et fichiers : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Code du site : GPL-3.0 (licence libre).</p>

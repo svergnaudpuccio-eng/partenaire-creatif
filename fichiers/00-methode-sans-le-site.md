@@ -7,7 +7,7 @@ Le site automatise la méthode, mais on peut la suivre entièrement à la main, 
 - Un ordinateur avec une carte graphique d'au moins 8 Go de mémoire (nous avons utilisé une RTX 4070 Super, 12 Go). Sans carte graphique, ça fonctionne, mais beaucoup plus lentement.
 - [LM Studio](https://lmstudio.ai) (gratuit).
 - Un modèle qui voit les images : **Qwen3-VL-8B-Instruct**, quantification **Q4_K_M** (environ 5 Go).
-- Un dossier avec vos images, rangées en quatre familles : `j-aime/`, `je-n-aime-pas/`, `hors-champ/`, `mes-creations/`.
+- Vos images rangées en quatre familles : `mes-images/1-j-aime/`, `mes-images/2-je-n-aime-pas/`, `mes-images/3-hors-champ/`, `mes-images/4-mes-creations/` (le zip contient ces dossiers, voir `08-tout-en-local.md`).
 - Les fichiers de ce dossier (`01` à `07`).
 
 ## 1. Charger le modèle
@@ -20,7 +20,7 @@ Le site automatise la méthode, mais on peut la suivre entièrement à la main, 
 1. Nouvelle conversation. Collez le contenu de `01-consigne-analyse-image.md` dans le **System Prompt**. Température : 0,1.
 2. Glissez une image, envoyez « Analyse cette image. ».
 3. Copiez la réponse dans une fiche (`02-modele-fiche-image.md`). **Vérifiez et corrigez** ce qui est faux, puis écrivez le **Pourquoi** avec vos mots.
-4. Recommencez pour chaque image. Rassemblez toutes les fiches dans un seul fichier `mes-fiches.md`.
+4. Recommencez pour chaque image. Rangez chaque fiche dans `mes-fiches/` avec le nom de son image (`trame-noire.md`), puis rassemblez-les dans un seul fichier `mes-fiches/toutes-les-fiches.md` à coller aux assistants.
 
 ## 3. Écrire « Moi et mes goûts »
 
