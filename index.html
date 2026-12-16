@@ -1590,7 +1590,7 @@ const indexer = l => l.forEach((n, k) => n.style.setProperty("--i", Math.min(k, 
 const NIVEAUX = {
   leger:{nom:"Léger", desc:"Fiches **résumées**, réponses **courtes**. Pour les machines modestes ou sans carte graphique.", reponse:1500, detail:"court", plafond:12, parFiche:110},
   equilibre:{nom:"Équilibré", desc:"**Le bon compromis** pour la plupart des cartes graphiques.", reponse:2500, detail:"compact", plafond:20, parFiche:170},
-  approfondi:{nom:"Approfondi", desc:"Fiches **complètes**, réponses **longues**. Demande **beaucoup de mémoire**.", reponse:4000, detail:"complet", plafond:30, parFiche:340}
+  approfondi:{nom:"Approfondi", desc:"Fiches **complètes**, réponses **longues**. Demande **beaucoup de mémoire**.", reponse:4000, detail:"complet", plafond:20, parFiche:340}
 };
 const PAS_CONTEXTE = [4096, 8192, 12288, 16384, 24576, 32768];
 const CARTES = [["RTX 5090",32],["RTX 5080",16],["RTX 5070 Ti",16],["RTX 5070",12],["RTX 5060 Ti",16],["RTX 5060",8],
