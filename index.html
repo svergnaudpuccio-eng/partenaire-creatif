@@ -1105,7 +1105,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
     <button role="tab" data-onglet="profil" aria-selected="false">Profil</button>
     <button role="tab" data-onglet="duels" aria-selected="false">Duels</button>
     <button role="tab" data-onglet="seance" aria-selected="false">Séance</button>
-    <button role="tab" data-onglet="demarche" aria-selected="false">Démarche</button>
+    <button role="tab" data-onglet="demarche" aria-selected="false">Documentation</button>
     <button role="tab" data-onglet="reglages" aria-selected="false">Réglages</button>
   </nav>
   <div class="droite">
@@ -1154,7 +1154,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
           <h3>Installer LM Studio et le modèle conseillé</h3>
           <div class="reco" id="reco"></div>
           <ol class="pas-a-pas" id="installation"></ol>
-          <p class="petit" style="margin:10px 0 0">Le tutoriel complet, avec tous les réglages, est dans l'onglet <button class="lien-mini" type="button" data-aller="demarche">Démarche</button>.</p>
+          <p class="petit" style="margin:10px 0 0">Le tutoriel complet, avec tous les réglages, est dans l'onglet <button class="lien-mini" type="button" data-aller="demarche">Documentation</button>.</p>
         </div>
       </li>
       <li class="cfg" id="cfg3">
@@ -1552,32 +1552,7 @@ body:has(#accueil:not([hidden])) .pied{display:none}
   <div class="tete"><h2>Réglages</h2><p>Sauvegarde et synchronisation de votre travail. La configuration de l'IA se fait sur <button class="lien" data-aller="accueil">l'accueil</button>.</p></div>
   <div class="reglages">
 
-    <div class="panneau" id="apparence" hidden>
-      <h3>Apparence</h3>
-      <p>Faites de ce site <b>le vôtre</b>. Les changements s'appliquent tout de suite.</p>
-      <div class="colonnes">
-        <div><label for="s_nom">Nom du site</label><input type="text" id="s_nom"></div>
-        <div><label for="s_phrase">Phrase d'accueil <span style="font-weight:400;color:var(--muted)">· **mot** = gras</span></label><input type="text" id="s_phrase"></div>
-      </div>
-      <div class="colonnes">
-        <div><label>Logo ou photo</label><div class="miniature"><img id="s_avatarApercu" alt=""><button class="btn mini" id="s_avatarBtn">Choisir</button><button class="btn discret" id="s_avatarSuppr">Retirer</button><input type="file" id="s_avatar" class="cache"></div></div>
-        <div><label>Haut de la page d'accueil</label><div class="choix-seg" id="s_couverture"></div><input type="file" id="s_couvFichier" class="cache"></div>
-      </div>
-      <label>Police du texte</label><div class="choix-seg" id="s_police"></div>
-      <label>Police des titres</label><div class="choix-seg" id="s_titres"></div>
-      <p class="petit" style="margin:6px 0 0">Comparez les accords sur la <a href="polices.html" target="_blank" rel="noopener">page d'essais</a>.</p>
-      <label>Couleur des boutons</label><div class="pastilles" id="s_accent"></div>
-      <label>Fond</label><div class="pastilles" id="s_fond"></div>
-      <div class="colonnes">
-        <div><label>Coins</label><div class="choix-seg" id="s_arrondi"></div></div>
-        <div><label for="s_col">Taille des images</label><input type="range" id="s_col" min="150" max="360" step="10"></div>
-      </div>
-      <label>Noms des familles d'images</label>
-      <div class="colonnes" id="s_noms"></div>
-      <div class="rangee" style="margin-top:20px"><button class="btn discret" id="s_reset">Revenir à l'apparence d'origine</button></div>
-    </div>
-
-    <div class="panneau">
+        <div class="panneau">
       <h3>Sauvegarde</h3>
       <p>Tout est gardé automatiquement <b>dans ce navigateur</b>. <b>Exportez un fichier</b> après chaque séance pour ne rien perdre.</p>
       <ul class="contenu" id="contenu"></ul>
@@ -1954,6 +1929,7 @@ function appliquerStyle(){
   $("#avatar").hidden = !st.avatar; if (st.avatar) $("#avatar").src = st.avatar;
 }
 function dessinerApparence(){
+  if (!$("#apparence")) return;   /* panneau Apparence retiré : le style par défaut s'applique */
   const st = etat.projet.style;
   $("#s_nom").value = st.nom; $("#s_phrase").value = st.phrase; $("#s_col").value = st.col;
   $("#s_avatarApercu").src = st.avatar || ""; $("#s_avatarApercu").style.visibility = st.avatar ? "visible" : "hidden";
@@ -3450,7 +3426,7 @@ function dessinerAccueil(){
   const assez = Object.keys(CATS).every(c => p.fiches.filter(f => f.cat === c).length >= minCat(c, L));
   const d0 = donneesProfil();
   const etapes = [
-    ["Configurer l'outil", "Installez **LM Studio** et le modèle conseillé, démarrez le serveur avec **CORS**, puis cliquez sur **Tester**. Tout est dans la configuration ci-dessus ; le tutoriel complet est dans Démarche.", etat.connecte ? "Connecté" : "À faire", etat.connecte, "config"],
+    ["Configurer l'outil", "Installez **LM Studio** et le modèle conseillé, démarrez le serveur avec **CORS**, puis cliquez sur **Tester**. Tout est dans la configuration ci-dessus ; le tutoriel complet est dans Documentation.", etat.connecte ? "Connecté" : "À faire", etat.connecte, "config"],
     ["Vos images", "Au moins **8** « J'aime », **4** « Je n'aime pas », **4** « Hors champ », **3** « Mes créations » (20 au maximum par famille). L'IA les décrit ; **vérifiez**, corrigez et écrivez le **pourquoi**.", assez ? `${nImg} image${nImg > 1 ? "s" : ""}` : `${Math.min(nImg, minTot)}/${minTot} images minimum`, assez, "images"],
     ["Vos mots", "Qui vous êtes, votre **projet en cours** et vos **goûts**. Cliquez les mots proposés, puis **précisez avec vos mots**.", `${r}/${t} réponses`, r === t, "moi"],
     ["Votre profil", "Votre **signature**, ce que vous évitez, vos **tendances graphiques**. Dites ce qui vous semble faux et gardez une **photo du profil**.", d0.fiches.length ? "À lire" : "Après les images", false, "profil"],
@@ -3732,15 +3708,15 @@ $("#dlgReanalyser").addEventListener("click", () => {
   c.click();
 });
 /* Apparence */
-$("#s_nom").addEventListener("input", e => { etat.projet.style.nom = e.target.value; changerStyle(false); });
-$("#s_phrase").addEventListener("input", e => { etat.projet.style.phrase = e.target.value; changerStyle(false); });
-$("#s_col").addEventListener("input", e => { etat.projet.style.col = +e.target.value; changerStyle(false); });
-$("#s_avatarBtn").addEventListener("click", () => $("#s_avatar").click());
-$("#s_avatar").setAttribute("accept", ACCEPT); $("#s_couvFichier").setAttribute("accept", ACCEPT);
-$("#s_avatar").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f || formatRefuse(f)) return; etat.projet.style.avatar = await reduire(await lireFichier(f), 160, .85, true); changerStyle(); });
-$("#s_avatarSuppr").addEventListener("click", () => { etat.projet.style.avatar = ""; changerStyle(); });
-$("#s_couvFichier").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f || formatRefuse(f)) return; etat.projet.style.couvImage = await reduire(await lireFichier(f), 1800, .85); etat.projet.style.couverture = "image"; changerStyle(); });
-$("#s_reset").addEventListener("click", () => { const n = etat.projet.style; etat.projet.style = Object.assign(STYLE_DEFAUT(), {nom:n.nom, phrase:n.phrase, avatar:n.avatar, noms:n.noms}); changerStyle(); toast("Apparence d'origine"); });
+$("#s_nom")?.addEventListener("input", e => { etat.projet.style.nom = e.target.value; changerStyle(false); });
+$("#s_phrase")?.addEventListener("input", e => { etat.projet.style.phrase = e.target.value; changerStyle(false); });
+$("#s_col")?.addEventListener("input", e => { etat.projet.style.col = +e.target.value; changerStyle(false); });
+$("#s_avatarBtn")?.addEventListener("click", () => $("#s_avatar").click());
+$("#s_avatar")?.setAttribute("accept", ACCEPT); $("#s_couvFichier")?.setAttribute("accept", ACCEPT);
+$("#s_avatar")?.addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f || formatRefuse(f)) return; etat.projet.style.avatar = await reduire(await lireFichier(f), 160, .85, true); changerStyle(); });
+$("#s_avatarSuppr")?.addEventListener("click", () => { etat.projet.style.avatar = ""; changerStyle(); });
+$("#s_couvFichier")?.addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f || formatRefuse(f)) return; etat.projet.style.couvImage = await reduire(await lireFichier(f), 1800, .85); etat.projet.style.couverture = "image"; changerStyle(); });
+$("#s_reset")?.addEventListener("click", () => { const n = etat.projet.style; etat.projet.style = Object.assign(STYLE_DEFAUT(), {nom:n.nom, phrase:n.phrase, avatar:n.avatar, noms:n.noms}); changerStyle(); toast("Apparence d'origine"); });
 /* Sauvegarde */
 $("#btnExporter").addEventListener("click", () => { telecharger(`${(etat.projet.style.nom || "partenaire").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(etat.projet), "application/json"); toast("Projet exporté"); });
 $("#btnImporter").addEventListener("click", () => $("#fichierProjet").click());

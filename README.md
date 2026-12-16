@@ -25,7 +25,7 @@ Référence : Anthony Masure, *Design sous artifice : la création au risque du 
 
 ## Documentation et fichiers
 
-La documentation complète (situation, pas-à-pas, méthode sans le site, carnet de recherche, services, analyse critique) est dans l'onglet **Démarche** du site.
+La documentation complète (situation, pas-à-pas, méthode sans le site, carnet de recherche, services, analyse critique) est dans l'onglet **Documentation** du site.
 
 Le dossier [`fichiers/`](fichiers/) contient tout pour reproduire la méthode **sans le site**, avec LM Studio seul : consigne d'analyse d'image, modèle de fiche, modèle « Moi et mes goûts », prompts des quatre assistants, guide complet.
 
