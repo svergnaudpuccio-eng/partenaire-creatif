@@ -1339,6 +1339,32 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
   #sousUnivers b{grid-column:2;grid-row:1;font-size:15px;font-weight:500;color:inherit}
   #sousUnivers .p-role{display:block;grid-column:2;grid-row:2;font-size:12.5px;margin-top:1px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* Colonnes de gauche : sans numéros */
+@media (min-width:900px){
+  #seance .parcours .p-haut,#sousUnivers .p-haut{display:none !important}
+  #seance .parcours button{grid-template-columns:minmax(0,1fr) auto !important}
+  #seance .parcours b,#seance .parcours .p-role{grid-column:1 !important}
+  #seance .parcours .p-point{grid-column:2 !important}
+  #sousUnivers button{grid-template-columns:minmax(0,1fr) !important}
+  #sousUnivers b,#sousUnivers .p-role{grid-column:1 !important}
+}
+@media (max-width:899px){
+  #seance .parcours .p-haut{display:none !important}
+  #seance .parcours button b{display:block !important;font-size:13px;font-weight:500}
+}
+@media (max-width:640px){
+  #seance .parcours button{padding:8px 2px 10px !important}
+  #seance .parcours button b{font-size:12px;white-space:nowrap}
+  #seance .parcours button{flex:1 1 auto !important;padding:8px 3px 10px !important}
+}
+
+/* Ouvrir / replier : une flèche qui tourne, plus de « + » */
+details > summary::-webkit-details-marker{display:none}
+details > summary::before,details[open] > summary::before{content:none !important}
+details > summary::after{content:"";display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--chevron-m) center/contain no-repeat;mask:var(--chevron-m) center/contain no-repeat;transition:transform .3s var(--doux)}
+details[open] > summary::after{transform:rotate(180deg)}
+.config > summary::after{content:none !important;display:none}
 </style>
 </head>
 <body>
@@ -1598,7 +1624,7 @@ body.mr-sortie #accueil > :not(.une){visibility:hidden}
       <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches : la valeur la plus fréquente, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.mp4"><figcaption>Lire le profil et ouvrir le détail du calcul.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 6</span> Trancher en duels</h4><p><b>Mon univers → Duels.</b> Deux images : touchez celle que vous gardez (ou flèches ← →), puis donnez une raison en une phrase. Une dizaine de duels suffit.</p><figure class="capture" data-src="captures/tuto-06-duels.mp4"><figcaption>Choisir une image, puis donner une raison.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 7</span> Faire une séance</h4><p><b>Séance</b> : les étapes sont dans la colonne de gauche, comme les conversations d'un chat. 01 Profil avec le Cartographe, 02 Pistes avec l'Archiviste, 03 Décision avec le Contradicteur, 04 Fabrication sans IA, 05 Critique (joignez une image de votre essai avec l'icône à gauche du champ), 06 Bilan. Sous une réponse, <b>Envoyer à</b> vous emmène à l'étape suivante avec cette réponse <b>déjà collée</b> dans le champ : ajoutez votre avis, puis Envoyer.</p><figure class="capture" data-src="captures/tuto-07-seance.mp4"><figcaption>« Envoyer à 03 Décision » : la réponse de l'Archiviste arrive collée chez le Contradicteur.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 7</span> Faire une séance</h4><p><b>Séance</b> : les étapes sont dans la colonne de gauche, comme les conversations d'un chat. 01 Profil avec le Cartographe, 02 Pistes avec l'Archiviste, 03 Décision avec le Contradicteur, 04 Fabrication sans IA, 05 Critique (joignez une image de votre essai avec l'icône à gauche du champ), 06 Bilan. Sous une réponse, <b>Envoyer à</b> vous emmène à l'étape suivante avec cette réponse <b>déjà collée</b> dans le champ : ajoutez votre avis, puis Envoyer.</p><figure class="capture" data-src="captures/tuto-07-seance.mp4"><figcaption>« Envoyer au Contradicteur » : la réponse de l'Archiviste arrive collée dans son champ.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 8</span> Garder une trace</h4><p>Aux étapes 04 et 06, <b>Bilan imprimable</b> ouvre une page propre à imprimer ou enregistrer en PDF. Puis l'engrenage ⚙ en haut à droite → <b>Exporter mon projet</b> pour sauvegarder votre travail.</p><figure class="capture" data-src="captures/tuto-08-trace.mp4"><figcaption>L'engrenage ⚙, puis « Exporter mon projet ».</figcaption></figure></div>
     </div></article>
 
@@ -3931,10 +3957,10 @@ function transmettre(texte, de, vers){
 const brouillons = {};
 const deQui = r => (n => /^L'/.test(n) ? "de l'" + n.slice(2) : "du " + n.replace(/^Le /, ""))(ROLES[r].nom);
 function collerReponse(texte, de, vers){
-  const t = `Réponse ${deQui(ETAPES[de].role)} (étape ${num2(de)}) :\n\n${texte.replace(/\*\*/g, "").trim()}\n\n`;
+  const t = `Réponse ${deQui(ETAPES[de].role)} (${ETAPES[de].titre}) :\n\n${texte.replace(/\*\*/g, "").trim()}\n\n`;
   if (vers === etat.etape) { brouillons[vers] = t; remettreBrouillon(); }
   else { brouillons[vers] = t; allerEtape(vers); }
-  toast(`Collée dans ${num2(vers)} ${ETAPES[vers].titre}`);
+  toast(`Collée dans ${ETAPES[vers].titre}`);
 }
 function remettreBrouillon(){
   const m = $("#message"); if (!m) return;
@@ -4040,12 +4066,12 @@ function actionsMessage(m){
   const copier = el("button", {class:"act-msg discret", type:"button", text:"Copier", onclick:async () => { try { await navigator.clipboard.writeText(m.texte); toast("Réponse copiée"); } catch (e) {} }});
   if (incomplete) return el("div", {class:"msg-actions"}, el("span", {class:"act-note", text:"Réponse incomplète : relancez la demande avant de l'envoyer à l'étape suivante."}), copier);
   if (k < 0) return el("div", {class:"msg-actions"}, copier);
-  const cible = `${num2(k)} ${ETAPES[k].titre}`;
+  const cible = ETAPES[k].titre;
   const zone = el("div", {class:"msg-actions"});
   const dessiner = () => {
     const deja = transmis()[k]?.texte === m.texte;
     zone.replaceChildren(
-      el("button", {class:"act-msg plein", type:"button", title:"Ouvre l'étape suivante avec cette réponse déjà collée dans le champ", text:`${deja ? "Renvoyer" : "Envoyer"} à ${cible} →`, onclick:() => { transmettre(m.texte, etat.etape, k); collerReponse(m.texte, etat.etape, k); }}),
+      el("button", {class:"act-msg plein", type:"button", title:"Ouvre l'étape suivante avec cette réponse déjà collée dans le champ", text:`${deja ? "Renvoyer" : "Envoyer"} ${(n => /^L'/.test(n) ? "à l'" + n.slice(2) : "au " + n.replace(/^Le /, ""))(ROLES[ETAPES[k].role].nom)} →`, "aria-label":`Envoyer à l'étape ${cible}`, onclick:() => { transmettre(m.texte, etat.etape, k); collerReponse(m.texte, etat.etape, k); }}),
       copier);
   };
   dessiner(); return zone;
