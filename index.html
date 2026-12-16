@@ -155,6 +155,13 @@ pre.apercu{white-space:pre-wrap;font:13px/1.65 ui-monospace, Menlo, Consolas, mo
 .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .puces span{background:var(--bg);border-radius:999px;padding:5px 14px;font-size:14px}
 
+/* Mots à cliquer sous les champs */
+.mots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.mots button{font:inherit;font-size:13px;line-height:1;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:background-color .2s, color .2s, border-color .2s}
+.mots button:hover{color:var(--ink);border-color:var(--ink)}
+.mots button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mots-aide{font-size:12px;color:var(--muted);margin:6px 0 0}
+
 /* Duels */
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px}
 .duel button{border:2px solid transparent;border-radius:calc(var(--r) + 2px);padding:0;background:var(--surface);cursor:pointer;overflow:hidden}
@@ -706,10 +713,11 @@ body.defile .barre{box-shadow:0 1px 0 var(--line), 0 8px 30px rgba(0,0,0,.05)}
 body.intro-active{overflow:hidden}
 
 /* ===== Ouverture façon récit : le texte se dévoile au fil de la molette ===== */
-.intro{--inv:0;--f:color-mix(in srgb, var(--bg) calc(var(--inv) * 100%), var(--ink));--t:color-mix(in srgb, var(--ink) calc(var(--inv) * 100%), var(--bg));background:var(--f) !important;color:var(--t);clip-path:none !important;transition:opacity .4s ease !important;overflow:hidden}
+.intro{--inv:0;--inv-fond:#000;--f:color-mix(in srgb, var(--inv-fond) calc(var(--inv) * 100%), var(--bg) calc(100% - var(--inv) * 100%));--t:color-mix(in srgb, var(--bg) calc(var(--inv) * 100%), var(--ink) calc(100% - var(--inv) * 100%));background:var(--f) !important;color:var(--t);clip-path:none !important;transition:opacity .4s ease !important;overflow:hidden}
 .intro.part{opacity:0;pointer-events:none}
 .intro-scene{position:absolute;inset:0;display:grid;place-items:center;padding:0 max(6vw,20px)}
 .intro-phrase{grid-area:1/1;margin:0;max-width:16ch;text-align:center;font-size:clamp(34px,5.6vw,84px);line-height:1.08;letter-spacing:-.035em;font-weight:500;color:var(--t);will-change:transform,opacity,filter}
+:root.est-sombre .intro{--inv-fond:#fff}
 .intro-phrase .mot{display:inline-block;white-space:nowrap}
 .intro-phrase .l{display:inline-block;opacity:.08;will-change:opacity,filter,transform}
 .intro-bas{position:absolute;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px));display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
@@ -2281,6 +2289,35 @@ function dessinerProfil(){
 }
 
 /* ===== Formulaires ===== */
+/* Mots à cliquer : du vocabulaire de design précis, qu'on complète ensuite avec ses propres mots */
+const MOTS = {
+  interet:["la mémoire des lieux","le patrimoine local","la ville et la rue","le récit","les légendes et le folklore","la culture populaire","le corps","le vivant","le numérique","l'archive","le jeu","l'engagement"],
+  pratique:["affiche","motion design","3D","édition","identité visuelle","typographie","illustration","photographie","sérigraphie","risographie","web et interface","je pars du croquis papier","je travaille par séries"],
+  outils:["Illustrator","Photoshop","InDesign","After Effects","Blender","Cinema 4D","Figma","Procreate","TouchDesigner","papier et crayon","scanner","appareil photo"],
+  grille:["grille modulaire stricte","grands blancs","composition centrée","asymétrie","superposition de couches","page dense et saturée","plein cadre","alignements rigoureux","collage","diagonales"],
+  typographie:["linéales","caractères à empattements","caractères expressifs","lettrage à la main","typographie monumentale","contrastes d'échelle","lettres déformées ou étirées","petite typo très lisible","la typo comme image","chasse fixe"],
+  chromatique:["palette réduite","monochrome","noir et blanc","couleurs saturées","fluo","tons pastel","couleurs primaires","aplats francs","dégradés","couleurs complémentaires","tons terreux"],
+  matiere:["grain","trame et demi-teinte","rendu sérigraphie","rendu riso","scan et photocopie","texture du papier","pixel et dithering","3D lisse","3D brute","flou et effets optiques","vectoriel net"],
+  tension:["déséquilibre maîtrisé","point focal fort","contraste d'échelle","mouvement","calme et silence","rupture, accident","symétrie stricte","jeu figure / fond","cadrage serré","hors-champ"],
+  anti:["les dégradés brillants façon application","les visuels faits entièrement par IA générative","le luxe doré","le flat design générique","les photos de banques d'images","les effets 3D chromés","les scripts décoratifs","les pages surchargées sans hiérarchie","le minimalisme corporate sans parti pris","les mockups à la mode"],
+  format:["affiche A2","affiche 40 × 60 cm","A4","A5","livret","carré Instagram","story 9:16","vidéo 16:9","sérigraphie deux couleurs","impression riso","écran"],
+  public:["étudiants","habitants du quartier","18-25 ans","25-40 ans","grand public","familles","professionnels du design","public culturel"],
+  contraintes:["pas de photo","logo obligatoire","charte imposée","deux couleurs maximum","petit budget","délai court","texte imposé","noir et blanc imposé"]
+};
+function motsDuChamp(c, z, valeurs, apres){
+  const liste = MOTS[c.cle]; if (!liste) return null;
+  const sep = c.cle === "anti" ? "\n" : ", ";
+  const parties = () => (valeurs[c.cle] || "").split(c.cle === "anti" ? /\n/ : /\s*,\s*|\n/).map(x => x.trim()).filter(Boolean);
+  const boutons = liste.map(m => el("button", {type:"button", text:m, "aria-pressed":"false", onclick:() => {
+    const p = parties(), i = p.findIndex(x => x.toLowerCase() === m.toLowerCase());
+    if (i >= 0) { const v = (valeurs[c.cle] || "").split(c.cle === "anti" ? /\n/ : /(\s*,\s*|\n)/); valeurs[c.cle] = (c.cle === "anti" ? p.filter((_, k) => k !== i).join("\n") : p.filter((_, k) => k !== i).join(", ")); }
+    else valeurs[c.cle] = (valeurs[c.cle] || "").trim() ? (valeurs[c.cle] || "").replace(/[\s,]+$/, "") + sep + m : m;
+    z.value = valeurs[c.cle]; ajusterHauteur(z); maj(); apres(); sauver();
+  }}));
+  const maj = () => { const p = parties().map(x => x.toLowerCase()); boutons.forEach(b => b.setAttribute("aria-pressed", String(p.includes(b.textContent.toLowerCase())))); };
+  z.addEventListener("input", maj); maj();
+  return el("div", {}, el("div", {class:"mots"}, boutons), el("p", {class:"mots-aide", text:"Cliquez pour ajouter, puis précisez avec vos mots : c'est la nuance qui rend le profil juste."}));
+}
 function dessinerFormulaire(cible, struct, valeurs, apres){
   cible.replaceChildren(...struct.map(sec => el("div", {class:"bloc-form"}, el("h3", {text:sec.titre}), el("p", {text:sec.intro}),
     sec.champs.map(c => {
@@ -2290,7 +2327,7 @@ function dessinerFormulaire(cible, struct, valeurs, apres){
       z.addEventListener("input", () => { valeurs[c.cle] = z.value; ajusterHauteur(z); apres(); sauver(); });
       if (!c.liste) z.addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
       return el("div", {class:"champ"}, el("div", {class:"tete-champ"}, el("label", {for:id, text:c.label}), el("span", {class:"marque-champ"})),
-        c.indice ? el("p", {class:"indice", text:c.indice}) : null, z);
+        c.indice ? el("p", {class:"indice", text:c.indice}) : null, z, motsDuChamp(c, z, valeurs, apres));
     }))));
   apres();
 }
@@ -2876,8 +2913,8 @@ function jouerIntro(){
     });
     /* pendant « La peur de perdre votre patte ? », le fond prend l'autre couleur du thème, puis revient */
     const u2 = (affiche - seg) / seg;
-    const invCible = lisse(borne((u2 + .5) / .9)) * (1 - lisse(borne((u2 - .55) / .95)));
-    invAff += (invCible - invAff) * Math.min(1, dtCourant / 1700);        /* le changement de couleur prend son temps */
+    const invCible = lisse(borne((u2 + .35) / .5)) * (1 - lisse(borne((u2 - .72) / .5)));   /* plein noir pendant toute la phrase */
+    invAff += (invCible - invAff) * Math.min(1, dtCourant / 500);        /* le changement de couleur prend son temps */
     intro.style.setProperty("--inv", invAff.toFixed(3));
     const r = lisse(borne((affiche - FIN_TEXTE) / (1 - FIN_TEXTE)));    /* le site monte par-dessus, comme un rideau */
     $("#introRideau").style.transform = `translateY(${(1 - r) * 105}%)`;
