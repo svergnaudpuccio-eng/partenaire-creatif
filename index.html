@@ -661,6 +661,29 @@ body.ouverture main > section:not([hidden]){animation:monte .7s var(--doux) both
 body.ouverture .barre{animation:apparait .6s ease both;animation-delay:.1s}
 @media (prefers-reduced-motion: reduce){.intro{display:none}}
 
+/* Menu : apparaît en douceur quand on descend sur l'accueil */
+.barre{transition:background-color .35s ease, box-shadow .35s ease}
+.barre .onglets{transition:opacity .45s ease, transform .55s var(--doux), filter .45s ease}
+body.haut-accueil .barre .onglets{opacity:0;transform:translateY(-14px) scale(.96);filter:blur(4px);pointer-events:none}
+body.haut-accueil .barre{background:transparent;backdrop-filter:none}
+body.defile .barre{box-shadow:0 1px 0 var(--line), 0 8px 30px rgba(0,0,0,.05)}
+@media (max-width:1000px){body.haut-accueil .barre .onglets{opacity:1;transform:none;filter:none;pointer-events:auto}}
+@media (prefers-reduced-motion: reduce){.barre .onglets{transition:none}}
+
+/* Collage qui défile : colonnes alternées haut / bas */
+.une-visuel:has(.collage){height:min(620px,72vh);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+.une-visuel .collage{align-items:start}
+.une-visuel .collage .col{margin-top:0 !important;will-change:transform;animation:defile-haut 46s linear infinite}
+.une-visuel .collage .col:nth-child(2){animation-name:defile-bas;animation-duration:52s}
+.une-visuel .collage .col:nth-child(3){animation-duration:40s}
+.une-visuel:hover .collage .col{animation-play-state:paused}
+@keyframes defile-haut{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes defile-bas{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.collage .col > *{animation:none !important}
+.une-visuel .collage{animation:apparait .8s ease both}
+@media (max-width:900px){.une-visuel:has(.collage){height:340px}}
+@media (prefers-reduced-motion: reduce){.une-visuel .collage .col{animation:none}}
+
 body{overflow-x:clip}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -1594,7 +1617,7 @@ function aller(id){
   document.querySelectorAll(".onglets button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.onglet === id)));
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== id; s.classList.remove("entree"); });
   const sec = $("#" + id); void sec.offsetWidth; sec.classList.add("entree"); placerIndicateur();
-  window.scrollTo({top:0});
+  window.scrollTo({top:0}); if (typeof majDefilement === "function") majDefilement();
   ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }}[id] || (() => {}))();
   requestAnimationFrame(() => document.querySelectorAll(`#${id} .champ textarea`).forEach(ajusterHauteur));
 }
@@ -2454,6 +2477,17 @@ async function copierFil(){
 }
 
 /* ===== Accueil ===== */
+async function remplirColonnes(cols){
+  const cadre = $("#vitrine"); if (!cadre) return;
+  await Promise.all(cols.flatMap(c => [...c.querySelectorAll("img")].map(i => i.decode ? i.decode().catch(() => {}) : null)));
+  const H = Math.max(cadre.clientHeight, 400) + 40;
+  cols.forEach(c => {
+    if (!c.isConnected || c.dataset.rempli) return; c.dataset.rempli = "1";
+    const base = [...c.children]; if (!base.length) return;
+    let n = 0; while (c.scrollHeight < H && n++ < 12) base.forEach(x => c.append(x.cloneNode(true)));
+    [...c.children].forEach(x => { const d = x.cloneNode(true); d.setAttribute("aria-hidden", "true"); c.append(d); });
+  });
+}
 function dessinerAccueil(){
   const st = etat.projet.style, p = etat.projet;
   $("#titreAccueil").textContent = st.nom || "Partenaire Créatif"; $("#phraseAccueil").textContent = st.phrase;
@@ -2464,10 +2498,13 @@ function dessinerAccueil(){
   if (st.couverture === "image" && st.couvImage) v.replaceChildren(el("div", {class:"couverture"}, el("img", {src:st.couvImage, alt:""})));
   else if (st.couverture === "aucune") v.replaceChildren();
   else {
-    const elems = imgs.length >= 3 ? imgs.map(f => el("img", {src:f.vignette, alt:f.nom}))
+    const serie = imgs.length >= 3 ? Array.from({length:Math.max(9, imgs.length)}, (_, k) => imgs[k % imgs.length]) : [];
+    const elems = imgs.length >= 3 ? serie.map(f => el("img", {src:f.vignette, alt:f.nom}))
       : [190, 140, 230, 250, 160, 120, 150, 220, 170].map((h, k) => imgs[k] ? el("img", {src:imgs[k].vignette, alt:imgs[k].nom}) : el("div", {class:"cadre-vide", style:`height:${h}px`}));
     const cols = [el("div", {class:"col"}), el("div", {class:"col"}), el("div", {class:"col"})];
     elems.forEach((e, k) => cols[k % 3].append(e));
+    /* Défilement sans fin : une fois les images chargées, chaque colonne est remplie jusqu'à la hauteur du cadre puis doublée à l'identique */
+    setTimeout(() => remplirColonnes(cols), 0);
     v.replaceChildren(el("div", {class:"collage"}, cols), imgs.length >= 3 ? null : el("span", {class:"collage-note", text:"Vos images viendront ici"}));
   }
   indexer([...v.querySelectorAll(".collage img, .collage .cadre-vide")]);
@@ -2637,6 +2674,14 @@ $("#btnTheme").addEventListener("click", () => {
 });
 mediaSombre?.addEventListener?.("change", () => { if (etat.projet.style.fond === "auto") majBoutonTheme(); });
 
+/* Menu fluide au défilement */
+function majDefilement(){
+  const y = window.scrollY || 0, accueil = !$("#accueil").hidden;
+  document.body.classList.toggle("haut-accueil", accueil && y < 60);
+  document.body.classList.toggle("defile", y > 8);
+}
+window.addEventListener("scroll", majDefilement, {passive:true});
+
 /* ===== Animation d'ouverture ===== */
 function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
@@ -2654,7 +2699,7 @@ function jouerIntro(){
   try { await navigator.storage?.persist?.(); } catch (e) {}
   etat.detecte = detecterMateriel();
   appliquerProjet(await BASE.lire());
-  jouerIntro();
+  majDefilement(); jouerIntro();
   majStatut(); placerIndicateur(); document.fonts?.ready.then(placerIndicateur); tester(true);
 })();
 </script>
