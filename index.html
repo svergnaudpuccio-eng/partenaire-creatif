@@ -663,8 +663,8 @@ main{padding-top:20px}
 .parcours button{border-bottom-width:3px;position:relative}
 
 .parcours .p-haut{display:flex !important;align-items:center;gap:8px}
-.parcours .p-num{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:11px;font-weight:600;flex:none}
-.parcours button[aria-current="step"] .p-num{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.parcours .p-num{font-style:normal;font-family:var(--font-titre, var(--font));font-weight:700;font-size:13px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;flex:none;opacity:.55}
+.parcours button[aria-current="step"] .p-num{opacity:1}
 .parcours .p-ici{font-style:normal;font-size:11px;font-weight:600;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:999px;margin-left:2px;white-space:nowrap}
 .parcours .p-msg{display:block;font-size:12px;margin-top:2px;opacity:.7}
 .ici{margin:0 0 28px;font-size:14px;color:var(--muted)}
@@ -2646,7 +2646,7 @@ function systeme(role){
 function dessinerSeance(){
   const fab = ETAPES[etat.etape].role === null, r = ROLES[etat.role], i = INFOS[etat.role];
   $("#parcours").replaceChildren(...ETAPES.map((e, k) => el("button", {"aria-current": k === etat.etape ? "step" : "false", onclick:() => { etat.etape = k; if (e.role) etat.role = e.role; dessinerSeance(); }},
-    el("span", {class:"p-haut"}, el("i", {class:"p-num", text:String(k + 1)}), e.role ? ROLES[e.role].nom.replace(/^(Le |L')/, "") : "Vous"),
+    el("span", {class:"p-haut"}, el("i", {class:"p-num", text:String(k + 1).padStart(2, "0")}), e.role ? ROLES[e.role].nom.replace(/^(Le |L')/, "") : "Vous"),
     el("b", {text:e.titre}))));
   const E = ETAPES[etat.etape];
   riche($("#ici"), (E.role ? `Fil ${/^L'/.test(ROLES[E.role].nom) ? "de l'" : /^La /.test(ROLES[E.role].nom) ? "de la " : "du "}**${ROLES[E.role].nom.replace(/^(Le |La |L')/, "")}**` + (ETAPES.filter(x => x.role === E.role).length > 1 ? ", aussi utilisé à l'étape " + (ETAPES.findIndex((x, j) => x.role === E.role && j !== etat.etape) + 1) : "") : "Étape **sans IA**"));
