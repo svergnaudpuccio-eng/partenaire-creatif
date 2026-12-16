@@ -700,18 +700,18 @@ body.defile .barre{box-shadow:0 1px 0 var(--line), 0 8px 30px rgba(0,0,0,.05)}
 body.intro-active{overflow:hidden}
 
 /* ===== Ouverture façon récit : le texte se dévoile au fil de la molette ===== */
-.intro{background:var(--ink) !important;color:var(--bg);clip-path:none !important;transition:opacity .4s ease !important;overflow:hidden}
+.intro{--inv:0;--f:color-mix(in srgb, var(--bg) calc(var(--inv) * 100%), var(--ink));--t:color-mix(in srgb, var(--ink) calc(var(--inv) * 100%), var(--bg));background:var(--f) !important;color:var(--t);clip-path:none !important;transition:opacity .4s ease !important;overflow:hidden}
 .intro.part{opacity:0;pointer-events:none}
 .intro-scene{position:absolute;inset:0;display:grid;place-items:center;padding:0 max(6vw,20px)}
-.intro-phrase{grid-area:1/1;margin:0;max-width:16ch;text-align:center;font-size:clamp(34px,5.6vw,84px);line-height:1.08;letter-spacing:-.035em;font-weight:500;color:var(--bg);will-change:transform,opacity,filter}
+.intro-phrase{grid-area:1/1;margin:0;max-width:16ch;text-align:center;font-size:clamp(34px,5.6vw,84px);line-height:1.08;letter-spacing:-.035em;font-weight:500;color:var(--t);will-change:transform,opacity,filter}
 .intro-phrase .mot{display:inline-block;white-space:nowrap}
 .intro-phrase .l{display:inline-block;opacity:.08;will-change:opacity,filter,transform}
 .intro-bas{position:absolute;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px));display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
-.intro .intro-aide{color:color-mix(in srgb, var(--bg) 60%, var(--ink));margin:0}
-.intro .intro-trait{width:min(220px,50vw);height:2px;background:color-mix(in srgb, var(--bg) 18%, var(--ink))}
-.intro .intro-trait i{background:var(--bg)}
-.intro .intro-passer{color:color-mix(in srgb, var(--bg) 55%, var(--ink));bottom:max(18px,env(safe-area-inset-bottom,0px))}
-.intro .intro-passer:hover{color:var(--bg)}
+.intro .intro-aide{color:color-mix(in srgb, var(--t) 60%, var(--f));margin:0}
+.intro .intro-trait{width:min(220px,50vw);height:2px;background:color-mix(in srgb, var(--t) 18%, var(--f))}
+.intro .intro-trait i{background:var(--t)}
+.intro .intro-passer{color:color-mix(in srgb, var(--t) 55%, var(--f));bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.intro .intro-passer:hover{color:var(--t)}
 .intro-rideau{position:absolute;left:0;right:0;bottom:0;height:100%;background:var(--bg);transform:translateY(100%);will-change:transform;border-radius:28px 28px 0 0}
 
 body{overflow-x:clip}
@@ -2764,6 +2764,10 @@ function jouerIntro(){
       p.style.filter = sortie > 0 ? `blur(${sortie * 8}px)` : "none";
       p.style.visibility = u < -0.02 || sortie >= 1 ? "hidden" : "visible";
     });
+    /* pendant « La peur de perdre votre patte ? », le fond prend l'autre couleur du thème, puis revient */
+    const u2 = (affiche - seg) / seg;
+    const inv = lisse(borne(u2 / .14)) * (1 - lisse(borne((u2 - .86) / .14)));
+    intro.style.setProperty("--inv", inv.toFixed(3));
     const r = lisse(borne((affiche - FIN_TEXTE) / (1 - FIN_TEXTE)));    /* le site monte par-dessus, comme un rideau */
     $("#introRideau").style.transform = `translateY(${(1 - r) * 105}%)`;
     $("#introBarre").style.transform = `scaleX(${borne(affiche / FIN_TEXTE)})`;
