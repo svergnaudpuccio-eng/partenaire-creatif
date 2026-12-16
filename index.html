@@ -155,6 +155,10 @@ pre.apercu{white-space:pre-wrap;font:13px/1.65 ui-monospace, Menlo, Consolas, mo
 .puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .puces span{background:var(--bg);border-radius:999px;padding:5px 14px;font-size:14px}
 
+/* Mots-repères en gras dans les textes d'aide */
+p b, li b, .indice b, summary b{font-weight:600;color:var(--ink)}
+.btn b, .plein b{color:inherit}
+
 /* Mots à cliquer sous les champs */
 .mots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .mots button{font:inherit;font-size:13px;line-height:1;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:background-color .2s, color .2s, border-color .2s}
@@ -803,7 +807,7 @@ body{overflow-x:clip}
         <span class="cfg-num">1</span>
         <div class="cfg-corps">
           <h3>Votre matériel</h3>
-          <p>Détecté automatiquement. Corrigez si ce n'est pas le bon.</p>
+          <p><b>Détecté automatiquement.</b> Corrigez si ce n'est pas le bon.</p>
           <div class="colonnes">
             <div><label for="m_carte">Carte graphique</label><select id="m_carte"></select></div>
             <div id="m_vramBloc"><label for="m_vram">Mémoire vidéo (Go)</label><input type="text" inputmode="numeric" id="m_vram"></div>
@@ -826,10 +830,10 @@ body{overflow-x:clip}
           <h3>Connecter le site à LM Studio</h3>
           <p id="connexionMessage" aria-live="polite">Pas encore testée.</p>
           <div class="rangee"><input type="url" id="url" value="http://localhost:1234" style="max-width:300px" aria-label="Adresse du serveur"><button class="btn plein" id="btnTester">Tester</button><button class="btn" id="btnChercher" title="Essaie les adresses habituelles de LM Studio, Ollama et llama.cpp">Chercher automatiquement</button></div>
-          <p class="petit" style="margin:8px 0 0">Collez l'adresse de votre serveur : le site détecte tout seul le logiciel, le modèle chargé et sa mémoire.</p>
+          <p class="petit" style="margin:8px 0 0"><b>Collez l'adresse de votre serveur</b> : le site détecte tout seul le logiciel, le modèle chargé et sa mémoire.</p>
           <details style="margin-top:14px"><summary>Options</summary>
             <label for="modele">Modèle utilisé</label><select id="modele" style="max-width:420px"><option value="">Testez d'abord la connexion</option></select>
-            <p class="petit">Si la page en ligne ne joint pas LM Studio, téléchargez-la et ouvrez le fichier depuis votre ordinateur.</p>
+            <p class="petit">Si la page en ligne ne joint pas LM Studio, <b>téléchargez-la</b> et ouvrez le fichier depuis votre ordinateur.</p>
           </details>
           <div class="diagnostic" id="diagnostic"></div>
           <ul class="contenu" id="machineInfos"></ul>
@@ -853,7 +857,7 @@ body{overflow-x:clip}
   </details>
   <div class="parcours-accueil" id="commentCa">
     <h2>Comment ça marche</h2>
-    <p class="chapo-petit">Vous gardez la main à chaque étape.</p>
+    <p class="chapo-petit">Vous <b>gardez la main</b> à chaque étape.</p>
     <ol class="lignes" id="etapesAccueil"></ol>
   </div>
   <div class="credits">
@@ -869,7 +873,7 @@ body{overflow-x:clip}
 
 <!-- IMAGES -->
 <section id="images" hidden>
-  <div class="tete"><h2>Mes images</h2><p>Rangez vos images en quatre familles. L'IA décrit chacune ; vous vérifiez et dites pourquoi vous l'avez choisie.</p></div>
+  <div class="tete"><h2>Mes images</h2><p>Rangez vos images en <b>quatre familles</b>. L'IA décrit chacune ; vous <b>vérifiez</b> et dites <b>pourquoi</b> vous l'avez choisie.</p></div>
   <div class="familles" id="familles"></div>
   <div class="avertissements" id="avertImages"></div>
   <p class="famille-aide" id="familleAide"></p>
@@ -893,7 +897,7 @@ body{overflow-x:clip}
 
 <!-- MOI -->
 <section id="moi" hidden>
-  <div class="tete"><h2>Moi</h2><p>Ce que l'IA doit savoir de vous. Écrit une fois, gardé, modifiable à tout moment.</p></div>
+  <div class="tete"><h2>Moi</h2><p>Ce que l'IA doit savoir de vous. <b>Écrit une fois</b>, gardé, modifiable à tout moment.</p></div>
   <div class="progression"><div class="jauge"><i id="moiJauge"></i></div><span id="moiEtat"></span></div>
   <div class="formulaire">
     <div id="persoForm"></div>
@@ -904,16 +908,16 @@ body{overflow-x:clip}
 
 <!-- PROFIL -->
 <section id="profil" hidden>
-  <div class="tete"><h2>Mon profil</h2><p>Calculé à partir de vos images. Corrigez une fiche et il change.</p></div>
+  <div class="tete"><h2>Mon profil</h2><p><b>Calculé à partir de vos images.</b> Corrigez une fiche et il change.</p></div>
   <div id="profilVue"></div>
   <div class="formulaire" id="regardForm" style="margin-top:48px"></div>
-  <div class="lien-duels"><div><h3>Vous hésitez entre deux pistes ?</h3><p>Les duels apprennent à l'IA ce que vous choisissez quand il faut trancher.</p></div><button class="btn plein" data-aller="duels">Faire des duels</button></div>
+  <div class="lien-duels"><div><h3>Vous hésitez entre deux pistes ?</h3><p>Les duels apprennent à l'IA <b>ce que vous choisissez</b> quand il faut trancher.</p></div><button class="btn plein" data-aller="duels">Faire des duels</button></div>
   <details style="margin-top:40px"><summary>Voir ce que l'IA reçoit</summary><pre class="apercu" id="profilTexte"></pre></details>
 </section>
 
 <!-- DUELS -->
 <section id="duels" hidden>
-  <div class="tete"><h2>Duels</h2><p>Deux images, un choix, une raison. Vos choix montrent à l'IA ce qui compte pour vous quand il faut trancher entre deux pistes.</p></div>
+  <div class="tete"><h2>Duels</h2><p><b>Deux images, un choix, une raison.</b> Vos choix montrent à l'IA ce qui compte pour vous quand il faut trancher entre deux pistes.</p></div>
   <div class="duel-info" id="duelInfo"></div>
   <p class="duel-question">Laquelle choisissez-vous ?</p>
   <div class="swipe-zone">
@@ -927,19 +931,19 @@ body{overflow-x:clip}
     <p class="astuce">Touchez l'image que vous gardez · ou sortez du cadre celle que vous écartez · flèches du clavier</p>
     <div id="duelPourquoiZone"></div>
   </div>
-  <div class="sous" style="margin-top:64px"><h3>Ce que vos duels révèlent</h3><p>Les images que vous choisissez le plus souvent.</p></div>
+  <div class="sous" style="margin-top:64px"><h3>Ce que vos duels révèlent</h3><p>Les images que vous choisissez <b>le plus souvent</b>.</p></div>
   <div id="podium"></div>
   <ul class="duels-faits" id="duelListe"></ul>
 </section>
 
 <!-- SÉANCE -->
 <section id="seance" hidden>
-  <div class="tete"><h2>Séance</h2><p>Six étapes, dans l'ordre. Chaque assistant a un seul rôle.</p></div>
+  <div class="tete"><h2>Séance</h2><p><b>Six étapes, dans l'ordre.</b> Chaque assistant a un seul rôle.</p></div>
   <div class="parcours" id="parcours"></div>
   <div class="espace">
     <aside class="role" id="role"></aside>
     <div>
-      <div class="fabrique" id="fabrique" hidden><h3>À vous de jouer</h3><p>Fabriquez un premier essai à partir de la piste choisie, sans IA. Notez vos choix dans le journal, puis passez à l'étape 5 avec une image de l'essai.</p></div>
+      <div class="fabrique" id="fabrique" hidden><h3>À vous de jouer</h3><p>Fabriquez un premier essai à partir de la piste choisie, <b>sans IA</b>. Notez vos choix dans le <b>journal</b>, puis passez à l'étape 5 avec <b>une image de l'essai</b>.</p></div>
       <div id="espaceFil">
         <div class="fil" id="fil" aria-live="polite"></div>
         <div class="raccourcis" id="raccourcis"></div>
@@ -953,7 +957,7 @@ body{overflow-x:clip}
       </div>
       <div class="journal">
         <h3>Journal de séance</h3>
-        <p class="petit" style="margin:0 0 8px">Ce que vous gardez, ce que vous écartez, et pourquoi.</p>
+        <p class="petit" style="margin:0 0 8px">Ce que vous <b>gardez</b>, ce que vous <b>écartez</b>, et <b>pourquoi</b>.</p>
         <textarea id="journal" placeholder="Ex. : piste 2 gardée parce que… ; le Contradicteur m'a fait douter de…"></textarea>
         <div class="rangee" style="margin-top:10px"><button class="btn mini" id="btnBilan">Faire le bilan avec le Cartographe</button></div>
       </div>
@@ -968,10 +972,10 @@ body{overflow-x:clip}
 
     <div class="panneau" id="apparence">
       <h3>Apparence</h3>
-      <p>Faites de ce site le vôtre. Les changements s'appliquent tout de suite.</p>
+      <p>Faites de ce site <b>le vôtre</b>. Les changements s'appliquent tout de suite.</p>
       <div class="colonnes">
         <div><label for="s_nom">Nom du site</label><input type="text" id="s_nom"></div>
-        <div><label for="s_phrase">Phrase d'accueil</label><input type="text" id="s_phrase"></div>
+        <div><label for="s_phrase">Phrase d'accueil <span style="font-weight:400;color:var(--muted)">· **mot** = gras</span></label><input type="text" id="s_phrase"></div>
       </div>
       <div class="colonnes">
         <div><label>Logo ou photo</label><div class="miniature"><img id="s_avatarApercu" alt=""><button class="btn mini" id="s_avatarBtn">Choisir</button><button class="btn discret" id="s_avatarSuppr">Retirer</button><input type="file" id="s_avatar" class="cache"></div></div>
@@ -991,7 +995,7 @@ body{overflow-x:clip}
 
     <div class="panneau">
       <h3>Sauvegarde</h3>
-      <p>Tout est gardé automatiquement dans ce navigateur. Exportez un fichier après chaque séance pour ne rien perdre.</p>
+      <p>Tout est gardé automatiquement <b>dans ce navigateur</b>. <b>Exportez un fichier</b> après chaque séance pour ne rien perdre.</p>
       <ul class="contenu" id="contenu"></ul>
       <div class="rangee">
         <button class="btn plein" id="btnExporter">Exporter mon projet</button>
@@ -999,14 +1003,14 @@ body{overflow-x:clip}
         <input type="file" id="fichierProjet" accept=".json,application/json" class="cache">
       </div>
       <h3 style="margin-top:32px">Retrouver mon travail sur un autre appareil</h3>
-      <p>Reliez le site à un fichier rangé dans un dossier synchronisé (OneDrive, Google Drive, Dropbox…). Chaque modification y est écrite automatiquement. Sur l'autre ordinateur, ouvrez ce même fichier : vous reprenez là où vous en étiez. Le fichier reste chez vous : il ne passe par aucun service d'IA.</p>
+      <p>Reliez le site à un fichier rangé dans un <b>dossier synchronisé</b> (OneDrive, Google Drive, Dropbox…). Chaque modification y est écrite automatiquement. Sur l'autre ordinateur, <b>ouvrez ce même fichier</b> : vous reprenez là où vous en étiez. Le fichier reste chez vous : il ne passe par aucun service d'IA.</p>
       <div class="synchro-etat"><span class="pastille" id="synchroPastille"></span><span id="synchroEtat">Aucun fichier relié.</span></div>
       <div class="rangee" id="synchroBoutons">
         <button class="btn plein" id="synchroCreer">Créer le fichier</button>
         <button class="btn" id="synchroOuvrir">Ouvrir un fichier existant</button>
         <button class="btn discret" id="synchroDelier" hidden>Délier</button>
       </div>
-      <p class="aide-petite" id="synchroAide" style="font-size:13px;color:var(--muted)">Fonctionne dans Chrome et Edge sur ordinateur. Ne travaillez pas sur deux appareils en même temps : la dernière modification enregistrée l'emporte.</p>
+      <p class="aide-petite" id="synchroAide" style="font-size:13px;color:var(--muted)">Fonctionne dans <b>Chrome et Edge</b> sur ordinateur. <b>Ne travaillez pas sur deux appareils en même temps</b> : la dernière modification enregistrée l'emporte.</p>
       <details style="margin-top:20px"><summary>Fichiers texte et remise à zéro</summary>
         <div class="rangee" id="telechargements" style="margin:12px 0"></div>
         <button class="btn discret" id="btnEffacer">Tout effacer de ce navigateur</button>
@@ -1044,10 +1048,10 @@ body{overflow-x:clip}
 "use strict";
 /* ===== Familles d'images ===== */
 const CATS = {
-  aime:{titre:"J'aime", aide:"Les images qui vous ressemblent ou vous attirent.", avis:"J'AIME", min:8, max:20},
-  pasaime:{titre:"Je n'aime pas", aide:"Les images que vous rejetez. L'IA s'en servira pour savoir quoi éviter.", avis:"JE N'AIME PAS", min:4, max:20},
-  horschamp:{titre:"Hors champ", aide:"Des images réussies mais loin de votre style. Elles servent à sortir de vos habitudes.", avis:"HORS CHAMP (à étudier, pas à imiter)", min:4, max:20},
-  mestravaux:{titre:"Mes créations", aide:"Vos propres travaux, finis ou abandonnés.", avis:"MA CRÉATION", min:3, max:20}
+  aime:{titre:"J'aime", aide:"Les images qui **vous ressemblent** ou **vous attirent**.", avis:"J'AIME", min:8, max:20},
+  pasaime:{titre:"Je n'aime pas", aide:"Les images que vous **rejetez**. L'IA s'en servira pour savoir **quoi éviter**.", avis:"JE N'AIME PAS", min:4, max:20},
+  horschamp:{titre:"Hors champ", aide:"Des images **réussies mais loin de votre style**. Elles servent à **sortir de vos habitudes**.", avis:"HORS CHAMP (à étudier, pas à imiter)", min:4, max:20},
+  mestravaux:{titre:"Mes créations", aide:"**Vos propres travaux**, finis ou abandonnés.", avis:"MA CRÉATION", min:3, max:20}
 };
 const FORMATS_OK = ["jpg","jpeg","jfif","png","webp","gif","avif","bmp","svg"];
 const ACCEPT = ".jpg,.jpeg,.jfif,.png,.webp,.gif,.avif,.bmp,.svg,image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp,image/svg+xml";
@@ -1211,42 +1215,42 @@ const ETAPES = [
 
 const ADN_STRUCT = [
   {num:"01", titre:"Ma posture et mon champ de recherche", entete:"1. Ma posture et mon champ de recherche",
-   intro:"Qui vous êtes comme designer, et la place que vous laissez à l'IA.", champs:[
-    {cle:"interet", label:"Ce qui m'intéresse", indice:"Les sujets, questions ou formes qui reviennent dans votre travail.", ex:"ex. la mémoire des lieux, l'affiche comme objet de rue, le pixel comme matière"},
-    {cle:"pratique", label:"Type de pratique", indice:"Vos médiums et la façon dont vous travaillez.", ex:"ex. affiche et motion design, un peu de 3D ; je pars toujours du croquis papier"},
-    {cle:"role_ia", label:"Rôle de l'IA", indice:"Déjà rempli : modifiez-le s'il ne vous correspond pas.", defaut:"un outil de frottement, de classement et de relance, qui m'aide à voir des liens entre mes références et à questionner mes automatismes, sans jamais produire à ma place."}]},
+   intro:"**Qui vous êtes** comme designer, et **la place que vous laissez à l'IA**.", champs:[
+    {cle:"interet", label:"Ce qui m'intéresse", indice:"Les sujets, questions ou formes qui **reviennent** dans votre travail.", ex:"ex. la mémoire des lieux, l'affiche comme objet de rue, le pixel comme matière"},
+    {cle:"pratique", label:"Type de pratique", indice:"Vos **médiums** et **la façon dont vous travaillez**.", ex:"ex. affiche et motion design, un peu de 3D ; je pars toujours du croquis papier"},
+    {cle:"role_ia", label:"Rôle de l'IA", indice:"**Déjà rempli** : modifiez-le s'il ne vous correspond pas.", defaut:"un outil de frottement, de classement et de relance, qui m'aide à voir des liens entre mes références et à questionner mes automatismes, sans jamais produire à ma place."}]},
   {num:"02", titre:"Mes affinités graphiques", entete:"2. Mes affinités graphiques (5 axes)",
-   intro:"Une ou deux phrases par axe : ce que vous aimez voir, pas ce que vous savez faire.", champs:[
+   intro:"Une ou deux phrases par axe : **ce que vous aimez voir**, pas ce que vous savez faire.", champs:[
     {cle:"grille", label:"Grille & Espace", ex:"ex. des structures franches, de grands vides, mais une page qui reste lisible"},
     {cle:"typographie", label:"Typographie", ex:"ex. le dessin des lettres, des contrastes d'échelle, des caractères expressifs"},
     {cle:"chromatique", label:"Système chromatique", ex:"ex. des palettes réduites, quatre couleurs au maximum, un aplat qui claque"},
     {cle:"matiere", label:"Matière & Rendu", ex:"ex. le grain, la trame, le scan, ce qui montre que c'est imprimé"},
     {cle:"tension", label:"Tension visuelle", ex:"ex. un déséquilibre maîtrisé, un point focal fort qui tient toute l'image"}]},
   {num:"03", titre:"Mes anti-modèles", entete:"3. Mes anti-modèles (ce que je rejette quel que soit le projet)",
-   intro:"Ce que vous refusez, quel que soit le projet. Une idée par ligne : chaque retour à la ligne devient un point séparé.", champs:[
+   intro:"Ce que vous **refusez**, quel que soit le projet. **Une idée par ligne** : chaque retour à la ligne devient un point séparé.", champs:[
     {cle:"anti", label:"Ce que je rejette", liste:true, ex:"ex. les dégradés brillants façon application\nles visuels faits entièrement par IA générative\nle luxe doré"}]},
   {num:"04", titre:"Comment j'évalue une piste ou un essai", entete:"4. Comment j'évalue une piste ou un essai",
-   intro:"Le Critique s'appuie sur ces trois critères. Gardez-les ou réécrivez-les avec vos mots.", champs:[
+   intro:"Le Critique s'appuie sur **ces trois critères**. Gardez-les ou **réécrivez-les avec vos mots**.", champs:[
     {cle:"critere1", label:"Critère 1", defaut:"Elle ouvre une vraie question visuelle ou formelle plutôt que d'appliquer un réflexe."},
     {cle:"critere2", label:"Critère 2", defaut:"Elle assume un choix fort sur au moins deux des cinq axes graphiques."},
     {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références J'AIME, mes travaux et mes images HORS CHAMP."}]},
   {num:"05", titre:"Notes libres", entete:"5. Notes libres", facultatif:true,
-   intro:"Facultatif : tout ce qui ne rentre pas dans les cases (influences, contexte du projet, contraintes).", champs:[
+   intro:"**Facultatif** : tout ce qui ne rentre pas dans les cases (influences, contexte du projet, contraintes).", champs:[
     {cle:"notes", label:"Notes", ex:"ex. je travaille sur un édito autour d'une légende bordelaise ; j'aime le pixel art et le dither"}]}
 ];
 const PERSO_STRUCT = [
-  {num:"A", titre:"Qui je suis", entete:"Qui je suis", intro:"Ce que vous diriez à quelqu'un qui découvre votre travail.", champs:[
+  {num:"A", titre:"Qui je suis", entete:"Qui je suis", intro:"Ce que vous diriez à quelqu'un qui **découvre votre travail**.", champs:[
     {cle:"nom", label:"Prénom ou pseudo", ex:"ex. Camille"},
-    {cle:"contexte", label:"Contexte", indice:"Études, atelier, structure, niveau.", ex:"ex. L3 Design, atelier « Designers du nouveau monde industriel »"},
+    {cle:"contexte", label:"Contexte", indice:"**Études**, atelier, structure, **niveau**.", ex:"ex. L3 Design, atelier « Designers du nouveau monde industriel »"},
     {cle:"outils", label:"Mes outils", ex:"ex. Illustrator, InDesign, After Effects, Blender, papier et scanner"}]},
-  {num:"B", titre:"Mon projet en cours", entete:"Mon projet en cours", intro:"Écrit une fois, envoyé à chaque fil : vous n'aurez plus à redonner le brief à chaque séance.", champs:[
+  {num:"B", titre:"Mon projet en cours", entete:"Mon projet en cours", intro:"**Écrit une fois**, envoyé à chaque fil : vous n'aurez plus à redonner le brief à chaque séance.", champs:[
     {cle:"titre", label:"Titre du projet", ex:"ex. Affiche pour un festival de cinéma de quartier"},
-    {cle:"brief", label:"Brief", indice:"Le sujet et ce que le projet doit faire, en deux ou trois phrases.", ex:"ex. une affiche qui donne envie de venir sans montrer d'image de film", liste:true},
+    {cle:"brief", label:"Brief", indice:"**Le sujet** et **ce que le projet doit faire**, en deux ou trois phrases.", ex:"ex. une affiche qui donne envie de venir sans montrer d'image de film", liste:true},
     {cle:"format", label:"Format et support", ex:"ex. 40 × 60 cm, sérigraphie deux couleurs, déclinaison Instagram"},
     {cle:"public", label:"Public", ex:"ex. les habitants du quartier, plutôt 20-35 ans"},
-    {cle:"contraintes", label:"Contraintes", indice:"Ce qui est imposé ou refusé pour ce projet précis.", ex:"ex. pas de photo, logo de la ville obligatoire"},
+    {cle:"contraintes", label:"Contraintes", indice:"Ce qui est **imposé** ou **refusé** pour ce projet précis.", ex:"ex. pas de photo, logo de la ville obligatoire"},
     {cle:"echeance", label:"Échéance", facultatif:true, ex:"ex. rendu le 17 décembre"}]},
-  {num:"C", titre:"Mon regard sur ce profil", entete:"Mon regard sur mon profil", facultatif:true, intro:"Le profil est calculé : vous pouvez ne pas être d'accord. Ce que vous écrivez ici est envoyé avec lui.", champs:[
+  {num:"C", titre:"Mon regard sur ce profil", entete:"Mon regard sur mon profil", facultatif:true, intro:"Le profil est calculé : **vous pouvez ne pas être d'accord**. Ce que vous écrivez ici est envoyé avec lui.", champs:[
     {cle:"ressemble", label:"Ce qui me ressemble", ex:"ex. oui, je reviens toujours aux palettes réduites", liste:true},
     {cle:"faux", label:"Ce qui me semble faux ou me surprend", ex:"ex. « dense » partout : en vrai je préfère les pages aérées", liste:true},
     {cle:"explorer", label:"Ce que je veux explorer", ex:"ex. la 3D, que je n'ai jamais osé mettre dans une affiche", liste:true}]}
@@ -1313,7 +1317,7 @@ const POLICES = {
 };
 const ACCENTS = ["auto","#b5532c","#6e1f2e","#1f3a5f","#23483a","#5f6b3a","#c08a2d"];
 const FONDS = [["auto","Automatique"],["clair","#ffffff"],["sombre","#121212"],["#f4f1ea","#f4f1ea"],["#eef0ec","#eef0ec"],["#f6eeee","#f6eeee"]];
-const STYLE_DEFAUT = () => ({nom:"Partenaire Créatif", phrase:"Votre partenaire est là pour vous épauler au quotidien dans votre développement artistique : des « pages blanches » à longueur de journée, ou la peur de perdre votre patte artistique. Ne vous en faites pas, votre partenaire est là pour répondre à toutes vos inquiétudes. Il ne crée pas à votre place : il vous aide à y voir plus clair.",
+const STYLE_DEFAUT = () => ({nom:"Partenaire Créatif", phrase:"Votre partenaire est là pour vous épauler au quotidien dans votre développement artistique : des **« pages blanches »** à longueur de journée, ou **la peur de perdre votre patte** artistique. Ne vous en faites pas, votre partenaire est là pour répondre à toutes vos inquiétudes. Il ne crée pas à votre place : **il vous aide à y voir plus clair.**",
   avatar:"", couverture:"mosaique", couvImage:"", police:"systeme", accent:"auto", fond:"auto", arrondi:"doux", col:220, noms:{}});
 const nomCat = c => (etat.projet.style.noms[c] || "").trim() || CATS[c].titre;
 function luminance(hex){
@@ -1388,9 +1392,9 @@ const indexer = l => l.forEach((n, k) => n.style.setProperty("--i", Math.min(k, 
 
 /* ===== Machine, niveaux et limites ===== */
 const NIVEAUX = {
-  leger:{nom:"Léger", desc:"Fiches résumées, réponses courtes. Pour les machines modestes ou sans carte graphique.", reponse:1500, detail:"court", plafond:12, parFiche:110},
-  equilibre:{nom:"Équilibré", desc:"Le bon compromis pour la plupart des cartes graphiques.", reponse:2500, detail:"compact", plafond:20, parFiche:170},
-  approfondi:{nom:"Approfondi", desc:"Fiches complètes, réponses longues. Demande beaucoup de mémoire.", reponse:4000, detail:"complet", plafond:30, parFiche:340}
+  leger:{nom:"Léger", desc:"Fiches **résumées**, réponses **courtes**. Pour les machines modestes ou sans carte graphique.", reponse:1500, detail:"court", plafond:12, parFiche:110},
+  equilibre:{nom:"Équilibré", desc:"**Le bon compromis** pour la plupart des cartes graphiques.", reponse:2500, detail:"compact", plafond:20, parFiche:170},
+  approfondi:{nom:"Approfondi", desc:"Fiches **complètes**, réponses **longues**. Demande **beaucoup de mémoire**.", reponse:4000, detail:"complet", plafond:30, parFiche:340}
 };
 const PAS_CONTEXTE = [4096, 8192, 12288, 16384, 24576, 32768];
 const CARTES = [["RTX 5090",32],["RTX 5080",16],["RTX 5070 Ti",16],["RTX 5070",12],["RTX 5060 Ti",16],["RTX 5060",8],
@@ -1589,7 +1593,7 @@ function dessinerMachine(){
   $("#machineInfos").replaceChildren(...lignes.map(([a, b]) => el("li", {}, el("span", {text:a}), el("span", {text:b}))));
   /* 4. Niveau */
   $("#niveaux").replaceChildren(...Object.entries(NIVEAUX).map(([k, n]) => el("button", {"aria-pressed":String(r.niveau === k), text:n.nom + (R && R.niveau === k ? " · conseillé" : ""), onclick:() => { const avant = depassements().length; r.niveau = k; r.niveauChoisi = true; majTout(); if (depassements().length > avant) toast("Attention : trop d'images pour ce niveau"); }})));
-  $("#niveauDesc").textContent = niveau().desc;
+  riche($("#niveauDesc"), niveau().desc);
   const C = contexteConseille(), cs = $("#contexte");
   const perso = r.contexte !== "auto" && !PAS_CONTEXTE.includes(+r.contexte);
   cs.replaceChildren(el("option", {value:"auto", text:`Automatique (${nf(contexteEffectifAuto())}${etat.lm?.ctxCharge ? ", lu dans " + etat.lm.serveur : ""})`}),
@@ -1725,10 +1729,13 @@ $("#synchroMasquer").addEventListener("click", () => { $("#bandeauSynchro").hidd
 
 /* ===== Utilitaires ===== */
 const $ = s => document.querySelector(s);
+/* « **mot** » devient un mot en gras : sert à guider l'œil dans les textes d'aide */
+function morceaux(t){ return String(t).split(/\*\*(.+?)\*\*/).map((x, i) => i % 2 ? Object.assign(document.createElement("b"), {textContent:x}) : document.createTextNode(x)); }
+function riche(n, t){ n.replaceChildren(...morceaux(t || "")); }
 const el = (tag, attrs = {}, ...enfants) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
-    if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+    if (k === "class") n.className = v; else if (k === "text") { if (typeof v === "string" && v.includes("**")) n.append(...morceaux(v)); else n.textContent = v; }
     else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
   }
   enfants.flat(Infinity).forEach(e => e != null && e !== false && n.append(e)); return n;
@@ -2114,7 +2121,7 @@ function dessinerFamilles(){
   $("#familles").replaceChildren(...Object.keys(CATS).map(c => el("button", {"aria-pressed":String(etat.cat === c), onclick:() => { etat.cat = c; const g = $("#grille"); g.classList.remove("anime"); dessinerImages(); void g.offsetWidth; g.classList.add("anime"); setTimeout(() => g.classList.remove("anime"), 1200); }},
     nomCat(c), el("small", {text:`${etat.projet.fiches.filter(f => f.cat === c).length}/${L.max}`}))));
   const n = etat.projet.fiches.filter(f => f.cat === etat.cat).length, mi = minCat(etat.cat, L);
-  $("#familleAide").textContent = CATS[etat.cat].aide + (n < mi ? ` Au moins ${mi} pour commencer.` : n > L.max ? ` Seules ${L.max} seront lues par l'IA (celles avec un « pourquoi » d'abord).` : "");
+  riche($("#familleAide"), CATS[etat.cat].aide + (n < mi ? ` **Au moins ${mi}** pour commencer.` : n > L.max ? ` Seules **${L.max}** seront lues par l'IA (celles avec un « pourquoi » d'abord).` : ""));
   dessinerAvertissements("#avertImages", a => /Trop d'images|Mémoire trop juste|ne lit pas/.test(a.titre));
   $("#limiteTexte").replaceChildren(`${L.max} images maximum par famille · niveau ${L.n.nom} · mémoire ${nf(L.ctx)} tokens · `, el("button", {text:"adapter", onclick:() => $("#btnEtat").click()}));
 }
@@ -2268,7 +2275,7 @@ function calculerProfil(){
 }
 function dessinerProfil(){
   const d = donneesProfil(), conseils = [];
-  d.compo.forEach(c => { if (c.n < c.min) conseils.push(`Ajoutez ${c.min - c.n} image${c.min - c.n > 1 ? "s" : ""} dans « ${nomCat(c.cat)} ».`); });
+  d.compo.forEach(c => { if (c.n < c.min) conseils.push(`Ajoutez **${c.min - c.n} image${c.min - c.n > 1 ? "s" : ""}** dans « ${nomCat(c.cat)} ».`); });
   if (d.sans) conseils.push(`${d.sans} image${d.sans > 1 ? "s n'ont" : " n'a"} pas encore de « pourquoi ».`);
   const vide = t => el("p", {class:"petit", style:"margin:10px 0 0", text:t});
   $("#profilVue").replaceChildren(
@@ -2316,7 +2323,7 @@ function motsDuChamp(c, z, valeurs, apres){
   }}));
   const maj = () => { const p = parties().map(x => x.toLowerCase()); boutons.forEach(b => b.setAttribute("aria-pressed", String(p.includes(b.textContent.toLowerCase())))); };
   z.addEventListener("input", maj); maj();
-  return el("div", {}, el("div", {class:"mots"}, boutons), el("p", {class:"mots-aide", text:"Cliquez pour ajouter, puis précisez avec vos mots : c'est la nuance qui rend le profil juste."}));
+  return el("div", {}, el("div", {class:"mots"}, boutons), el("p", {class:"mots-aide", text:"**Cliquez pour ajouter**, puis **précisez avec vos mots** : c'est la nuance qui rend le profil juste."}));
 }
 function dessinerFormulaire(cible, struct, valeurs, apres){
   cible.replaceChildren(...struct.map(sec => el("div", {class:"bloc-form"}, el("h3", {text:sec.titre}), el("p", {text:sec.intro}),
@@ -2662,7 +2669,7 @@ async function remplirColonnes(cols){
 }
 function dessinerAccueil(){
   const st = etat.projet.style, p = etat.projet;
-  $("#titreAccueil").textContent = st.nom || "Partenaire Créatif"; $("#phraseAccueil").textContent = st.phrase;
+  $("#titreAccueil").textContent = st.nom || "Partenaire Créatif"; riche($("#phraseAccueil"), st.phrase);
   /* Visuel : vos images, une image choisie, ou des cadres vides */
   const imgs = p.fiches.filter(f => f.vignette).sort((a, b) => (a.cat === "aime" ? 0 : 1) - (b.cat === "aime" ? 0 : 1)).slice(0, 9);
   const v = $("#vitrine"), une = $("#une");
@@ -2684,10 +2691,10 @@ function dessinerAccueil(){
   const L = limites(), nImg = p.fiches.length, minTot = Object.keys(CATS).reduce((s, c) => s + minCat(c, L), 0), [r, t] = compteMoi();
   const assez = Object.keys(CATS).every(c => p.fiches.filter(f => f.cat === c).length >= minCat(c, L));
   const etapes = [
-    ["Vos images", "Ce que vous aimez, ce que vous rejetez, ce qui vous intrigue, et vos propres créations.", `${nImg} image${nImg > 1 ? "s" : ""}${assez ? "" : ` · ${minTot} pour commencer`}`, assez, "images"],
-    ["Vos mots", "Vos goûts et votre projet en cours, écrits une fois et gardés.", `${r} sur ${t} réponses`, r === t, "moi"],
-    ["Vos choix", "Des duels entre deux images, pour apprendre à l'IA ce qui compte quand il faut trancher.", `${p.duels.length} duel${p.duels.length > 1 ? "s" : ""}`, p.duels.length >= 10, "duels"],
-    ["Votre séance", "Quatre assistants proposent, contredisent, critiquent et résument. Vous décidez.", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"]];
+    ["Vos images", "Ce que vous **aimez**, ce que vous **rejetez**, ce qui vous **intrigue**, et vos **propres créations**.", `${nImg} image${nImg > 1 ? "s" : ""}${assez ? "" : ` · ${minTot} pour commencer`}`, assez, "images"],
+    ["Vos mots", "Vos **goûts** et votre **projet en cours**, écrits une fois et gardés.", `${r} sur ${t} réponses`, r === t, "moi"],
+    ["Vos choix", "Des **duels** entre deux images, pour apprendre à l'IA **ce qui compte** quand il faut trancher.", `${p.duels.length} duel${p.duels.length > 1 ? "s" : ""}`, p.duels.length >= 10, "duels"],
+    ["Votre séance", "Quatre assistants proposent, contredisent, critiquent et résument. **Vous décidez.**", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"]];
   $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s2, ok, id], k) => el("li", {}, el("button", {class:"ligne" + (ok ? " fait" : ""), onclick:() => aller(id)},
     el("span", {class:"num", "aria-hidden":"true", text:String(k + 1).padStart(2, "0")}), el("div", {}, el("h3", {text:h}), el("p", {text:d})),
     el("span", {class:"etat-l"}, ok ? el("span", {class:"coche", "aria-hidden":"true"}) : null, s2), el("span", {class:"fleche", "aria-hidden":"true"})))));
@@ -2719,7 +2726,7 @@ function appliquerProjet(p){
   const v = projetVide(); etat.projet = Object.assign(v, p || {});
   const P = etat.projet;
   P.style = Object.assign(STYLE_DEFAUT(), P.style || {}); P.style.noms = P.style.noms || {};
-  if (!P.style.phrase || P.style.phrase === "Mon IA locale pour réfléchir à mes images. Elle ne crée jamais à ma place.") P.style.phrase = STYLE_DEFAUT().phrase;
+  if (!P.style.phrase || P.style.phrase === "Mon IA locale pour réfléchir à mes images. Elle ne crée jamais à ma place." || P.style.phrase === "Votre partenaire est là pour vous épauler au quotidien dans votre développement artistique : des « pages blanches » à longueur de journée, ou la peur de perdre votre patte artistique. Ne vous en faites pas, votre partenaire est là pour répondre à toutes vos inquiétudes. Il ne crée pas à votre place : il vous aide à y voir plus clair.") P.style.phrase = STYLE_DEFAUT().phrase;
   P.reglages = Object.assign({url:"http://localhost:1234", modele:"", contexte:"auto", niveau:"equilibre", niveauChoisi:false}, P.reglages || {});
   if (P.reglages.contexte === 16384 && !P.reglages.contexteChoisi) P.reglages.contexte = "auto";
   niveauAuto();
