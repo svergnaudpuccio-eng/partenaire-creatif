@@ -1082,6 +1082,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 .pas-a .lien-mini{font-size:inherit;color:var(--ink);border-bottom:1px solid currentColor}
 #demarche .doc-tete p.doc-acces{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;font-size:15px}
 #demarche .doc-acces .btn{text-decoration:none}
+body:has(#accueil:not([hidden])) .pied{display:none}
 </style>
 </head>
 <body>
@@ -1126,7 +1127,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
     <div class="une-texte">
       <h1 id="titreAccueil"></h1>
       <p class="chapo" id="phraseAccueil"></p>
-      <div class="actions"><button class="btn plein grand" id="ctaPrincipal">Commencer</button><button class="btn grand" id="ctaSecond">Comment ça marche</button></div>
+      <div class="actions"><button class="btn plein grand" id="ctaPrincipal">Commencer</button><button class="btn grand" id="ctaSecond">Le pas-à-pas</button></div>
       <p class="etat-ligne" id="etatLigne"></p>
     </div>
     <div class="une-visuel" id="vitrine"></div>
@@ -1153,7 +1154,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
           <h3>Installer LM Studio et le modèle conseillé</h3>
           <div class="reco" id="reco"></div>
           <ol class="pas-a-pas" id="installation"></ol>
-          <p class="petit" style="margin:10px 0 0">Le guide complet, avec la méthode sans le site, est dans l'onglet <button class="lien-mini" type="button" data-aller="demarche">Démarche</button>.</p>
+          <p class="petit" style="margin:10px 0 0">Le tutoriel complet, avec tous les réglages, est dans l'onglet <button class="lien-mini" type="button" data-aller="demarche">Démarche</button>.</p>
         </div>
       </li>
       <li class="cfg" id="cfg3">
@@ -1188,22 +1189,9 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
     </ol>
   </details>
   <div class="parcours-accueil" id="commentCa">
-    <h2>Comment ça marche</h2>
-    <p class="chapo-petit">Vous <b>gardez la main</b> à chaque étape.</p>
-    <ol class="lignes" id="etapesAccueil"></ol>
-  </div>
-  <div class="pas-accueil" id="pasAccueil">
     <h2>Pas-à-pas</h2>
-    <p class="chapo-petit">De l'installation au bilan, <b>dans l'ordre</b>.</p>
-    <ol class="pas-a">
-      <li><span class="pa-num">01</span><div><h3>Configurer l'outil</h3><p>Installez <b>LM Studio</b>, téléchargez le modèle conseillé, chargez-le avec le bon <b>Context Length</b>, démarrez le serveur et activez <b>CORS</b>, puis cliquez sur <b>Tester</b> : tout est détaillé dans la configuration ci-dessus. Le tutoriel complet, avec tous les réglages, est dans <button class="lien-mini" type="button" data-aller="demarche">Démarche</button>.</p></div></li>
-      <li><span class="pa-num">02</span><div><h3>Parler de vous</h3><p>Onglet <b>Moi</b> : qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos <b>goûts</b> sur les cinq axes. Cliquez les mots proposés, puis <b>précisez avec vos mots</b> : c'est la nuance qui rend le profil juste.</p></div></li>
-      <li><span class="pa-num">03</span><div><h3>Déposer vos images</h3><p>Onglet <b>Images</b> : au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations » (20 au maximum par famille). L'IA décrit chaque image toute seule. Ouvrez-les une à une : <b>vérifiez</b>, corrigez avec « L'IA s'est trompée ? », et écrivez le <b>pourquoi</b>.</p></div></li>
-      <li><span class="pa-num">04</span><div><h3>Lire votre profil</h3><p>Onglet <b>Profil</b> : votre <b>signature</b>, ce que vous évitez, vos <b>tendances graphiques</b>. Dites ce qui vous semble faux, et gardez une <b>photo du profil</b> pour la comparer plus tard.</p></div></li>
-      <li><span class="pa-num">05</span><div><h3>Trancher en duels</h3><p>Onglet <b>Duels</b> : une dizaine de duels, en donnant à chaque fois <b>une raison</b>. Ils montrent ce que vous choisissez quand il faut trancher.</p></div></li>
-      <li><span class="pa-num">06</span><div><h3>Faire une séance</h3><p>Onglet <b>Séance</b>, une page par étape : <b>Profil</b>, <b>Pistes</b>, <b>Décision</b> (envoyez la piste que vous retenez), <b>Fabrication sans IA</b> avec le journal, <b>Critique</b> (joignez une image de votre essai), puis <b>Bilan</b>.</p></div></li>
-      <li><span class="pa-num">07</span><div><h3>Garder une trace</h3><p>Ouvrez le <b>bilan imprimable</b> (étapes 04 et 06), puis Réglages → <b>Exporter mon projet</b> pour le sauvegarder.</p></div></li>
-    </ol>
+    <p class="chapo-petit">De l'installation au bilan, <b>dans l'ordre</b>. Vous <b>gardez la main</b> à chaque étape.</p>
+    <ol class="lignes" id="etapesAccueil"></ol>
   </div>
   <div class="credits">
     <div class="credits-titre"><span>Le projet</span><h3>Partenaire Créatif</h3></div>
@@ -1242,7 +1230,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 
 <!-- MOI -->
 <section id="moi" hidden>
-  <div class="tete"><h2>Moi</h2><p>Ce que l'IA doit savoir de vous. <b>Écrit une fois</b>, gardé, modifiable à tout moment.</p></div>
+  <div class="tete"><h2>Moi</h2><p>Ce que l'IA doit savoir de vous. <b>Écrit une fois</b>, gardé, modifiable à tout moment. Sous les champs, <b>cliquez les mots proposés</b>, puis <b>précisez avec vos mots</b> : c'est la nuance qui rend le profil juste.</p></div>
   <div class="progression"><div class="jauge"><i id="moiJauge"></i></div><span id="moiEtat"></span></div>
   <div class="barre-projets" id="barreProjets"></div>
   <div class="formulaire">
@@ -1561,7 +1549,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 
 <!-- RÉGLAGES -->
 <section id="reglages" hidden>
-  <div class="tete"><h2>Réglages</h2><p>Apparence de votre site et sauvegarde. La configuration de l'IA se fait sur <button class="lien" data-aller="accueil">l'accueil</button>.</p></div>
+  <div class="tete"><h2>Réglages</h2><p>Sauvegarde et synchronisation de votre travail. La configuration de l'IA se fait sur <button class="lien" data-aller="accueil">l'accueil</button>.</p></div>
   <div class="reglages">
 
     <div class="panneau" id="apparence" hidden>
@@ -2407,7 +2395,7 @@ function aller(id){
   revelerPage(sec);
 }
 /* Les blocs d'une page apparaissent quand on les atteint en défilant (une seule fois par visite de la page) */
-const REVELE = ".pas-a > li, .tete p, .une-texte .chapo, .une-texte .actions, .une-texte .etat-ligne, .parcours-accueil h2, .parcours-accueil .chapo-petit, .lignes > li, .bloc-form, .panneau, .lien-duels, .sous, .famille-aide, .duel-question, .tete-moi, .jauge-moi";
+const REVELE = ".tete p, .une-texte .chapo, .une-texte .actions, .une-texte .etat-ligne, .parcours-accueil h2, .parcours-accueil .chapo-petit, .lignes > li, .bloc-form, .panneau, .lien-duels, .sous, .famille-aide, .duel-question, .tete-moi, .jauge-moi";
 let observateurRevele = null;
 function revelerPage(sec){
   if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
@@ -3021,7 +3009,7 @@ function motsDuChamp(c, z, valeurs, apres){
   }}));
   const maj = () => { const p = parties().map(x => x.toLowerCase()); boutons.forEach(b => b.setAttribute("aria-pressed", String(p.includes(b.textContent.toLowerCase())))); };
   z.addEventListener("input", maj); maj();
-  return el("div", {}, el("div", {class:"mots"}, boutons), el("p", {class:"mots-aide", text:"**Cliquez pour ajouter**, puis **précisez avec vos mots** : c'est la nuance qui rend le profil juste."}));
+  return el("div", {class:"mots"}, boutons);
 }
 function dessinerFormulaire(cible, struct, valeurs, apres){
   cible.replaceChildren(...struct.map(sec => el("div", {class:"bloc-form"}, el("h3", {text:sec.titre}), el("p", {text:sec.intro}),
@@ -3460,12 +3448,16 @@ function dessinerAccueil(){
   /* Parcours */
   const L = limites(), nImg = p.fiches.length, minTot = Object.keys(CATS).reduce((s, c) => s + minCat(c, L), 0), [r, t] = compteMoi();
   const assez = Object.keys(CATS).every(c => p.fiches.filter(f => f.cat === c).length >= minCat(c, L));
+  const d0 = donneesProfil();
   const etapes = [
-    ["Vos images", "Ce que vous **aimez**, ce que vous **rejetez**, ce qui vous **intrigue**, et vos **propres créations**.", assez ? `${nImg} image${nImg > 1 ? "s" : ""}` : `${Math.min(nImg, minTot)}/${minTot} images minimum`, assez, "images"],
-    ["Vos mots", "Vos **goûts** et votre **projet en cours**, écrits une fois et gardés.", `${r}/${t} réponses`, r === t, "moi"],
-    ["Vos choix", "Des **duels** entre deux images, pour apprendre à l'IA **ce qui compte** quand il faut trancher.", p.duels.length >= 10 ? `${p.duels.length} duels` : `${p.duels.length}/10 duels`, p.duels.length >= 10, "duels"],
-    ["Votre séance", "Quatre assistants proposent, contredisent, critiquent et résument. **Vous décidez.**", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"]];
-  $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s2, ok, id], k) => el("li", {}, el("button", {class:"ligne" + (ok ? " fait" : ""), onclick:() => aller(id)},
+    ["Configurer l'outil", "Installez **LM Studio** et le modèle conseillé, démarrez le serveur avec **CORS**, puis cliquez sur **Tester**. Tout est dans la configuration ci-dessus ; le tutoriel complet est dans Démarche.", etat.connecte ? "Connecté" : "À faire", etat.connecte, "config"],
+    ["Vos images", "Au moins **8** « J'aime », **4** « Je n'aime pas », **4** « Hors champ », **3** « Mes créations » (20 au maximum par famille). L'IA les décrit ; **vérifiez**, corrigez et écrivez le **pourquoi**.", assez ? `${nImg} image${nImg > 1 ? "s" : ""}` : `${Math.min(nImg, minTot)}/${minTot} images minimum`, assez, "images"],
+    ["Vos mots", "Qui vous êtes, votre **projet en cours** et vos **goûts**. Cliquez les mots proposés, puis **précisez avec vos mots**.", `${r}/${t} réponses`, r === t, "moi"],
+    ["Votre profil", "Votre **signature**, ce que vous évitez, vos **tendances graphiques**. Dites ce qui vous semble faux et gardez une **photo du profil**.", d0.fiches.length ? "À lire" : "Après les images", false, "profil"],
+    ["Vos choix", "Une dizaine de **duels**, avec une raison à chaque fois : l'IA apprend **ce qui compte** quand il faut trancher.", p.duels.length >= 10 ? `${p.duels.length} duels` : `${p.duels.length}/10 duels`, p.duels.length >= 10, "duels"],
+    ["Votre séance", "Une page par étape : Profil, Pistes, Décision, **Fabrication sans IA**, Critique, Bilan. Vous choisissez ce qui passe d'un assistant à l'autre.", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"],
+    ["Garder une trace", "Le **bilan imprimable** (étapes 04 et 06), puis Réglages → **Exporter mon projet**.", "", false, "reglages"]];
+  $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s2, ok, id], k) => el("li", {}, el("button", {class:"ligne" + (ok ? " fait" : ""), onclick:() => id === "config" ? ($("#config").open = true, $("#config").scrollIntoView({behavior:"smooth", block:"start"})) : aller(id)},
     el("span", {class:"num", "aria-hidden":"true", text:String(k + 1).padStart(2, "0")}), el("div", {}, el("h3", {text:h}), el("p", {text:d})),
     el("span", {class:"etat-l"}, ok ? el("span", {class:"coche", "aria-hidden":"true"}) : null, s2), el("span", {class:"fleche", "aria-hidden":"true"})))));
   /* Bouton principal : la prochaine chose utile */
@@ -3560,10 +3552,10 @@ function dessinerProjets(){
   const tous = [{id:P.projetId, nom:nomProjet(emballerProjet())}, ...P.projets.map(x => ({id:x.id, nom:nomProjet(x)}))];
   const sel = el("select", {id:"choixProjet", "aria-label":"Projet en cours"}, tous.map(x => { const o = el("option", {value:x.id, text:x.nom}); if (x.id === P.projetId) o.selected = true; return o; }));
   sel.addEventListener("change", () => changerProjet(sel.value));
-  z.replaceChildren(el("span", {class:"bp-label", text:"Projet"}), sel,
+  z.replaceChildren(...[el("span", {class:"bp-label", text:"Projet"}), sel,
     el("button", {class:"btn mini", text:"+ Nouveau projet", onclick:nouveauProjet}),
     tous.length > 1 ? el("button", {class:"btn mini discret", text:"Supprimer", onclick:supprimerProjet}) : null,
-    el("span", {class:"bp-aide", text:"Vos images, vos goûts et vos duels sont **communs** à tous vos projets."}));
+    el("span", {class:"bp-aide", text:"Vos images, vos goûts et vos duels sont **communs** à tous vos projets."})].filter(Boolean));
 }
 
 /* ===== Le profil dans le temps : des « photos » datées, pour voir votre style évoluer ===== */
