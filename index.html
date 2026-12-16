@@ -2496,7 +2496,7 @@ function calculerProfil(){
 }
 function dessinerProfil(){
   const d = donneesProfil(), conseils = [];
-  d.compo.forEach(c => { if (c.n < c.min) conseils.push(`Ajoutez **${c.min - c.n} image${c.min - c.n > 1 ? "s" : ""}** dans « ${nomCat(c.cat)} ».`); });
+  d.compo.forEach(c => { if (c.n < c.min) conseils.push(`Ajoutez **au moins ${c.min - c.n} image${c.min - c.n > 1 ? "s" : ""}** dans « ${nomCat(c.cat)} » (minimum pour commencer, vous pouvez en mettre plus).`); });
   if (d.sans) conseils.push(`${d.sans} image${d.sans > 1 ? "s n'ont" : " n'a"} pas encore de « pourquoi ».`);
   const vide = t => el("p", {class:"petit", style:"margin:10px 0 0", text:t});
   $("#profilVue").replaceChildren(
@@ -2984,7 +2984,7 @@ function dessinerAccueil(){
   const L = limites(), nImg = p.fiches.length, minTot = Object.keys(CATS).reduce((s, c) => s + minCat(c, L), 0), [r, t] = compteMoi();
   const assez = Object.keys(CATS).every(c => p.fiches.filter(f => f.cat === c).length >= minCat(c, L));
   const etapes = [
-    ["Vos images", "Ce que vous **aimez**, ce que vous **rejetez**, ce qui vous **intrigue**, et vos **propres créations**.", assez ? `${nImg} image${nImg > 1 ? "s" : ""}` : `${Math.min(nImg, minTot)}/${minTot} images`, assez, "images"],
+    ["Vos images", "Ce que vous **aimez**, ce que vous **rejetez**, ce qui vous **intrigue**, et vos **propres créations**.", assez ? `${nImg} image${nImg > 1 ? "s" : ""}` : `${Math.min(nImg, minTot)}/${minTot} images minimum`, assez, "images"],
     ["Vos mots", "Vos **goûts** et votre **projet en cours**, écrits une fois et gardés.", `${r}/${t} réponses`, r === t, "moi"],
     ["Vos choix", "Des **duels** entre deux images, pour apprendre à l'IA **ce qui compte** quand il faut trancher.", p.duels.length >= 10 ? `${p.duels.length} duels` : `${p.duels.length}/10 duels`, p.duels.length >= 10, "duels"],
     ["Votre séance", "Quatre assistants proposent, contredisent, critiquent et résument. **Vous décidez.**", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"]];
