@@ -26,6 +26,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,.intro-phrase,.ligne .num,.parcours b,.etape h3,.bloc-form h3,.tete h2{font-family:var(--font-titre, var(--font))}
 img{display:block;max-width:100%}
 a{color:inherit}
 [hidden]{display:none !important}
@@ -643,7 +644,16 @@ main{padding-top:20px}
 .parcours button span{font-size:12px;color:inherit;opacity:.8}
 .parcours button b{font-size:16px;font-weight:500;margin-top:2px}
 .parcours button[aria-current="step"]{color:var(--ink) !important;border-bottom-color:var(--ink)}
-.parcours button[aria-current="step"] span{opacity:.6}
+.parcours button[aria-current="step"] span{opacity:1}
+.parcours{margin-bottom:20px}
+.parcours button{border-bottom-width:3px;position:relative}
+.parcours button[aria-current="step"]{background:var(--surface) !important;border-radius:10px 10px 0 0}
+.parcours .p-haut{display:flex !important;align-items:center;gap:8px}
+.parcours .p-num{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:11px;font-weight:600;flex:none}
+.parcours button[aria-current="step"] .p-num{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.parcours .p-ici{font-style:normal;font-size:11px;font-weight:600;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:999px;margin-left:2px;white-space:nowrap}
+.parcours .p-msg{display:block;font-size:12px;margin-top:2px;opacity:.7}
+.ici{margin:0 0 28px;font-size:14px;color:var(--muted)}
 .espace{grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,5vw,72px)}
 .role{padding:28px 28px 30px;top:96px}
 .role h3{font-size:26px;margin-bottom:4px}
@@ -752,6 +762,11 @@ body{overflow-x:clip}
   .mosaique{columns:3;column-gap:8px} .mosaique img{margin-bottom:8px} .mosaique img:nth-child(n+7){display:none}
   .etape{min-height:0}
 }
+
+/* Réglages de la police des titres (posés seulement si une police de titres est choisie) */
+:root[style*="--titre-poids"] :is(h1,h2,.intro-phrase,.ligne .num,.tete h2){font-weight:var(--titre-poids)}
+:root[style*="--titre-espace"] :is(h1,h2,.intro-phrase,.ligne .num,.tete h2){letter-spacing:var(--titre-espace)}
+:root[style*="--titre-largeur"] :is(h1,h2,.intro-phrase,.ligne .num,.tete h2){font-stretch:var(--titre-largeur)}
 </style>
 </head>
 <body>
@@ -940,6 +955,7 @@ body{overflow-x:clip}
 <section id="seance" hidden>
   <div class="tete"><h2>Séance</h2><p><b>Six étapes, dans l'ordre.</b> Chaque assistant a un seul rôle.</p></div>
   <div class="parcours" id="parcours"></div>
+  <p class="ici" id="ici" aria-live="polite"></p>
   <div class="espace">
     <aside class="role" id="role"></aside>
     <div>
@@ -981,7 +997,9 @@ body{overflow-x:clip}
         <div><label>Logo ou photo</label><div class="miniature"><img id="s_avatarApercu" alt=""><button class="btn mini" id="s_avatarBtn">Choisir</button><button class="btn discret" id="s_avatarSuppr">Retirer</button><input type="file" id="s_avatar" class="cache"></div></div>
         <div><label>Haut de la page d'accueil</label><div class="choix-seg" id="s_couverture"></div><input type="file" id="s_couvFichier" class="cache"></div>
       </div>
-      <label>Police</label><div class="choix-seg" id="s_police"></div>
+      <label>Police du texte</label><div class="choix-seg" id="s_police"></div>
+      <label>Police des titres</label><div class="choix-seg" id="s_titres"></div>
+      <p class="petit" style="margin:6px 0 0">Comparez les accords sur la <a href="polices.html" target="_blank" rel="noopener">page d'essais</a>.</p>
       <label>Couleur des boutons</label><div class="pastilles" id="s_accent"></div>
       <label>Fond</label><div class="pastilles" id="s_fond"></div>
       <div class="colonnes">
@@ -1313,12 +1331,28 @@ const POLICES = {
   work:{nom:"Work Sans", css:'"Work Sans", Arial, sans-serif', g:"Work+Sans:wght@400;500;600"},
   karla:{nom:"Karla", css:'"Karla", Arial, sans-serif', g:"Karla:wght@400;500;600"},
   serif:{nom:"Newsreader", css:'"Newsreader", Georgia, serif', g:"Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600"},
-  machine:{nom:"Courier", css:'"Courier Prime", "Courier New", monospace', g:"Courier+Prime:wght@400;700"}
+  machine:{nom:"Courier", css:'"Courier Prime", "Courier New", monospace', g:"Courier+Prime:wght@400;700"},
+  instrument:{nom:"Instrument Sans", css:'"Instrument Sans", Arial, sans-serif', g:"Instrument+Sans:wght@400;500;600;700"},
+  schibsted:{nom:"Schibsted Grotesk", css:'"Schibsted Grotesk", Arial, sans-serif', g:"Schibsted+Grotesk:wght@400;500;600;700"},
+  hanken:{nom:"Hanken Grotesk", css:'"Hanken Grotesk", Arial, sans-serif', g:"Hanken+Grotesk:wght@400;500;600;700"},
+  plex:{nom:"IBM Plex Sans", css:'"IBM Plex Sans", Arial, sans-serif', g:"IBM+Plex+Sans:wght@400;500;600;700"},
+  publicsans:{nom:"Public Sans", css:'"Public Sans", Arial, sans-serif', g:"Public+Sans:wght@400;500;600;700"},
+  archivo:{nom:"Archivo", css:'"Archivo", Arial, sans-serif', g:"Archivo:wdth,wght@62..125,400..800"}
+};
+/* Police des titres : peut être différente du texte (titres, phrases d'ouverture, grands numéros) */
+const TITRES = {
+  idem:{nom:"Comme le texte"},
+  instrumentserif:{nom:"Instrument Serif", css:'"Instrument Serif", Georgia, serif', g:"Instrument+Serif", poids:400, espace:"-.01em"},
+  fraunces:{nom:"Fraunces", css:'"Fraunces", Georgia, serif', g:"Fraunces:opsz,wght@9..144,400..700", poids:600},
+  bricolage:{nom:"Bricolage Grotesque", css:'"Bricolage Grotesque", Arial, sans-serif', g:"Bricolage+Grotesque:opsz,wght@12..96,400..800", poids:700, espace:"-.04em"},
+  schibsted:{nom:"Schibsted Grotesk", css:'"Schibsted Grotesk", Arial, sans-serif', g:"Schibsted+Grotesk:wght@400..800", poids:700},
+  archivolarge:{nom:"Archivo large", css:'"Archivo", Arial, sans-serif', g:"Archivo:wdth,wght@62..125,400..800", poids:800, largeur:"125%"},
+  plexmono:{nom:"Plex Mono", css:'"IBM Plex Mono", monospace', g:"IBM+Plex+Mono:wght@500;700", poids:600, espace:"-.02em"}
 };
 const ACCENTS = ["auto","#b5532c","#6e1f2e","#1f3a5f","#23483a","#5f6b3a","#c08a2d"];
 const FONDS = [["auto","Automatique"],["clair","#ffffff"],["sombre","#121212"],["#f4f1ea","#f4f1ea"],["#eef0ec","#eef0ec"],["#f6eeee","#f6eeee"]];
 const STYLE_DEFAUT = () => ({nom:"Partenaire Créatif", phrase:"Votre partenaire est là pour vous épauler au quotidien dans votre développement artistique : des **« pages blanches »** à longueur de journée, ou **la peur de perdre votre patte** artistique. Ne vous en faites pas, votre partenaire est là pour répondre à toutes vos inquiétudes. Il ne crée pas à votre place : **il vous aide à y voir plus clair.**",
-  avatar:"", couverture:"mosaique", couvImage:"", police:"systeme", accent:"auto", fond:"auto", arrondi:"doux", col:220, noms:{}});
+  avatar:"", couverture:"mosaique", couvImage:"", police:"systeme", titres:"idem", accent:"auto", fond:"auto", arrondi:"doux", col:220, noms:{}});
 const nomCat = c => (etat.projet.style.noms[c] || "").trim() || CATS[c].titre;
 function luminance(hex){
   const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
@@ -1328,7 +1362,11 @@ function appliquerStyle(){
   const st = etat.projet.style, r = document.documentElement.style, html = document.documentElement;
   const p = POLICES[st.police] || POLICES.systeme;
   r.setProperty("--font", p.css);
-  if (p.g) $("#lienPolice").href = `https://fonts.googleapis.com/css2?family=${p.g}&display=swap`; else $("#lienPolice").removeAttribute("href");
+  const T = TITRES[st.titres] || TITRES.idem;
+  if (T.css) r.setProperty("--font-titre", T.css); else r.removeProperty("--font-titre");
+  ["poids","espace","largeur"].forEach(k => T[k] ? r.setProperty("--titre-" + k, String(T[k])) : r.removeProperty("--titre-" + k));
+  const familles = [...new Set([p.g, T.g].filter(Boolean))];
+  if (familles.length) $("#lienPolice").href = `https://fonts.googleapis.com/css2?${familles.map(f => "family=" + f).join("&")}&display=swap`; else $("#lienPolice").removeAttribute("href");
   r.removeProperty("--bg"); r.removeProperty("--ink");
   if (st.fond === "auto") html.removeAttribute("data-theme");
   else if (st.fond === "clair" || st.fond === "sombre") html.setAttribute("data-theme", st.fond);
@@ -1349,6 +1387,7 @@ function dessinerApparence(){
   const seg = (cible, options, cle, apres) => $(cible).replaceChildren(...options.map(([v, t]) => el("button", {"aria-pressed": String(st[cle] === v), text:t, onclick:() => { st[cle] = v; if (apres) apres(v); changerStyle(); }})));
   seg("#s_couverture", [["mosaique","Mes images"],["image","Une image"],["aucune","Rien"]], "couverture", v => { if (v === "image") $("#s_couvFichier").click(); });
   seg("#s_police", Object.entries(POLICES).map(([k, p]) => [k, p.nom]), "police");
+  seg("#s_titres", Object.entries(TITRES).map(([k, p]) => [k, p.nom]), "titres");
   seg("#s_arrondi", [["carre","Carrés"],["doux","Doux"],["rond","Ronds"]], "arrondi");
   const couleur = el("input", {type:"color", title:"Autre couleur", value: st.accent.startsWith("#") ? st.accent : "#333333"});
   couleur.addEventListener("input", () => { st.accent = couleur.value; changerStyle(false); });
@@ -2583,7 +2622,11 @@ function systeme(role){
 function dessinerSeance(){
   const fab = ETAPES[etat.etape].role === null, r = ROLES[etat.role], i = INFOS[etat.role];
   $("#parcours").replaceChildren(...ETAPES.map((e, k) => el("button", {"aria-current": k === etat.etape ? "step" : "false", onclick:() => { etat.etape = k; if (e.role) etat.role = e.role; dessinerSeance(); }},
-    el("span", {text:`${k + 1}. ${e.role ? ROLES[e.role].nom.replace(/^(Le |L')/, "") : "Vous"}`}), el("b", {text:e.titre}))));
+    el("span", {class:"p-haut"}, el("i", {class:"p-num", text:String(k + 1)}), e.role ? ROLES[e.role].nom.replace(/^(Le |L')/, "") : "Vous", k === etat.etape ? el("em", {class:"p-ici", text:"vous êtes ici"}) : null),
+    el("b", {text:e.titre}),
+    el("small", {class:"p-msg", text:e.role ? (n => n ? `${n} message${n > 1 ? "s" : ""}` : "fil vide")((etat.projet.fils[e.role] || []).length) : "sans IA"}))));
+  const E = ETAPES[etat.etape];
+  riche($("#ici"), `Étape **${etat.etape + 1} sur ${ETAPES.length}** · **${E.titre}** · ` + (E.role ? `fil ${/^L'/.test(ROLES[E.role].nom) ? "de l'" : /^La /.test(ROLES[E.role].nom) ? "de la " : "du "}**${ROLES[E.role].nom.replace(/^(Le |La |L')/, "")}**` + (ETAPES.filter(x => x.role === E.role).length > 1 ? " (partagé avec l'étape " + (ETAPES.findIndex((x, j) => x.role === E.role && j !== etat.etape) + 1) + ")" : "") : "sans IA"));
   $("#fabrique").hidden = !fab; $("#espaceFil").hidden = fab;
   if (fab) { $("#role").replaceChildren(el("h3", {text:"Vous"}), el("p", {text:"C'est la part que vous ne déléguez pas."})); return; }
   const docs = el("div", {class:"docs"}, Object.keys(DOCS_ORDRE).map(c => { const x = el("input", {type:"checkbox"}); x.checked = docsCoches[etat.role].has(c);
@@ -2608,6 +2651,7 @@ function majCompteur(){
   c.className = "compteur" + (n > lim ? " trop" : "");
 }
 function dessinerFil(){
+  document.querySelectorAll("#parcours .p-msg").forEach((m, k) => { const r = ETAPES[k]?.role; if (r) { const n = (etat.projet.fils[r] || []).length; m.textContent = n ? `${n} message${n > 1 ? "s" : ""}` : "fil vide"; } });
   const fil = $("#fil"), msgs = etat.projet.fils[etat.role];
   if (!msgs.length) { fil.replaceChildren(el("p", {class:"fil-vide", text:"Commencez par une suggestion ci-dessous, ou écrivez votre message."})); return; }
   fil.replaceChildren(...msgs.map(m => el("div", {class:"msg " + m.role}, el("span", {class:"qui", text:m.role === "user" ? "Vous" : m.role === "erreur" ? "Problème" : ROLES[etat.role].nom}),
