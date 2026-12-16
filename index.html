@@ -1059,6 +1059,11 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 #demarche .doc-partie .essai .meta{font-size:12.5px;color:var(--muted);line-height:1.5}
 #demarche .doc-partie .capture figcaption{font-size:13px;color:var(--muted)}
 #demarche .doc-partie .fichiers span{font-size:13px;color:var(--muted)}
+
+#installation li{margin-bottom:14px}
+#installation .capture{margin:10px 0 0;max-width:520px}
+#installation .capture:not(:has(img)){display:none}   /* à l'accueil, on ne montre que les captures déjà fournies */
+#installation .capture img{border-radius:6px}
 </style>
 </head>
 <body>
@@ -1130,6 +1135,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
           <h3>Installer LM Studio et le modèle conseillé</h3>
           <div class="reco" id="reco"></div>
           <ol class="pas-a-pas" id="installation"></ol>
+          <p class="petit" style="margin:10px 0 0">Le guide complet, avec la méthode sans le site, est dans l'onglet <button class="lien-mini" type="button" data-aller="demarche">Démarche</button>.</p>
         </div>
       </li>
       <li class="cfg" id="cfg3">
@@ -1314,7 +1320,7 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
       <ol class="pas">
         <li><b>Installer LM Studio</b> (gratuit) sur un ordinateur avec une carte graphique d'au moins 8 Go. <figure class="capture" data-src="captures/pas-01-lmstudio.png"><figcaption>LM Studio installé.</figcaption></figure></li>
         <li><b>Télécharger le modèle</b> : onglet Discover, chercher <code>Qwen3-VL-8B-Instruct</code>, version <b>Q4_K_M</b> (environ 5 Go). <figure class="capture" data-src="captures/pas-02-modele.png"><figcaption>Le modèle dans l'onglet Discover.</figcaption></figure></li>
-        <li><b>Charger le modèle</b> avec un <b>Context Length</b> de 16 384 (32 768 si la carte a 12 Go ou plus).</li>
+        <li><b>Charger le modèle</b> avec un <b>Context Length</b> de 16 384 et le <b>GPU Offload</b> au maximum. Si les réponses deviennent très lentes, baisser le Context Length. <figure class="capture" data-src="captures/pas-03-chargement.png"><figcaption>Les réglages de chargement.</figcaption></figure></li>
         <li><b>Démarrer le serveur</b> (onglet Developer) et <b>cocher CORS</b> : sans CORS, le site ne peut pas parler à LM Studio. <figure class="capture" data-src="captures/pas-04-serveur-cors.png"><figcaption>Serveur démarré, CORS coché.</figcaption></figure></li>
         <li><b>Ouvrir le site</b> : il détecte seul le modèle, sa mémoire et votre matériel, et règle les limites.</li>
         <li><b>Moi</b> : écrire une fois qui vous êtes, votre projet et vos goûts (les mots à cliquer aident).</li>
@@ -2203,11 +2209,19 @@ function dessinerMachine(){
       ...(R.cpu ? [el("span", {text:"Sans carte graphique, l'IA tourne sur le processeur : comptez une à plusieurs minutes par image."})] : []));
   } else $("#reco").replaceChildren(el("b", {text:"Indiquez votre carte graphique à l'étape 1"}), el("span", {text:"Le modèle et la mémoire conseillés s'afficheront ici."}));
   const nomRecherche = R ? R.modele.nom.replace(/ /g, "-").replace("Qwen3-VL-", "Qwen3-VL-") : "Qwen3-VL-8B-Instruct";
-  $("#installation").replaceChildren(...[
-    ["Téléchargez et installez ", el("a", {href:"https://lmstudio.ai", target:"_blank", rel:"noopener", text:"LM Studio"}), "."],
-    ["Dans l'onglet de recherche (loupe), tapez ", el("code", {text:nomRecherche}), R ? [" et téléchargez la version ", el("b", {text:R.modele.quant}), "."] : "."],
-    ["Chargez le modèle : dans les réglages de chargement, mettez ", el("b", {text:"Context Length"}), ` sur ${R ? nf(R.ctx) : "16 384"} et `, el("b", {text:"GPU Offload"}), " au maximum."],
-    ["Onglet ", el("b", {text:"Developer"}), " : démarrez le serveur (Status : Running) et cochez ", el("b", {text:"Enable CORS"}), "."]].map(x => el("li", {}, x)));
+  const cleInstall = nomRecherche + "|" + (R ? R.modele.quant + R.ctx : "");
+  if ($("#installation").dataset.cle !== cleInstall) {
+    $("#installation").dataset.cle = cleInstall;
+    const cap = (src, legende) => el("figure", {class:"capture", "data-src":"captures/" + src}, el("figcaption", {text:legende}));
+    $("#installation").replaceChildren(...[
+      [el("b", {text:"Installer LM Studio."}), " Téléchargez-le sur ", el("a", {href:"https://lmstudio.ai", target:"_blank", rel:"noopener", text:"lmstudio.ai"}), " (gratuit, Windows, Mac ou Linux), installez-le et ouvrez-le. Vous pouvez passer l'écran d'accueil.", cap("pas-01-lmstudio.png", "LM Studio installé.")],
+      [el("b", {text:"Télécharger le modèle."}), " Dans l'onglet de recherche (la loupe), tapez ", el("code", {text:nomRecherche}), R ? [" et téléchargez la version ", el("b", {text:R.modele.quant}), "."] : ".", " Comptez quelques minutes : le fichier pèse plusieurs gigaoctets.", cap("pas-02-modele.png", "Le modèle dans la recherche de LM Studio.")],
+      [el("b", {text:"Charger le modèle."}), " En haut de LM Studio, choisissez le modèle. Avant de valider, réglez ", el("b", {text:"Context Length"}), ` sur ${R ? nf(R.ctx) : "16 384"} et `, el("b", {text:"GPU Offload"}), " au maximum. Si les réponses deviennent très lentes, baissez le Context Length.", cap("pas-03-chargement.png", "Les réglages de chargement.")],
+      [el("b", {text:"Démarrer le serveur."}), " Onglet ", el("b", {text:"Developer"}), " (icône verte à gauche) : passez le serveur sur ", el("b", {text:"Running"}), ", puis dans ses réglages cochez ", el("b", {text:"Enable CORS"}), ". Sans CORS, le site ne peut pas parler à LM Studio.", cap("pas-04-serveur-cors.png", "Serveur démarré, CORS coché.")],
+      [el("b", {text:"Connecter le site."}), " Revenez ici et cliquez sur « Tester » à l'étape 3. Si le site en ligne n'arrive pas à joindre LM Studio, enregistrez cette page (Ctrl + S) et ouvrez le fichier depuis votre ordinateur."]
+    ].map(x => el("li", {}, x)));
+    preparerCaptures();
+  }
   /* 3. Connexion */
   const lignes = [["Modèle", (r.modele || "aucun") + (etat.lm?.quant ? ` · ${etat.lm.quant}` : "")],
     ["Logiciel", etat.lm?.serveur || "—"],
