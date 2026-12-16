@@ -781,6 +781,23 @@ body{overflow-x:clip}
 :root[style*="--titre-poids"] :is(h1,h2,.intro-phrase,.ligne .num,.tete h2){font-weight:var(--titre-poids)}
 :root[style*="--titre-espace"] :is(h1,h2,.intro-phrase,.ligne .num,.tete h2){letter-spacing:var(--titre-espace)}
 :root[style*="--titre-largeur"] :is(h1,h2,.intro-phrase,.ligne .num,.tete h2){font-stretch:var(--titre-largeur)}
+
+/* ===== Animations dans l'esprit de l'ouverture : du flou au net, en montant, de gauche à droite ===== */
+:root{--fluide:cubic-bezier(.2,.8,.2,1)}
+@keyframes net{from{opacity:0;filter:blur(6px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}
+.revele{opacity:0;filter:blur(6px);transform:translateY(18px);transition:opacity .9s var(--fluide), filter .9s var(--fluide), transform .9s var(--fluide);transition-delay:calc(var(--i, 0) * 70ms)}
+.revele.vu{opacity:1;filter:blur(0);transform:none}
+.msg{animation:net .6s var(--fluide) both}
+.role.change{animation:net .55s var(--fluide) both}
+details[open] > :not(summary){animation:net .5s var(--fluide) both}
+.toast{filter:blur(4px);transition:opacity .35s var(--fluide), transform .45s var(--fluide), filter .45s var(--fluide)} .toast.vu{filter:blur(0)}
+.parcours button{border-bottom-color:transparent !important}
+.parcours button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.parcours button[aria-current="step"]::after{animation:souligne .6s var(--fluide) forwards}
+@keyframes souligne{to{transform:scaleX(1)}}
+.mots button[aria-pressed="true"]{animation:net .35s var(--fluide)}
+body.ouverture main > section:not([hidden]){animation:none}
+@media (prefers-reduced-motion: reduce){.revele{opacity:1;filter:none;transform:none;transition:none}.msg,.role.change,details[open] > :not(summary),.mots button{animation:none}.parcours button[aria-current="step"]::after{animation:none;transform:none}}
 </style>
 </head>
 <body>
@@ -1824,6 +1841,21 @@ function aller(id){
   ({accueil:() => { dessinerAccueil(); dessinerMachine(); }, images:dessinerImages, profil:dessinerProfil, seance:dessinerSeance, duels:() => { dessinerDuels(); if (!etat.duel) nouveauDuel(); }, reglages:() => { dessinerApparence(); dessinerContenu(); dessinerTelechargements(); }}[id] || (() => {}))();
   requestAnimationFrame(() => document.querySelectorAll(`#${id} .champ textarea`).forEach(ajusterHauteur));
   animerTitre(sec.querySelector(".tete h2, h1"));
+  revelerPage(sec);
+}
+/* Les blocs d'une page apparaissent quand on les atteint en défilant (une seule fois par visite de la page) */
+const REVELE = ".tete p, .une-texte .chapo, .une-texte .actions, .une-texte .etat-ligne, .parcours-accueil h2, .parcours-accueil .chapo-petit, .lignes > li, .bloc-form, .panneau, .lien-duels, .sous, .famille-aide, .duel-question, .ici, .espace > *, .tete-moi, .jauge-moi";
+let observateurRevele = null;
+function revelerPage(sec){
+  if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  observateurRevele ||= new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const x = e.target; x.classList.add("vu"); observateurRevele.unobserve(x);
+    setTimeout(() => x.classList.remove("revele", "vu"), 1400 + (parseFloat(x.style.getPropertyValue("--i")) || 0) * 70); }), {rootMargin:"0px 0px -6% 0px"});
+  const vus = new Map();
+  sec.querySelectorAll(REVELE).forEach(x => {
+    if (x.closest(".revele") && x.closest(".revele") !== x) return;
+    const n = vus.get(x.parentNode) || 0; vus.set(x.parentNode, n + 1);
+    x.style.setProperty("--i", Math.min(n, 6)); x.classList.add("revele"); observateurRevele.observe(x);
+  });
 }
 function animerTitre(h){
   if (!h) return;
@@ -3000,6 +3032,7 @@ function jouerIntro(){
     document.body.classList.remove("intro-active"); document.body.classList.add("ouverture");
     intro.classList.add("part"); setTimeout(() => intro.classList.add("fini"), 420);
     setTimeout(() => document.body.classList.remove("ouverture"), 1600);
+    animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
   };
   const boucle = maintenant => {
     if (fini) return;
