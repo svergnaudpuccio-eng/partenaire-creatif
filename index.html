@@ -1220,6 +1220,10 @@ body.mr-fige .mise-en-route{overflow:hidden}
 .mise-en-route.joue .cfg-num{animation:pop .5s var(--doux) both;animation-delay:calc(var(--k, 0) * 130ms + 1s)}
 @media (max-width:640px){.mr-cadre{padding:40px 16px 150px}.mr-bas{padding:12px 16px max(12px,env(safe-area-inset-bottom,0px))}.mr-bas-in{flex-direction:column;align-items:stretch;gap:10px}.mr-etat{font-size:13px}#mrEntrer{width:100%;justify-content:center}}
 @media (prefers-reduced-motion: reduce){.mise-en-route,.mise-en-route *{animation:none !important;transition:none !important}}
+
+/* Captures animées du Tuto */
+.capture video{display:block;width:100%;aspect-ratio:1280/760;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.capture[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1466,14 +1470,14 @@ body.mr-fige .mise-en-route{overflow:hidden}
     <div class="doc-corps">
     <article class="doc-partie" id="t-prise"><div>
       <h3><span class="n">1.</span> Prise en main du site</h3>
-      <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>Dans <b>Accueil</b>, ouvrez « Configuration de l'outil ». Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.png"><figcaption>Le site connecté à LM Studio : modèle, mémoire, niveau de détail.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.png"><figcaption>Les quatre familles, la zone de dépôt et vos images.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description.</p><figure class="capture" data-src="captures/tuto-03-fiche.png"><figcaption>Une fiche : le pourquoi, puis ce que l'IA a vu, à vérifier.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.png"><figcaption>Le projet en cours, avec les mots à cliquer.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches : la valeur la plus fréquente, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.png"><figcaption>Le profil : les quatre familles et ce que vous aimez.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 6</span> Trancher en duels</h4><p><b>Mon univers → Duels.</b> Deux images : touchez celle que vous gardez (ou flèches ← →), puis donnez une raison en une phrase. Une dizaine de duels suffit.</p><figure class="capture" data-src="captures/tuto-06-duels.png"><figcaption>Un duel : deux images, un choix.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 7</span> Faire une séance</h4><p><b>Séance</b>, une page par étape. 01 Profil avec le Cartographe, 02 Pistes avec l'Archiviste, 03 Décision avec le Contradicteur, 04 Fabrication sans IA, 05 Critique (joignez une image de votre essai avec l'icône à gauche du champ), 06 Bilan. Sous une réponse, <b>Envoyer à</b> transmet ce texte à l'étape suivante, puis <b>Aller à</b> vous y emmène.</p><figure class="capture" data-src="captures/tuto-07-seance.png"><figcaption>L'étape 02 Pistes : la réponse de l'Archiviste et le bouton « Envoyer à 03 Décision ».</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 8</span> Garder une trace</h4><p>Aux étapes 04 et 06, <b>Bilan imprimable</b> ouvre une page propre à imprimer ou enregistrer en PDF. Puis l'engrenage ⚙ en haut à droite → <b>Exporter mon projet</b> pour sauvegarder votre travail.</p><figure class="capture" data-src="captures/tuto-08-bilan.png"><figcaption>Le bilan imprimable.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>La configuration s'ouvre <b>juste après l'animation d'ouverture</b> (plus tard : <b>Accueil → Configuration de l'outil</b>). Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.mp4"><figcaption>Juste après l'ouverture : Tester, choisir le niveau, puis « Accéder au site ».</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description.</p><figure class="capture" data-src="captures/tuto-03-fiche.mp4"><figcaption>Ouvrir une fiche, écrire le pourquoi, signaler une erreur de l'IA.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches : la valeur la plus fréquente, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.mp4"><figcaption>Lire le profil et ouvrir le détail du calcul.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 6</span> Trancher en duels</h4><p><b>Mon univers → Duels.</b> Deux images : touchez celle que vous gardez (ou flèches ← →), puis donnez une raison en une phrase. Une dizaine de duels suffit.</p><figure class="capture" data-src="captures/tuto-06-duels.mp4"><figcaption>Choisir une image, puis donner une raison.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 7</span> Faire une séance</h4><p><b>Séance</b>, une page par étape. 01 Profil avec le Cartographe, 02 Pistes avec l'Archiviste, 03 Décision avec le Contradicteur, 04 Fabrication sans IA, 05 Critique (joignez une image de votre essai avec l'icône à gauche du champ), 06 Bilan. Sous une réponse, <b>Envoyer à</b> transmet ce texte à l'étape suivante, puis <b>Aller à</b> vous y emmène.</p><figure class="capture" data-src="captures/tuto-07-seance.mp4"><figcaption>Envoyer la réponse de l'Archiviste à l'étape 03 Décision.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 8</span> Garder une trace</h4><p>Aux étapes 04 et 06, <b>Bilan imprimable</b> ouvre une page propre à imprimer ou enregistrer en PDF. Puis l'engrenage ⚙ en haut à droite → <b>Exporter mon projet</b> pour sauvegarder votre travail.</p><figure class="capture" data-src="captures/tuto-08-trace.mp4"><figcaption>L'engrenage ⚙, puis « Exporter mon projet ».</figcaption></figure></div>
     </div></article>
 
     <article class="doc-partie" id="d-local"><div>
@@ -4087,12 +4091,21 @@ function ouvrirBilan(){
 }
 
 /* ===== Captures de la documentation : l'image si elle existe, sinon un emplacement « à venir » ===== */
+let lecteurCaptures = null;
 function preparerCaptures(){
   document.querySelectorAll(".capture[data-src]").forEach(f => {
     if (f.dataset.pret) return; f.dataset.pret = "1";
+    if (/\.(mp4|webm)$/i.test(f.dataset.src)) {
+      const v = el("video", {muted:"", loop:"", playsinline:"", preload:"metadata", "aria-label":f.querySelector("figcaption")?.textContent || ""});
+      v.muted = true; v.onerror = () => { f.hidden = true; };
+      v.addEventListener("loadeddata", () => f.classList.add("prete"), {once:true});
+      const src = el("source", {src:f.dataset.src, type:"video/mp4"}); src.onerror = () => { f.hidden = true; }; v.append(src); f.prepend(v);
+      lecteurCaptures ||= new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), {threshold:.35});
+      lecteurCaptures.observe(v); return;
+    }
     const img = new Image(); img.alt = f.querySelector("figcaption")?.textContent || ""; img.decoding = "async";
     img.onload = () => { f.prepend(img); img.addEventListener("click", () => { const d = $("#loupe"); d.querySelector("img").src = img.src; d.showModal(); }); };
-    img.onerror = () => f.prepend(el("div", {class:"capture-vide", text:"Capture à venir · " + f.dataset.src.split("/").pop()}));
+    img.onerror = () => { f.hidden = true; };   /* une capture pas encore fournie ne laisse pas de case vide */
     img.src = f.dataset.src;
   });
 }
