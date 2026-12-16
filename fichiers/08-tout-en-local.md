@@ -1,84 +1,115 @@
-# Tout faire en local : installation et dossiers
+# Tout faire en local : le tutoriel complet
 
-Ce guide sert à travailler **entièrement sur votre ordinateur**, sans passer par le site en ligne : le site s'ouvre depuis un fichier, et LM Studio tourne à côté. Rien ne sort de la machine.
+Reproduire l'outil **entièrement sur votre ordinateur** : LM Studio fait tourner le modèle, le site s'ouvre depuis un fichier, et aucune image ni aucun texte ne sort de la machine. Comptez environ 30 minutes la première fois, dont le téléchargement du modèle.
 
-## 1. Récupérer le projet
+## 1. Le matériel
 
-1. Téléchargez `partenaire-creatif.zip` (onglet Démarche, partie « Fichiers », ou sur GitHub).
-2. Décompressez-le dans **Documents** (clic droit → « Extraire tout… » sous Windows, double-clic sur Mac).
-3. Vous obtenez ce dossier, déjà rangé :
+| Élément | Minimum | Conseillé (notre configuration) |
+|---|---|---|
+| Carte graphique | 6 à 8 Go de mémoire vidéo | NVIDIA RTX 4070 Super, 12 Go |
+| Mémoire vive | 16 Go | 32 Go |
+| Espace disque libre | 10 Go | 20 Go |
+| Système | Windows 10 ou 11, macOS sur puce Apple, ou Linux | |
+| Navigateur | Chrome ou Edge | |
+
+Sans carte graphique, tout fonctionne sur le processeur : comptez une à plusieurs minutes par image.
+
+## 2. Récupérer le projet et ranger ses dossiers
+
+1. Téléchargez `partenaire-creatif.zip` et décompressez-le dans **Documents**.
+2. Le dossier est déjà rangé (chaque sous-dossier contient un `LISEZMOI.txt`) :
 
 ```text
 Documents/
 └── partenaire-creatif/
-    ├── index.html                ← le site : double-cliquez pour l'ouvrir
+    ├── index.html            ← le site : double-cliquez pour l'ouvrir
     ├── README.md
     ├── LICENSE
-    ├── fichiers/                 ← consignes et modèles (00 à 08)
+    ├── fichiers/             ← consignes et modèles (00 à 08)
     ├── mes-images/
-    │   ├── 1-j-aime/             ← 8 à 20 images
-    │   ├── 2-je-n-aime-pas/      ← 4 à 20 images
-    │   ├── 3-hors-champ/         ← 4 à 20 images
-    │   └── 4-mes-creations/      ← 3 à 20 images
-    ├── mes-fiches/               ← méthode sans le site : une fiche par image
-    ├── seances/                  ← une séance par dossier
-    └── exports/                  ← vos sauvegardes du site (.json)
+    │   ├── 1-j-aime/         ← 8 à 20 images
+    │   ├── 2-je-n-aime-pas/  ← 4 à 20 images
+    │   ├── 3-hors-champ/     ← 4 à 20 images
+    │   └── 4-mes-creations/  ← 3 à 20 images
+    ├── mes-fiches/
+    ├── seances/              ← une séance par dossier (ex. 2026-12-17-basilic/)
+    └── exports/              ← vos sauvegardes du site (.json)
 ```
 
-**Règles de nommage** : pas d'espaces ni d'accents dans les noms de dossiers et de fichiers (`affiche-festival-01.jpg`, pas `Affiche Festival (1).jpg`). Une fiche porte le même nom que son image : `mes-images/1-j-aime/trame-noire.jpg` → `mes-fiches/trame-noire.md`.
+3. Noms de fichiers sans espaces ni accents : `trame-noire.jpg`, pas `Trame noire (1).jpg`. Formats acceptés : JPG, PNG, WebP, GIF, AVIF, BMP, SVG (HEIC et TIFF à convertir en JPG).
 
-## 2. Installer LM Studio et le modèle
+## 3. Installer LM Studio
 
-1. Téléchargez LM Studio sur [lmstudio.ai](https://lmstudio.ai), installez-le, ouvrez-le.
-2. Onglet de recherche (la loupe) : `Qwen3-VL-8B-Instruct`, version **Q4_K_M** (ou **Q6_K** pour plus de précision si la carte a 12 Go).
-   Les modèles sont rangés par défaut dans le dossier `.lmstudio/models` de votre dossier utilisateur (ex. `C:\Users\votre-nom\.lmstudio\models\`). Ne les déplacez pas à la main : LM Studio les gère.
-3. Chargez le modèle : **Context Length** 16 384, **GPU Offload** au maximum.
-4. Onglet **Developer** : serveur sur **Running**, et cochez **Enable CORS** dans ses réglages. L'adresse affichée est en général `http://localhost:1234`.
+1. Téléchargez LM Studio sur https://lmstudio.ai (gratuit) et installez-le.
+2. Au premier lancement, passez l'écran d'accueil sans télécharger le modèle proposé.
+3. En bas de la fenêtre, passez en mode **Power User** ou **Developer** pour voir l'onglet Developer et tous les réglages.
 
-## 3. Ouvrir le site depuis le dossier
+## 4. Télécharger le bon modèle
 
-1. Double-cliquez sur `partenaire-creatif/index.html`. Il s'ouvre dans votre navigateur, avec une adresse qui commence par `file:///`.
-2. Utilisez **Chrome ou Edge** (ce sont eux qui gèrent le mieux la connexion à LM Studio et le fichier de synchronisation).
-3. Ajoutez la page à vos favoris pour la retrouver.
-4. Dans l'accueil, étape 3, cliquez sur **Tester** : le site trouve LM Studio, le modèle et sa mémoire.
+Onglet de recherche (la loupe) : `Qwen3-VL-8B-Instruct`.
 
-**Où sont vos données ?** Dans le navigateur, sur cet ordinateur. Pour ne rien perdre :
-- gardez le dossier **au même endroit** et ouvrez-le toujours avec **le même navigateur** ;
-- après chaque séance : Réglages → **Exporter mon projet**, et rangez le fichier dans `exports/` (ex. `exports/2026-12-17-basilic.json`) ;
-- pour reprendre ailleurs : copiez tout le dossier, ouvrez `index.html`, puis Réglages → **Importer**.
-- Option : Réglages → « Retrouver mon travail sur un autre appareil » → créez `exports/partenaire-creatif.json` : le site y écrit tout seul à chaque modification.
+| Mémoire vidéo | Modèle | Version | Taille |
+|---|---|---|---|
+| 12 Go ou plus | Qwen3-VL-8B-Instruct | Q6_K (plus précis) ou Q4_K_M (plus rapide) | ≈ 7 Go / ≈ 5 Go |
+| 8 Go | Qwen3-VL-8B-Instruct | Q4_K_M | ≈ 5 Go |
+| 6 Go ou moins, ou sans carte | Qwen3-VL-4B-Instruct | Q4_K_M | ≈ 3 Go |
 
-## 4. Les assistants en préréglages dans LM Studio (méthode sans le site)
+Vérifiez la mention **Vision** (icône d'œil). Les modèles se rangent seuls dans `.lmstudio/models` (ex. `C:\Users\votre-nom\.lmstudio\models\`) : ne les déplacez pas.
 
-Pour ne pas recoller les consignes à chaque fois, enregistrez-les comme **préréglages** (presets) dans LM Studio :
+## 5. Charger le modèle avec les bons réglages
 
-1. Nouvelle conversation, collez le prompt de l'assistant (fichiers `04` à `07`) dans le **System Prompt**, réglez la température indiquée.
-2. Enregistrez le préréglage avec ces noms, pour les retrouver dans l'ordre :
-   - `Partenaire 0 · Analyse d'image` (fichier `01`, température 0,1)
-   - `Partenaire 1 · Cartographe` (température 0,2)
-   - `Partenaire 2 · Archiviste` (température 0,6)
-   - `Partenaire 3 · Contradicteur` (température 0,7)
-   - `Partenaire 4 · Critique` (température 0,3)
-3. À chaque séance, ouvrez une conversation par préréglage et nommez-la avec la date : `2026-12-17 · Archiviste`.
+| Réglage | Valeur | Pourquoi |
+|---|---|---|
+| Context Length | 16 384 (12 Go) · 8 192 à 12 288 (8 Go) · 8 192 (petite carte) | Trop haut, la mémoire déborde de la carte et tout ralentit |
+| GPU Offload | au maximum (36 / 36 pour le 8B) | Tout le modèle sur la carte |
+| Flash Attention | activé, si l'option existe | Réduit la mémoire du contexte |
+| Keep Model in Memory | activé | Évite de recharger le modèle |
+| Remember settings | coché | Garde ces réglages |
 
-## 5. Une séance sans le site, rangée dans un dossier
+Vérifier : Gestionnaire des tâches → Performances → GPU pendant une réponse. La mémoire dédiée doit rester sous le maximum, la mémoire partagée proche de zéro. Sinon, baissez le Context Length.
 
-Créez un dossier par séance, avec la date et le projet :
+## 6. Démarrer le serveur local
 
-```text
-seances/
-└── 2026-12-17-basilic/
-    ├── 00-brief.md            ← titre, brief, format, public, contraintes
-    ├── 01-profil.md           ← réponse du Cartographe
-    ├── 02-pistes.md           ← réponse de l'Archiviste
-    ├── 03-decision.md         ← la piste choisie + réponse du Contradicteur
-    ├── 04-fabrication/        ← vos essais (essai-01.png, essai-02.png…)
-    ├── 05-critique.md         ← réponse du Critique sur un essai
-    ├── 06-bilan.md            ← réponse du Cartographe sur le journal
-    └── journal.md             ← ce que vous gardez, écartez, et pourquoi
-```
+1. Onglet **Developer** : Status sur **Running**.
+2. Réglages du serveur : **Server Port** 1234 · **Enable CORS** activé · **Serve on Local Network** désactivé · **Just-in-Time Model Loading** au choix.
+3. Adresse : `http://localhost:1234`. Vérifiez en ouvrant `http://localhost:1234/v1/models` dans le navigateur.
 
-Ce que vous recopiez d'un fichier à l'autre (la piste choisie, l'essai montré), c'est **vous** qui le choisissez : c'est le cœur de la méthode. Le détail des étapes est dans `00-methode-sans-le-site.md`.
+## 7. Ouvrir et régler le site
+
+1. Double-cliquez sur `partenaire-creatif/index.html` (adresse en `file:///`), ajoutez-la aux favoris.
+2. Accueil → Configuration : vérifiez la carte détectée, cliquez sur **Tester**, choisissez le niveau : **Équilibré** (12 Go), **Léger** (petite carte), **Approfondi** (seulement avec 32 768 de contexte).
+
+## 8. Les réglages utilisés par l'outil
+
+| Usage | Température | top_p | Longueur maximale |
+|---|---|---|---|
+| Analyse d'image : observation (temps 1) | 0,1 | 0,8 | 700 tokens |
+| Analyse d'image : fiche (temps 2) | 0,1 | 0,8 | 900 tokens, JSON |
+| Le Cartographe | 0,2 | 0,9 | 1 500 / 2 500 / 4 000 selon le niveau |
+| Le Critique | 0,3 | 0,9 | idem |
+| L'Archiviste | 0,6 | 0,9 | idem |
+| Le Contradicteur | 0,7 | 0,9 | idem |
+
+Image envoyée : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite carte ou niveau Léger), 896 px (sans carte). Lecture en deux temps à partir de 12 Go ou en niveau Approfondi. Consignes complètes : fichiers `01` et `04` à `07`.
+
+## 9. Sauvegarder
+
+- Les données restent dans le navigateur de cet ordinateur : même dossier, même navigateur.
+- Après chaque séance : Réglages → Exporter mon projet → `exports/2026-12-17-basilic.json`.
+- Autre ordinateur : copiez le dossier, ouvrez `index.html`, Réglages → Importer.
+- Option : Réglages → « Retrouver mon travail sur un autre appareil » → `exports/partenaire-creatif.json` dans un dossier synchronisé.
+
+## 10. Si ça ne marche pas
+
+| Ce que vous voyez | Cause probable | Que faire |
+|---|---|---|
+| « LM Studio ne répond pas » | Serveur arrêté ou mauvaise adresse | Developer → Running ; vérifier `http://localhost:1234` |
+| « LM Studio bloque le site » | CORS désactivé | Activer Enable CORS, redémarrer le serveur |
+| « Ce modèle ne lit pas les images » | Modèle sans vision | Charger Qwen3-VL (mention Vision) |
+| Erreur 400 | Demande refusée | Le site réessaie seul ; sinon mettre LM Studio à jour |
+| « Channel Error » | Mémoire de la carte saturée | Baisser le Context Length, recharger le modèle |
+| Réponses très lentes | Le modèle déborde de la carte | Context Length ≤ 16 384, GPU Offload au maximum, fermer les logiciels lourds |
+| Le site en ligne ne trouve pas LM Studio | https → localhost bloqué | Ouvrir le site depuis `index.html` |
 
 ---
 Partenaire Créatif · Charlotte, Stan et Elisa · L3 Design, Université Bordeaux Montaigne · licence CC BY-SA 4.0
