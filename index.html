@@ -994,6 +994,22 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 .loupe img{display:block;max-width:94vw;max-height:86vh;border-radius:10px}
 .loupe .btn{margin:10px auto 0;display:block}
 @media (max-width:900px){.doc{grid-template-columns:1fr}.doc-sommaire{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 16px}.deux-d{grid-template-columns:1fr}.note-c dl{grid-template-columns:1fr}}
+
+/* Carnet : un cahier, pas des cartes */
+.carnet{display:block;margin-top:20px}
+.carnet .jour{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:40px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.carnet .jour:first-child{margin-top:8px}
+.essai{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.essai-num{margin:2px 0 0 !important;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink);opacity:.5}
+.essai h5{font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em;color:var(--ink)}
+.essai .meta{font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;font-size:12px;color:var(--muted);margin:0 0 10px;letter-spacing:0}
+.essai p{margin:0 0 10px}
+.essai .retenu{color:var(--ink);margin:12px 0 0}
+.essai .retenu::before{content:"→ ";color:var(--muted)}
+.essai .a-completer{font-style:italic;border-left:2px solid var(--ink);padding-left:10px}
+.essai .capture{margin:16px 0 0}
+.deux-d > div{background:none;border-radius:0;padding:14px 0 0;border-top:1px solid var(--ink)}
+.deux-d h4{font-size:15px}
 </style>
 </head>
 <body>
@@ -1275,47 +1291,165 @@ body:has(#seance:not([hidden])) .pied, body:has(#seance:not([hidden])) footer{di
 
     <article class="doc-partie" id="d-carnet"><span class="num-d">04</span><div>
       <h3>Carnet de recherche</h3>
-      <p>Nos doutes, nos galères et nos décisions, dans l'ordre. Chaque entrée suit le même protocole : <b>le doute, ce qu'on a testé, ce qui s'est passé, ce qu'on a décidé.</b></p>
+      <p>Vingt essais, dans l'ordre où nous les avons faits : nos doutes, nos galères et ce que nous en avons retenu. Pour chaque test, l'<b>outil et les réglages</b> sont notés en petit, et la <b>décision</b> est en fin d'entrée.</p>
       <div class="carnet">
-        <div class="note-c"><p class="note-c-date">10–11 déc. · Cadrage</p><h4>Une IA qui crée, ou une IA qui aide à voir ?</h4>
-          <dl><dt>Doute</dt><dd>Les outils d'IA générative produisent des images à notre place. Est-ce qu'on veut vraiment un outil de plus qui crée ?</dd>
-          <dt>Décision</dt><dd>Non : nous partons d'un « double créatif », devenu <b>Partenaire Créatif</b>, qui ne crée rien et questionne nos choix.</dd></dl></div>
-        <div class="note-c"><p class="note-c-date">11–14 déc. · Premiers tests</p><h4>Ollama et AnythingLLM sur Mac</h4>
-          <dl><dt>Testé</dt><dd>Faire tourner un modèle local sur Mac avec Ollama, et gérer nos documents avec AnythingLLM.</dd>
-          <dt>Résultat</dt><dd class="a-completer">À compléter : ce qui a bloqué sur Mac.</dd>
-          <dt>Décision</dt><dd>Passer sur un PC Windows avec une carte graphique RTX 4070 Super (12 Go) et <b>LM Studio</b>.</dd></dl>
-          <figure class="capture" data-src="captures/carnet-01-mac.png"><figcaption>Les premiers essais sur Mac.</figcaption></figure></div>
-        <div class="note-c"><p class="note-c-date">Tests · Services en ligne</p><h4>Et si on utilisait un service en ligne ?</h4>
-          <dl><dt>Doute</dt><dd>Les services en ligne sont plus puissants, mais la règle du workshop interdit d'y envoyer des documents personnels ou confidentiels, et nos images de référence en sont.</dd>
-          <dt>Décision</dt><dd><b>Tout en local.</b> Un modèle plus modeste, mais aucune donnée ne sort de l'ordinateur.</dd></dl></div>
-        <div class="note-c"><p class="note-c-date">Tests · Le modèle</p><h4>Trouver un modèle qui voit les images</h4>
-          <dl><dt>Testé</dt><dd>Un modèle de texte seul ne peut pas décrire une affiche. Il faut un modèle « vision ».</dd>
-          <dt>Décision</dt><dd><b>Qwen3-VL-8B-Instruct</b>, quantifié en Q4_K_M : assez petit pour 12 Go de mémoire, et il voit les images.</dd></dl>
-          <figure class="capture" data-src="captures/carnet-02-modele.png"><figcaption>Le choix du modèle dans LM Studio.</figcaption></figure></div>
-        <div class="note-c"><p class="note-c-date">Galère · Erreurs</p><h4>« HTTP 400 » et « Channel Error »</h4>
-          <dl><dt>Ce qui s'est passé</dt><dd>Les premières analyses échouaient avec des messages incompréhensibles : erreur 400, puis « Channel Error ».</dd>
-          <dt>Compris</dt><dd>Le format de réponse demandé n'était pas toujours accepté (400), et la mémoire du modèle saturait avec de grandes images et un contexte trop long (Channel Error).</dd>
-          <dt>Décision</dt><dd>Un format de réponse de secours, des images réduites avant l'envoi, et des messages d'erreur traduits en clair avec la marche à suivre.</dd></dl>
-          <figure class="capture" data-src="captures/carnet-03-erreur-400.png"><figcaption>L'erreur 400 dans le site.</figcaption></figure>
-          <figure class="capture" data-src="captures/carnet-04-channel-error.png"><figcaption>La « Channel Error » dans LM Studio.</figcaption></figure></div>
-        <div class="note-c"><p class="note-c-date">Galère · Connexion</p><h4>Le site ne joint pas LM Studio</h4>
-          <dl><dt>Ce qui s'est passé</dt><dd>Le site affichait « LM Studio ne répond pas » alors que LM Studio était ouvert.</dd>
-          <dt>Compris</dt><dd>Il faut démarrer le serveur et <b>cocher CORS</b>, sinon le navigateur bloque la connexion.</dd>
-          <dt>Décision</dt><dd>Le site surveille LM Studio en continu et dit quoi faire, étape par étape.</dd></dl>
-          <figure class="capture" data-src="captures/carnet-05-cors.png"><figcaption>L'option CORS dans LM Studio.</figcaption></figure></div>
-        <div class="note-c"><p class="note-c-date">Galère · Temps</p><h4>Une analyse qui ne s'arrête plus</h4>
-          <dl><dt>Ce qui s'est passé</dt><dd>Une analyse d'image tournait beaucoup trop longtemps, consommait des tokens, et on ne savait pas l'arrêter.</dd>
-          <dt>Décision</dt><dd>Un bouton pour arrêter, une barre de progression en direct, et des <b>limites calculées selon la mémoire du modèle et le matériel</b>.</dd></dl>
-          <figure class="capture" data-src="captures/carnet-06-analyse.png"><figcaption>L'analyse bloquée.</figcaption></figure></div>
-        <div class="note-c"><p class="note-c-date">Recherche · Les rôles</p><h4>Un assistant, un rôle</h4>
-          <dl><dt>Doute</dt><dd>Un seul assistant qui fait tout donne des réponses vagues et complaisantes.</dd>
-          <dt>Décision</dt><dd>Quatre rôles distincts : le <b>Cartographe</b> (profil et bilan), l'<b>Archiviste</b> (trois pistes, dont une de friction), le <b>Contradicteur</b> (attaquer la décision), le <b>Critique</b> (comparer un essai au profil). Leurs consignes ont été réécrites plusieurs fois après test.</dd></dl>
-          <figure class="capture" data-src="captures/carnet-07-roles.png"><figcaption>Une réponse de l'Archiviste.</figcaption></figure></div>
-        <div class="note-c"><p class="note-c-date">15–16 déc. · Conception</p><h4>Du tutoriel à l'outil</h4>
-          <dl><dt>Ce qui s'est passé</dt><dd>Copier-coller les fiches et les consignes à la main était long et source d'erreurs.</dd>
-          <dt>Décision</dt><dd>Un site d'une seule page, qui garde tout dans le navigateur et parle directement à LM Studio. Puis de nombreux allers-retours de design : moins d'aspect « IA », plus d'air, une page par étape de séance, des animations sobres.</dd></dl>
-          <figure class="capture" data-src="captures/carnet-08-site-avant.png"><figcaption>Une première version du site.</figcaption></figure>
-          <figure class="capture" data-src="captures/carnet-09-site-apres.png"><figcaption>La version finale.</figcaption></figure></div>
+
+        <h4 class="jour">Jeudi 10 décembre · cadrage</h4>
+
+        <article class="essai"><p class="essai-num">01</p><div>
+          <h5>Un double, ou un partenaire ?</h5>
+          <p>Notre première idée s'appelait le « double créatif » : une IA à qui l'on donne ses goûts, ses couleurs, ses typographies et ses références, pour qu'elle propose des idées dans notre univers. En la formulant, un malaise est apparu : un double <i>imite</i>. Il finit par faire à notre place, et c'est précisément ce que l'on craint.</p>
+          <p class="retenu">Le projet devient le <b>Partenaire Créatif</b> : il ne produit aucune image, il nous aide à regarder nos propres choix.</p>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">02</p><div>
+          <h5>Lire la liste d'outils avec la règle du workshop</h5>
+          <p>La consigne interdit d'envoyer des documents personnels à un service d'IA. Or nos références, nos travaux et nos goûts <i>sont</i> des documents personnels. Ce point a orienté tous nos tests : chercher d'abord ce qui tourne en local, et qui sait regarder une image.</p>
+          <p class="retenu">Deux critères pour la suite : <b>local</b> et <b>capable de voir</b>.</p>
+        </div></article>
+
+        <h4 class="jour">Du 11 au 14 décembre · tests d'outils</h4>
+
+        <article class="essai"><p class="essai-num">03</p><div>
+          <h5>Ollama et AnythingLLM, sur Mac</h5>
+          <p class="meta">Ollama · AnythingLLM · Mac</p>
+          <p>Premier essai : un modèle local avec Ollama, et AnythingLLM pour lui donner nos documents. L'installation se fait, la conversation fonctionne.</p>
+          <p class="a-completer">À compléter : ce qui a bloqué sur Mac (vitesse, mémoire, images ?).</p>
+          <p class="retenu">Nous cherchons une autre machine et un autre logiciel.</p>
+          <figure class="capture" data-src="captures/carnet-01-mac.png"><figcaption>Les premiers essais sur Mac.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">04</p><div>
+          <h5>La tentation du « semi-LLM »</h5>
+          <p class="meta">modèle local + Gemini en ligne</p>
+          <p>Pour gagner en puissance, nous avons imaginé un montage hybride : le modèle local pour les documents sensibles, Gemini en ligne pour le reste. Sur le papier, le meilleur des deux.</p>
+          <p>En pratique, la frontière entre « sensible » et « pas sensible » est floue : une référence aimée dit déjà beaucoup de nous. Et le montage dépend d'un compte et d'un service que nous ne maîtrisons pas.</p>
+          <p class="retenu">Abandon. <b>Tout en local</b>, quitte à travailler avec un modèle plus modeste.</p>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">05</p><div>
+          <h5>Claude, assistant de conception</h5>
+          <p class="meta">Claude (Anthropic) · en ligne · aucune image ni donnée personnelle envoyée</p>
+          <p>Nous avons utilisé Claude pour comprendre les outils, écrire les tutoriels, puis coder le site. Deux limites sont vite apparues : le quota de messages, qui coupe le travail au milieu, et le fait de dépendre d'un service en ligne pour un outil qui veut justement s'en passer.</p>
+          <p class="retenu">Claude sert à <b>fabriquer l'outil</b> (axe 1), jamais à traiter nos images ou nos goûts. L'outil, lui, tourne sans lui.</p>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">06</p><div>
+          <h5>LM Studio, sur un PC avec carte graphique</h5>
+          <p class="meta">LM Studio · Windows · NVIDIA RTX 4070 Super, 12 Go</p>
+          <p>Nous passons sur un PC Windows équipé d'une carte graphique de 12 Go, avec LM Studio : gratuit, une interface claire, un réglage du contexte, et surtout un serveur local auquel d'autres programmes peuvent parler.</p>
+          <p class="retenu">LM Studio devient notre base de travail.</p>
+          <figure class="capture" data-src="captures/carnet-02-lmstudio.png"><figcaption>LM Studio sur le PC.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">07</p><div>
+          <h5>Trouver un modèle qui voit les images</h5>
+          <p class="meta">Qwen3-VL-8B-Instruct · quantification Q4_K_M · environ 5 Go</p>
+          <p>Un modèle de texte seul ne peut pas décrire une affiche : il faut un modèle « vision ». Il doit aussi tenir dans 12 Go avec assez de place pour la conversation. Qwen3-VL-8B, compressé en Q4_K_M, coche les deux cases.</p>
+          <p class="retenu">Un modèle ouvert (licence Apache 2.0), qui voit, et qui tourne chez nous.</p>
+          <figure class="capture" data-src="captures/carnet-03-modele.png"><figcaption>Le modèle choisi dans LM Studio.</figcaption></figure>
+        </div></article>
+
+        <h4 class="jour">Mardi 15 décembre · brief et protocole</h4>
+
+        <article class="essai"><p class="essai-num">08</p><div>
+          <h5>Quatre conversations, quatre rôles</h5>
+          <p class="meta">LM Studio · 4 discussions · Cartographe, Éclaireur, Critique, Contradicteur</p>
+          <p>Un seul assistant qui fait tout donne des réponses molles et complaisantes. Nous avons ouvert quatre conversations dans LM Studio, chacune avec sa consigne : faire le point, proposer des pistes, critiquer un essai, contredire une décision.</p>
+          <p>L'Éclaireur est ensuite devenu l'<b>Archiviste</b> : son vrai travail est de fouiller nos références, pas d'aller ailleurs.</p>
+          <p class="retenu">Un assistant, un rôle, une température : 0,2 pour faire le point, 0,7 pour contredire.</p>
+          <figure class="capture" data-src="captures/carnet-04-quatre-fils.png"><figcaption>Les quatre discussions dans LM Studio.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">09</p><div>
+          <h5>Les premières réponses de l'Archiviste</h5>
+          <p class="meta">Qwen3-VL-8B · température 0,6</p>
+          <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté au « hors champ »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
+          <p class="retenu">Les pistes deviennent vérifiables : on sait d'où elles viennent.</p>
+          <figure class="capture" data-src="captures/carnet-05-archiviste-avant.png"><figcaption>Une réponse avant la réécriture.</figcaption></figure>
+          <figure class="capture" data-src="captures/carnet-06-archiviste-apres.png"><figcaption>La même demande après.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">10</p><div>
+          <h5>Décrire une image sans l'admirer</h5>
+          <p class="meta">consigne d'analyse · température 0,1 · réponse en JSON</p>
+          <p>Laissé libre, le modèle décrit une image avec des adjectifs flatteurs. Nous avons construit une <b>fiche</b> : huit caractéristiques à choix fermés (grille, densité, typographie, graisse, couleur, matière, tension…), la part de vide, le point focal, trois phrases factuelles. Nous avons ajouté l'axe « <b>Tension visuelle</b> », qui manquait pour parler de composition.</p>
+          <p class="retenu">Une fiche qu'on peut <b>vérifier et corriger</b>, et comparer d'une image à l'autre.</p>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">11</p><div>
+          <h5>L'ordre de la séance</h5>
+          <p>Dans quel ordre appeler les assistants ? Nous avons fixé : <b>Profil → Pistes → Décision → Fabrication sans IA → Critique → Bilan</b>. L'étape de fabrication reste volontairement humaine : c'est là que le geste de design se joue.</p>
+          <p class="retenu">Six étapes, une seule sans IA, et c'est la plus importante.</p>
+        </div></article>
+
+        <h4 class="jour">Mercredi 16 décembre · expérimentation</h4>
+
+        <article class="essai"><p class="essai-num">12</p><div>
+          <h5>« HTTP 400 »</h5>
+          <p class="meta">serveur LM Studio · format de réponse JSON imposé</p>
+          <p>Les premières analyses par le serveur échouaient avec une erreur 400 : le serveur refusait la forme de notre demande, en particulier le format de réponse strict (JSON) que nous imposions.</p>
+          <p class="retenu">Un format de secours : si le format strict est refusé, on redemande en texte simple, puis on lit le JSON.</p>
+          <figure class="capture" data-src="captures/carnet-07-erreur-400.png"><figcaption>L'erreur 400.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">13</p><div>
+          <h5>« Channel Error »</h5>
+          <p class="meta">grandes images · contexte trop long</p>
+          <p>Deuxième mur : une « Channel Error » sans explication. Nous avons compris qu'elle venait de la mémoire : des images envoyées en pleine taille et un contexte trop long pour la carte.</p>
+          <p class="retenu">Les images sont réduites avant l'envoi, et les erreurs sont traduites en français avec la marche à suivre. Puis enfin : « c'est bon, ça marche ».</p>
+          <figure class="capture" data-src="captures/carnet-08-channel-error.png"><figcaption>La « Channel Error » dans LM Studio.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">14</p><div>
+          <h5>Montrer ses choix, pas seulement les dire</h5>
+          <p>Nos goûts écrits ne suffisaient pas : on aime parfois des choses contradictoires. Nous avons ajouté les <b>duels</b> (deux images, un choix, une raison) et la possibilité de joindre une image de son essai à l'étape Critique.</p>
+          <p class="retenu">L'IA apprend ce que l'on choisit quand il faut trancher.</p>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">15</p><div>
+          <h5>Du tutoriel à l'outil</h5>
+          <p class="meta">une page HTML · stockage dans le navigateur · GitHub Pages</p>
+          <p>À la main, la méthode demande de copier-coller fiches et consignes d'une conversation à l'autre : long, et source d'erreurs. Nous avons d'abord écrit un tutoriel très détaillé, puis décidé d'en faire un site d'une seule page qui parle directement à LM Studio et garde tout dans le navigateur.</p>
+          <p class="retenu">La méthode reste faisable sans le site (partie 03), le site la rend simplement plus rapide.</p>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">16</p><div>
+          <h5>Une analyse qui ne s'arrête plus</h5>
+          <p>Une analyse d'image a tourné beaucoup trop longtemps, en consommant des tokens, sans qu'on sache comment l'arrêter.</p>
+          <p class="retenu">Un bouton pour arrêter, une barre de progression en direct, et un nombre d'images limité selon la mémoire du modèle et le matériel (20 par famille au maximum).</p>
+          <figure class="capture" data-src="captures/carnet-09-analyse.png"><figcaption>L'analyse bloquée.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">17</p><div>
+          <h5>« LM Studio ne répond pas »</h5>
+          <p>Le site affichait que LM Studio ne répondait pas, alors qu'il était ouvert. Il fallait démarrer le serveur et <b>cocher CORS</b>, sinon le navigateur bloque la connexion.</p>
+          <p class="retenu">Le site surveille LM Studio en continu, détecte seul le modèle chargé et dit quoi faire, étape par étape.</p>
+          <figure class="capture" data-src="captures/carnet-10-cors.png"><figcaption>L'option CORS dans LM Studio.</figcaption></figure>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">18</p><div>
+          <h5>Que les assistants se parlent, mais par nous</h5>
+          <p>Au début, chaque assistant ignorait ce que disait le précédent. Fallait-il tout transmettre automatiquement ? Non : ce serait laisser la machine choisir ce qui compte.</p>
+          <p class="retenu">Sous chaque réponse, un lien « Envoyer à l'étape suivante » : c'est nous qui choisissons ce qui passe.</p>
+        </div></article>
+
+        <article class="essai"><p class="essai-num">19</p><div>
+          <h5>Une interface qui ne fait pas « IA »</h5>
+          <p>Les premières versions ressemblaient à toutes les interfaces d'IA : des cartes, des icônes, des dégradés. Nous les avons retirées une à une : du noir et blanc, beaucoup d'air, des numéros plutôt que des pictogrammes, une page par étape, une ouverture qui pose la question avant de montrer l'outil.</p>
+          <p class="retenu">Un outil qui ressemble à un carnet de designer plutôt qu'à un assistant.</p>
+          <figure class="capture" data-src="captures/carnet-11-site-avant.png"><figcaption>Une première version du site.</figcaption></figure>
+          <figure class="capture" data-src="captures/carnet-12-site-apres.png"><figcaption>La version finale.</figcaption></figure>
+        </div></article>
+
+        <h4 class="jour">Jeudi 17 décembre · ce que l'on retient</h4>
+
+        <article class="essai"><p class="essai-num">20</p><div>
+          <h5>Questions ouvertes</h5>
+          <p>Le profil calculé reflète-t-il notre patte, ou seulement les images que nous avons choisi de montrer ? Un modèle de 8 milliards de paramètres voit-il assez finement une trame ou un grain ? Et un outil codé avec une IA peut-il défendre une pratique sans IA ?</p>
+          <p class="retenu">Nous n'avons pas de réponse définitive : c'est ce que nous souhaitons discuter.</p>
+        </div></article>
+
       </div>
     </div></article>
 
