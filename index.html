@@ -2110,7 +2110,7 @@ function majProgression(){
     return;
   }
   const phase = !enCours ? "" : !L.tok ? " · lecture de l'image…" : ` · ${L.tok} tokens` + (L.premier && Date.now() - L.premier > 500 ? ` · ${Math.round(L.tok / ((Date.now() - L.premier) / 1000))}/s` : "");
-  $("#paTexte").textContent = `${L.faits + 1 > total ? total : L.faits + enCours} sur ${total} · ${L.courant || ""}${phase}${err}`;
+  $("#paTexte").textContent = `${L.faits + 1 > total ? total : L.faits + enCours}/${total} · ${L.courant || ""}${phase}${err}`;
   const vit = r.vitesse, lect = r.lecture || null, restantes = etat.file.length;
   if (vit && lect) {
     const courante = enCours ? (L.tok ? Math.max(0, attendu - L.tok) / vit * 1000 : Math.max(0, lect - (Date.now() - L.debutCourant)) + attendu / vit * 1000) : 0;
@@ -2291,7 +2291,7 @@ const pc = x => Math.round(x * 100) + " %";
 function calculerProfil(){
   const d = donneesProfil();
   const o = ["# Mon profil graphique (calculé à partir de mes fiches)", "", `${d.fiches.length} fiches : ` + d.compo.filter(c => c.n).map(c => `${c.n} ${NOMS_G[c.g]}`).join(", ") + ".", ""];
-  const manques = d.compo.filter(c => c.n < c.min).map(c => `${NOMS_G[c.g]} : ${c.n} sur ${c.min} minimum`);
+  const manques = d.compo.filter(c => c.n < c.min).map(c => `${NOMS_G[c.g]} : ${c.n}/${c.min} minimum`);
   if (manques.length) o.push("Il manque : " + manques.join(" ; ") + ".");
   if (d.sans) o.push(`${d.sans} fiches n'ont pas encore de « Pourquoi (mon avis) ».`);
   if (!d.fiable) o.push("Attention : moins de 3 références aimées, le profil ci-dessous n'est pas fiable.");
@@ -2323,7 +2323,7 @@ function dessinerProfil(){
     conseils.length ? el("ul", {class:"conseils"}, conseils.map(t => el("li", {text:t}))) : null,
     el("div", {class:"sous", style:"margin-top:56px"}, el("h3", {text:"Ce que vous aimez"}), el("p", {text:"La valeur la plus fréquente dans vos images « " + nomCat("aime") + " »."})),
     d.lignes.some(l => l.na) ? el("div", {class:"traits"}, d.lignes.map(l => { const [v, n] = l.aime[0] || ["—", 0];
-      return el("div", {class:"trait"}, el("span", {text:l.nom}), el("b", {text:v}), el("small", {text: l.na ? `${n} sur ${l.na}` : ""})); })) : vide("Les images doivent d'abord être décrites par l'IA."),
+      return el("div", {class:"trait"}, el("span", {text:l.nom}), el("b", {text:v}), el("small", {text: l.na ? `${n}/${l.na}` : ""})); })) : vide("Les images doivent d'abord être décrites par l'IA."),
     el("div", {class:"deux"},
       el("div", {class:"liste-simple"}, el("h3", {text:"Votre signature"}), d.sig.length ? el("ul", {}, d.sig.map(x => el("li", {}, x.v + " ", el("small", {text:"· " + x.nom})))) : vide("Pas encore assez d'images pour la dégager.")),
       el("div", {class:"liste-simple"}, el("h3", {text:"Ce que vous évitez"}), d.evi.length ? el("ul", {}, d.evi.map(x => el("li", {}, x.v + " ", el("small", {text:"· " + x.nom})))) : vide("Pas encore assez d'images rejetées."))),
@@ -2398,7 +2398,7 @@ function majMoi(){
   marquer($("#persoForm"), etat.projet.perso); marquer($("#adnForm"), etat.projet.adnChamps);
   const [r, t] = compteMoi();
   $("#moiJauge").style.width = Math.round(r / t * 100) + "%";
-  $("#moiEtat").textContent = `${r} sur ${t} réponses`;
+  $("#moiEtat").textContent = `${r}/${t} réponses`;
   $("#moiApercu").textContent = projetTexte() + "\n\n" + adnPropre();
 }
 function majRegard(){ marquer($("#regardForm"), etat.projet.perso); $("#profilTexte").textContent = calculerProfil(); }
@@ -2735,9 +2735,9 @@ function dessinerAccueil(){
   const L = limites(), nImg = p.fiches.length, minTot = Object.keys(CATS).reduce((s, c) => s + minCat(c, L), 0), [r, t] = compteMoi();
   const assez = Object.keys(CATS).every(c => p.fiches.filter(f => f.cat === c).length >= minCat(c, L));
   const etapes = [
-    ["Vos images", "Ce que vous **aimez**, ce que vous **rejetez**, ce qui vous **intrigue**, et vos **propres créations**.", `${nImg} image${nImg > 1 ? "s" : ""}${assez ? "" : ` · ${minTot} pour commencer`}`, assez, "images"],
-    ["Vos mots", "Vos **goûts** et votre **projet en cours**, écrits une fois et gardés.", `${r} sur ${t} réponses`, r === t, "moi"],
-    ["Vos choix", "Des **duels** entre deux images, pour apprendre à l'IA **ce qui compte** quand il faut trancher.", `${p.duels.length} duel${p.duels.length > 1 ? "s" : ""}`, p.duels.length >= 10, "duels"],
+    ["Vos images", "Ce que vous **aimez**, ce que vous **rejetez**, ce qui vous **intrigue**, et vos **propres créations**.", assez ? `${nImg} image${nImg > 1 ? "s" : ""}` : `${Math.min(nImg, minTot)}/${minTot} images`, assez, "images"],
+    ["Vos mots", "Vos **goûts** et votre **projet en cours**, écrits une fois et gardés.", `${r}/${t} réponses`, r === t, "moi"],
+    ["Vos choix", "Des **duels** entre deux images, pour apprendre à l'IA **ce qui compte** quand il faut trancher.", p.duels.length >= 10 ? `${p.duels.length} duels` : `${p.duels.length}/10 duels`, p.duels.length >= 10, "duels"],
     ["Votre séance", "Quatre assistants proposent, contredisent, critiquent et résument. **Vous décidez.**", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"]];
   $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s2, ok, id], k) => el("li", {}, el("button", {class:"ligne" + (ok ? " fait" : ""), onclick:() => aller(id)},
     el("span", {class:"num", "aria-hidden":"true", text:String(k + 1).padStart(2, "0")}), el("div", {}, el("h3", {text:h}), el("p", {text:d})),
@@ -2757,7 +2757,7 @@ function dessinerAccueil(){
 /* ===== Sauvegarde ===== */
 function dessinerContenu(){
   const p = etat.projet, nm = Object.values(p.fils).reduce((s, f) => s + f.length, 0), [r, t] = compteMoi();
-  const lignes = [["Images et fiches", String(p.fiches.length)], ["Réponses sur vous", `${r} sur ${t}`], ["Duels", String(p.duels.length)], ["Messages", String(nm)],
+  const lignes = [["Images et fiches", String(p.fiches.length)], ["Réponses sur vous", `${r}/${t}`], ["Duels", String(p.duels.length)], ["Messages", String(nm)],
     ["Dernier enregistrement", etat.sauve ? etat.sauve.toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"}) : etat.sauve === false ? "impossible : exportez" : "—"]];
   $("#contenu").replaceChildren(...lignes.map(([a, b]) => el("li", {}, el("span", {text:a}), el("span", {text:b}))));
 }
@@ -2917,7 +2917,7 @@ function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
-  const PHRASES = ["Des pages blanches à longueur de journée ?", "La peur de perdre votre patte ?", `Voici ${nom}.`, "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
+  const PHRASES = ["Des pages blanches à longueur de journée ?", "La peur de perdre votre patte ?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
   const scenes = PHRASES.map((t, s) => {
     const lettres = [];
     const p = el("p", {class:"intro-phrase"}, t.split(" ").flatMap((m, k, tout) => {
