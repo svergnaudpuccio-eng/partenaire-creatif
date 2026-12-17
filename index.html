@@ -1413,6 +1413,9 @@ body.mise-active .barre{z-index:61}
 .etape-tuto .tableau-d{margin:12px 0}
 .etape-tuto pre.arbo{margin:12px 0}
 .etape-tuto p + p{margin-top:10px !important}
+
+/* L'état de l'IA est une simple information : la configuration s'ouvre avec le bouton puce */
+#btnEtat{cursor:default}
 </style>
 </head>
 <body>
@@ -1449,7 +1452,7 @@ body.mise-active .barre{z-index:61}
     <button role="tab" data-onglet="demarche" aria-selected="false" aria-label="Documentation"><span class="o-long">Documentation</span><span class="o-court" aria-hidden="true">Doc</span></button>
   </nav>
   <div class="droite">
-    <button class="etat" id="btnEtat" title="Configuration de l'IA"><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></button>
+    <span class="etat" id="btnEtat" role="status"><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></span>
     <button class="theme" id="btnConfig" type="button" aria-label="Configuration de l'outil" title="Configuration de l'outil"><svg class="puce" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg><span class="puce-etat" id="puceEtat" aria-hidden="true"></span></button>
     <button class="theme" id="btnReglages" aria-label="Réglages et sauvegarde" title="Réglages et sauvegarde"><svg class="engrenage" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="theme" id="btnTheme" aria-label="Passer en mode sombre" title="Mode clair / sombre">
@@ -3290,7 +3293,7 @@ function blocProbleme(P, brut, actions){
 function ouvrirAide(P, brut){
   $("#aideCorps").replaceChildren(el("h3", {id:"aideTitre", text:P.titre}), el("p", {text:P.texte || ""}), el("ol", {}, (P.etapes || []).map(x => el("li", {text:x}))),
     brut ? el("details", {}, el("summary", {text:"Détail technique"}), el("pre", {text:brut})) : null,
-    el("div", {class:"rangee"}, el("button", {class:"btn plein", text:"Vérifier à nouveau", onclick:() => { $("#aide").close(); tester(); }}), el("button", {class:"btn", text:"Ouvrir la configuration", onclick:() => { $("#aide").close(); $("#btnEtat").click(); }})));
+    el("div", {class:"rangee"}, el("button", {class:"btn plein", text:"Vérifier à nouveau", onclick:() => { $("#aide").close(); tester(); }}), el("button", {class:"btn", text:"Ouvrir la configuration", onclick:() => { $("#aide").close(); ouvrirConfig("#cfg3"); }})));
   $("#aide").showModal();
 }
 async function sonderReseau(){
@@ -3482,7 +3485,7 @@ function dessinerFamilles(){
   const n = etat.projet.fiches.filter(f => f.cat === etat.cat).length, mi = minCat(etat.cat, L);
   riche($("#familleAide"), CATS[etat.cat].aide + (n < mi ? (mi >= L.max ? ` **${mi} images** : le nombre que votre niveau permet de lire.` : ` **Au moins ${mi}**, ${L.max} au plus.`) : n > L.max ? ` Seules **${L.max}** seront lues par l'IA (celles avec un « pourquoi » d'abord).` : ""));
   dessinerAvertissements("#avertImages", a => /Trop d'images|Mémoire trop juste|ne lit pas/.test(a.titre));
-  $("#limiteTexte").replaceChildren(`${L.max} images maximum par famille · niveau ${L.n.nom} · mémoire ${nf(L.ctx)} tokens · analyse ${profilAnalyse().deuxTemps ? "en deux temps" : "directe"}, image ${profilAnalyse().cote} px · `, el("button", {text:"adapter", onclick:() => $("#btnEtat").click()}));
+  $("#limiteTexte").replaceChildren(`${L.max} images maximum par famille · niveau ${L.n.nom} · mémoire ${nf(L.ctx)} tokens · analyse ${profilAnalyse().deuxTemps ? "en deux temps" : "directe"}, image ${profilAnalyse().cote} px · `, el("button", {text:"adapter", onclick:() => ouvrirConfig("#cfg4")}));
 }
 function dessinerImages(){
   if ($("#images").hidden && !$("#accueil").hidden) { dessinerAccueil(); return; }
@@ -4514,7 +4517,6 @@ $("#url").addEventListener("input", () => { clearTimeout(minuterieUrl); minuteri
 $("#url").addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(minuterieUrl); tester(); } });
 $("#config").addEventListener("click", e => { if (e.target.closest("summary")) etat.configTouchee = true; });
 $("#aideFermer").addEventListener("click", () => $("#aide").close());
-$("#btnEtat").addEventListener("click", () => ouvrirConfig("#cfg3"));
 $("#m_carte").addEventListener("change", e => {
   const r = etat.projet.reglages, v = e.target.value, k = CARTES.find(c => c[0] === v);
   r.materiel = {carte:v, vram:k ? k[1] : (r.materiel?.vram || ""), ram:r.materiel?.ram || (etat.detecte?.ram >= 8 ? 16 : 16)};
