@@ -2274,7 +2274,7 @@ const COEUR = "M12 20.3C6.6 16.6 3.6 13.6 3.6 9.7 3.6 7.1 5.6 5.1 8.1 5.1c1.6 0 
 const ICONES_CAT = {
   aime:`<path d="${COEUR}" fill="currentColor"/>`,
   pasaime:`<path d="${COEUR}" fill="currentColor"/><path d="M12.6 6.4 10.7 10.3l2.6 2.4-2.2 3.4 1 4.6" fill="none" stroke="var(--ico-fond, #fff)" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt"/>`,
-  horschamp:`<ellipse cx="12" cy="12" rx="11.2" ry="7.6" transform="rotate(-22 12 12)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0.01 2.45"/><path d="${COEUR}" transform="translate(12 12.2) scale(.56) translate(-12 -12.7)" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`,
+  horschamp:`<circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0.01 2.6"/><path d="${COEUR}" transform="translate(12 12.3) scale(.6) translate(-12 -12.7)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>`,
   mestravaux:`<path d="M3.4 10V8.9a3.6 3.6 0 0 1 3.6-3.6h10a3.6 3.6 0 0 1 3.6 3.6V10z" fill="currentColor"/><rect x="3.4" y="11.6" width="17.2" height="8" rx="1.6" fill="currentColor"/><rect x="10.2" y="8.6" width="3.6" height="4.6" rx="1" fill="var(--ico-fond, #fff)"/><rect x="11.35" y="9.8" width="1.3" height="2.2" rx=".5" fill="currentColor"/>`
 };
 function iconeCat(c){ const sp = el("span", {class:"ico-cat", "aria-hidden":"true"}); sp.innerHTML = `<svg viewBox="0 0 24 24">${ICONES_CAT[c] || ""}</svg>`; return sp; }
