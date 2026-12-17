@@ -1120,8 +1120,6 @@ body:has(#accueil:not([hidden])) .pied{display:none}
 #btnReglages.actif{background:var(--ink);color:var(--bg)}
 
 /* Tuto : une colonne, des étapes simples */
-#tuto .doc{display:block}
-#tuto .doc-sommaire{display:none}
 #tuto .doc-corps{max-width:760px}
 #tuto .doc-tete h2{font-size:clamp(34px,4vw,52px)}
 #tuto .doc-tete a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -1369,6 +1367,28 @@ details[open] > summary::after{transform:rotate(180deg)}
 .formule{font-size:17px;padding:14px 18px;background:var(--surface);border-radius:6px;margin:12px 0}
 
 .credits dd a,.pied a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* ===== Tuto et Documentation : la même colonne à gauche que Mon univers et la Séance ===== */
+@media (min-width:900px){
+  #tuto:not([hidden]),#demarche:not([hidden]){display:grid;grid-template-columns:236px minmax(0,1fr);gap:0 36px;align-items:start}
+  :is(#tuto,#demarche) .doc{display:contents}
+  :is(#tuto,#demarche) .doc-tete{grid-column:2;grid-row:1;min-width:0}
+  :is(#tuto,#demarche) .doc-corps{grid-column:2;grid-row:2;min-width:0}
+  :is(#tuto,#demarche) .doc-sommaire{grid-column:1;grid-row:1 / span 2;position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px;margin:6px 0 0;padding:0 18px 0 0;border-right:1px solid var(--line);min-height:calc(100vh - 120px)}
+}
+:is(#tuto,#demarche) .doc-sommaire-titre{font-size:13px !important;font-weight:400 !important;color:var(--muted) !important;padding:0 12px 10px;margin:0 !important;letter-spacing:.01em}
+:is(#tuto,#demarche) .doc-sommaire a{display:block !important;padding:10px 12px !important;border-radius:10px;color:var(--muted);font-weight:400 !important;text-decoration:none;transition:background-color .2s,color .2s}
+:is(#tuto,#demarche) .doc-sommaire a::before{content:none !important}
+:is(#tuto,#demarche) .doc-sommaire a:hover{background:var(--surface);color:var(--ink)}
+:is(#tuto,#demarche) .doc-sommaire a.actif{background:var(--surface);color:var(--ink)}
+:is(#tuto,#demarche) .doc-sommaire a b{display:block;font-size:15px;font-weight:500;color:inherit}
+:is(#tuto,#demarche) .doc-sommaire .p-role{display:block;font-size:12.5px;margin-top:1px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){
+  :is(#tuto,#demarche) .doc-sommaire{position:static;display:grid !important;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 8px}
+  :is(#tuto,#demarche) .doc-sommaire-titre{grid-column:1/-1}
+  :is(#tuto,#demarche) .doc-sommaire a{padding:8px 10px !important}
+  :is(#tuto,#demarche) .doc-sommaire .p-role{display:none}
+}
 </style>
 </head>
 <body>
@@ -1615,11 +1635,11 @@ details[open] > summary::after{transform:rotate(180deg)}
 
 <!-- TUTO -->
 <section id="tuto" hidden>
-  <header class="doc-tete"><h2>Tuto</h2><p>1. <a href="#t-prise" data-ancre>Prise en main du site</a>, en huit étapes · 2. <a href="#d-local" data-ancre>Tout faire en local</a> : installer et régler LM Studio.</p></header>
+  <header class="doc-tete"><h2>Tuto</h2><p>Comment utiliser le site, puis comment tout installer sur votre ordinateur.</p></header>
   <div class="doc">
-    <nav class="doc-sommaire" aria-label="Sommaire du tutoriel"><p class="doc-sommaire-titre">Sommaire</p>
-      <a href="#t-prise">Prise en main du site</a>
-      <a href="#d-local">Tout faire en local</a>
+    <nav class="doc-sommaire" aria-label="Sommaire du tutoriel"><p class="doc-sommaire-titre">Tuto</p>
+      <a href="#t-prise"><b>Prise en main du site</b><span class="p-role">De la configuration au bilan</span></a>
+      <a href="#d-local"><b>Tout faire en local</b><span class="p-role">Installer et régler LM Studio</span></a>
     </nav>
     <div class="doc-corps">
     <article class="doc-partie" id="t-prise"><div>
@@ -1783,17 +1803,17 @@ details[open] > summary::after{transform:rotate(180deg)}
 
 <!-- DÉMARCHE -->
 <section id="demarche" hidden>
-  <header class="doc-tete"><p class="doc-sur">Documentation · Workshop « Designers du nouveau monde industriel » · Université Bordeaux Montaigne · décembre 2026</p><h2>Partenaire Créatif : documentation et recherche</h2><p>Comment comprendre, reproduire et adapter notre outil, entièrement en local. Charlotte, Stan et Elisa.</p><p class="doc-acces"><a class="btn plein" href="partenaire-creatif.zip" download>Télécharger le projet (.zip)</a><a class="btn" href="#d-fichiers" data-ancre>Tous les fichiers</a><button class="btn" type="button" data-aller="tuto">Le tutoriel</button></p></header>
+  <header class="doc-tete"><p class="doc-sur">Workshop « Designers du nouveau monde industriel », Université Bordeaux Montaigne, décembre 2026</p><h2>Partenaire Créatif : documentation et recherche</h2><p>Comment comprendre, reproduire et adapter notre outil, entièrement en local. Charlotte, Stan et Elisa.</p><p class="doc-acces"><a class="btn plein" href="partenaire-creatif.zip" download>Télécharger le projet (.zip)</a><a class="btn" href="#d-fichiers" data-ancre>Tous les fichiers</a><button class="btn" type="button" data-aller="tuto">Le tutoriel</button></p></header>
   <div class="doc">
-    <nav class="doc-sommaire" aria-label="Sommaire"><p class="doc-sommaire-titre">Sommaire</p>
-      <a href="#d-intention"><i>01</i>Situation et intention</a>
-      <a href="#d-comptage"><i>02</i>Le profil : compter, pas deviner</a>
-      <a href="#d-tuto"><i>03</i>Tutoriel</a>
-      <a href="#d-fichiers"><i>03</i>Fichiers à télécharger</a>
-      <a href="#d-services"><i>04</i>Services et choix</a>
-      <a href="#d-carnet"><i>05</i>Carnet de recherche</a>
-      <a href="#d-critique"><i>06</i>Analyse critique</a>
-      <a href="#d-equipe"><i>07</i>Équipe et licences</a>
+    <nav class="doc-sommaire" aria-label="Sommaire"><p class="doc-sommaire-titre">Documentation</p>
+      <a href="#d-intention"><b>Situation et intention</b><span class="p-role">Pourquoi cet outil</span></a>
+      <a href="#d-comptage"><b>Le profil</b><span class="p-role">Compter plutôt que deviner</span></a>
+      <a href="#d-tuto"><b>Tutoriel</b><span class="p-role">Où trouver le pas-à-pas</span></a>
+      <a href="#d-fichiers"><b>Fichiers</b><span class="p-role">Site, consignes et prompts</span></a>
+      <a href="#d-services"><b>Services</b><span class="p-role">Ce qu'on a utilisé, et pourquoi</span></a>
+      <a href="#d-carnet"><b>Carnet de recherche</b><span class="p-role">Vingt étapes, dans l'ordre</span></a>
+      <a href="#d-critique"><b>Analyse critique</b><span class="p-role">Ce qu'on a délégué, ou non</span></a>
+      <a href="#d-equipe"><b>Équipe et licences</b><span class="p-role">Qui a fait quoi</span></a>
     </nav>
     <div class="doc-corps">
 
@@ -1931,7 +1951,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 03</span> Ollama et AnythingLLM, sur Mac</h5>
-          <p class="meta">Ollama · AnythingLLM · Mac</p>
+          <p class="meta">Ollama, AnythingLLM, Mac</p>
           <p>Premier essai : un modèle local avec Ollama, et AnythingLLM pour lui donner nos documents. L'installation se fait, la conversation fonctionne.</p>
           <p class="a-completer">À compléter : ce qui a bloqué sur Mac (vitesse, mémoire, images ?).</p>
           <p class="retenu"><b>Décision :</b> Nous cherchons une autre machine et un autre logiciel.</p>
@@ -1948,14 +1968,14 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 05</span> Claude, assistant de conception</h5>
-          <p class="meta">Claude (Anthropic) · en ligne · aucune image ni donnée personnelle envoyée</p>
+          <p class="meta">Claude (Anthropic), en ligne, aucune image ni donnée personnelle envoyée</p>
           <p>Nous avons utilisé Claude pour comprendre les outils, écrire les tutoriels, puis coder le site. Deux limites sont vite apparues : le quota de messages, qui coupe le travail au milieu, et le fait de dépendre d'un service en ligne pour un outil qui veut justement s'en passer.</p>
           <p class="retenu"><b>Décision :</b> Claude sert à <b>fabriquer l'outil</b> (axe 1), jamais à traiter nos images ou nos goûts. L'outil, lui, tourne sans lui.</p>
         </div></article>
 
         <article class="essai"><div>
           <h5><span class="n">Étape 06</span> LM Studio, sur un PC avec carte graphique</h5>
-          <p class="meta">LM Studio · Windows · NVIDIA RTX 4070 Super, 12 Go</p>
+          <p class="meta">LM Studio, Windows, NVIDIA RTX 4070 Super, 12 Go</p>
           <p>Nous passons sur un PC Windows équipé d'une carte graphique de 12 Go, avec LM Studio : gratuit, une interface claire, un réglage du contexte, et surtout un serveur local auquel d'autres programmes peuvent parler.</p>
           <p class="retenu"><b>Décision :</b> LM Studio devient notre base de travail.</p>
           <figure class="capture" data-src="captures/carnet-02-lmstudio.png"><figcaption>LM Studio sur le PC.</figcaption></figure>
@@ -1963,7 +1983,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 07</span> Trouver un modèle qui voit les images</h5>
-          <p class="meta">Qwen3-VL-8B-Instruct · quantification Q4_K_M · environ 5 Go</p>
+          <p class="meta">Qwen3-VL-8B-Instruct, quantification Q4_K_M, environ 5 Go</p>
           <p>Un modèle de texte seul ne peut pas décrire une affiche : il faut un modèle « vision ». Il doit aussi tenir dans 12 Go avec assez de place pour la conversation. Qwen3-VL-8B, compressé en Q4_K_M, coche les deux cases.</p>
           <p class="retenu"><b>Décision :</b> Un modèle ouvert (licence Apache 2.0), qui voit, et qui tourne chez nous.</p>
           <figure class="capture" data-src="captures/carnet-03-modele.png"><figcaption>Le modèle choisi dans LM Studio.</figcaption></figure>
@@ -1973,7 +1993,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 08</span> Quatre conversations, quatre rôles</h5>
-          <p class="meta">LM Studio · 4 discussions · Cartographe, Éclaireur, Critique, Contradicteur</p>
+          <p class="meta">LM Studio, 4 discussions, Cartographe, Éclaireur, Critique, Contradicteur</p>
           <p>Un seul assistant qui fait tout donne des réponses molles et complaisantes. Nous avons ouvert quatre conversations dans LM Studio, chacune avec sa consigne : faire le point, proposer des pistes, critiquer un essai, contredire une décision.</p>
           <p>L'Éclaireur est ensuite devenu l'<b>Archiviste</b> : son vrai travail est de fouiller nos références, pas d'aller ailleurs.</p>
           <p class="retenu"><b>Décision :</b> Un assistant, un rôle, une température : 0,2 pour faire le point, 0,7 pour contredire.</p>
@@ -1982,7 +2002,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 09</span> Les premières réponses de l'Archiviste</h5>
-          <p class="meta">Qwen3-VL-8B · température 0,6</p>
+          <p class="meta">Qwen3-VL-8B, température 0,6</p>
           <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté au « hors champ »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
           <p class="retenu"><b>Décision :</b> Les pistes deviennent vérifiables : on sait d'où elles viennent.</p>
           <figure class="capture" data-src="captures/carnet-05-archiviste-avant.png"><figcaption>Une réponse avant la réécriture.</figcaption></figure>
@@ -1991,7 +2011,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 10</span> Décrire une image sans l'admirer</h5>
-          <p class="meta">consigne d'analyse · température 0,1 · réponse en JSON</p>
+          <p class="meta">consigne d'analyse, température 0,1, réponse en JSON</p>
           <p>Laissé libre, le modèle décrit une image avec des adjectifs flatteurs. Nous avons construit une <b>fiche</b> : huit caractéristiques à choix fermés (grille, densité, typographie, graisse, couleur, matière, tension…), la part de vide, le point focal, trois phrases factuelles. Nous avons ajouté l'axe « <b>Tension visuelle</b> », qui manquait pour parler de composition.</p>
           <p class="retenu"><b>Décision :</b> Une fiche qu'on peut <b>vérifier et corriger</b>, et comparer d'une image à l'autre.</p>
           <p>Pour gagner en précision, nous avons ensuite ajouté une <b>définition de chaque valeur</b> (ce que « modulaire » ou « saturée » veut dire), et une <b>lecture en deux temps</b> quand la machine le permet : le modèle observe d'abord l'image zone par zone, puis remplit la fiche en s'appuyant sur ses observations. La taille de l'image envoyée s'adapte à la mémoire de la carte graphique.</p>
@@ -2007,7 +2027,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 12</span> « HTTP 400 »</h5>
-          <p class="meta">serveur LM Studio · format de réponse JSON imposé</p>
+          <p class="meta">serveur LM Studio, format de réponse JSON imposé</p>
           <p>Les premières analyses par le serveur échouaient avec une erreur 400 : le serveur refusait la forme de notre demande, en particulier le format de réponse strict (JSON) que nous imposions.</p>
           <p class="retenu"><b>Décision :</b> Un format de secours : si le format strict est refusé, on redemande en texte simple, puis on lit le JSON.</p>
           <figure class="capture" data-src="captures/carnet-07-erreur-400.png"><figcaption>L'erreur 400.</figcaption></figure>
@@ -2015,7 +2035,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 13</span> « Channel Error »</h5>
-          <p class="meta">grandes images · contexte trop long</p>
+          <p class="meta">grandes images, contexte trop long</p>
           <p>Deuxième mur : une « Channel Error » sans explication. Nous avons compris qu'elle venait de la mémoire : des images envoyées en pleine taille et un contexte trop long pour la carte.</p>
           <p class="retenu"><b>Décision :</b> Les images sont réduites avant l'envoi, et les erreurs sont traduites en français avec la marche à suivre. Puis enfin : « c'est bon, ça marche ».</p>
           <figure class="capture" data-src="captures/carnet-08-channel-error.png"><figcaption>La « Channel Error » dans LM Studio.</figcaption></figure>
@@ -2029,7 +2049,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
         <article class="essai"><div>
           <h5><span class="n">Étape 15</span> Du tutoriel à l'outil</h5>
-          <p class="meta">une page HTML · stockage dans le navigateur · GitHub Pages</p>
+          <p class="meta">une page HTML, stockage dans le navigateur, GitHub Pages</p>
           <p>À la main, la méthode demande de copier-coller fiches et consignes d'une conversation à l'autre : long, et source d'erreurs. Nous avons d'abord écrit un tutoriel très détaillé, puis décidé d'en faire un site d'une seule page qui parle directement à LM Studio et garde tout dans le navigateur.</p>
           <p class="retenu"><b>Décision :</b> La méthode reste reproductible avec les consignes fournies (fichiers 00 à 07) ; le site la rend simplement plus rapide.</p>
         </div></article>
