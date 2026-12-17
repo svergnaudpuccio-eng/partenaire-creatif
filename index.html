@@ -1409,6 +1409,10 @@ body.mise-active .barre{z-index:61}
 .mr-fermer{position:fixed;top:84px;right:max(20px,calc((100vw - 880px) / 2 - 64px));z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background-color .2s,color .2s}
 .mr-fermer:hover{background:var(--ink);color:var(--bg)}
 @media (max-width:640px){.mr-fermer{top:120px;right:16px}.droite .etat{display:none}}
+
+.etape-tuto .tableau-d{margin:12px 0}
+.etape-tuto pre.arbo{margin:12px 0}
+.etape-tuto p + p{margin-top:10px !important}
 </style>
 </head>
 <body>
@@ -1678,146 +1682,111 @@ body.mise-active .barre{z-index:61}
 
     <article class="doc-partie" id="d-local"><div>
       <h3><span class="n">2.</span> Tout faire en local : installer et régler LM Studio</h3>
-      <p>Ce tutoriel permet de reproduire l'outil <b>entièrement sur votre ordinateur</b> : LM Studio fait tourner le modèle, le site s'ouvre depuis un fichier, et aucune image ni aucun texte ne sort de la machine. Comptez environ <b>30 minutes</b> la première fois, dont le téléchargement du modèle.</p>
+      <div class="etape-tuto"><h4><span>Avant de commencer</span> Ce qu'on va faire</h4><p>Reproduire l'outil <b>entièrement sur votre ordinateur</b> : LM Studio fait tourner le modèle, le site s'ouvre depuis un fichier, et aucune image ni aucun texte ne sort de la machine. Comptez environ <b>30 minutes</b> la première fois, dont le téléchargement du modèle.</p></div>
 
-      <h4 class="sous-titre">2.1 Le matériel</h4>
-      <div class="tableau-d"><table>
-        <thead><tr><th>Élément</th><th>Minimum</th><th>Conseillé (notre configuration)</th></tr></thead>
-        <tbody>
-          <tr><td>Carte graphique</td><td>6 à 8 Go de mémoire vidéo</td><td>NVIDIA RTX 4070 Super, 12 Go</td></tr>
-          <tr><td>Mémoire vive</td><td>16 Go</td><td>32 Go</td></tr>
-          <tr><td>Espace disque libre</td><td>10 Go</td><td>20 Go (pour essayer plusieurs versions du modèle)</td></tr>
-          <tr><td>Système</td><td colspan="2">Windows 10 ou 11, macOS sur puce Apple (M1 et suivantes), ou Linux</td></tr>
-          <tr><td>Navigateur</td><td colspan="2">Chrome, Edge ou Firefox, à jour. Safari marche avec le fichier <code>index.html</code>, pas avec le site en ligne.</td></tr>
-        </tbody>
-      </table></div>
-      <p>Sans carte graphique, tout fonctionne, mais sur le processeur : comptez une à plusieurs minutes par image.</p>
+      <div class="etape-tuto"><h4><span>Étape 1</span> Vérifier son matériel</h4>
+        <div class="tableau-d"><table>
+          <thead><tr><th>Élément</th><th>Minimum</th><th>Conseillé (notre configuration)</th></tr></thead>
+          <tbody>
+            <tr><td>Carte graphique</td><td>6 à 8 Go de mémoire vidéo</td><td>NVIDIA RTX 4070 Super, 12 Go</td></tr>
+            <tr><td>Mémoire vive</td><td>16 Go</td><td>32 Go</td></tr>
+            <tr><td>Espace disque libre</td><td>10 Go</td><td>20 Go, pour essayer plusieurs versions du modèle</td></tr>
+            <tr><td>Système</td><td colspan="2">Windows 10 ou 11, macOS sur puce Apple (M1 et suivantes), ou Linux</td></tr>
+            <tr><td>Navigateur</td><td colspan="2">Chrome, Edge ou Firefox, à jour. Safari marche avec le fichier <code>index.html</code>, pas avec le site en ligne.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Sans carte graphique, tout fonctionne sur le processeur, mais comptez une à plusieurs minutes par image.</p></div>
 
-      <h4 class="sous-titre">2.2 Récupérer le projet et ranger ses dossiers</h4>
-      <ol class="pas">
-        <li>Téléchargez <a href="partenaire-creatif.zip" download>partenaire-creatif.zip</a>.</li>
-        <li>Décompressez-le dans <b>Documents</b> (Windows : clic droit → « Extraire tout… » ; Mac : double-clic).</li>
-        <li>Vous obtenez ce dossier, déjà rangé. Chaque sous-dossier contient un <code>LISEZMOI.txt</code> qui dit quoi y mettre :
+      <div class="etape-tuto"><h4><span>Étape 2</span> Récupérer le projet et ranger ses dossiers</h4>
+        <p>Téléchargez <a href="partenaire-creatif.zip" download>partenaire-creatif.zip</a> et décompressez-le dans <b>Documents</b> (sur Windows : clic droit, « Extraire tout » ; sur Mac : double-clic). Le dossier est déjà rangé, et chaque sous-dossier contient un <code>LISEZMOI.txt</code> qui dit quoi y mettre :</p>
 <pre class="arbo">Documents/
-└── partenaire-creatif/
-    ├── index.html            ← le site : double-cliquez pour l'ouvrir
-    ├── README.md
-    ├── LICENSE
-    ├── fichiers/             ← consignes et modèles (00 à 08)
-    ├── mes-images/
-    │   ├── 1-j-aime/         ← 8 à 20 images
-    │   ├── 2-je-n-aime-pas/  ← 4 à 20 images
-    │   ├── 3-hors-champ/     ← 4 à 20 images
-    │   └── 4-mes-creations/  ← 3 à 20 images
-    ├── mes-fiches/           ← si vous notez vos fiches à part
-    ├── seances/              ← une séance par dossier (ex. 2026-12-17-basilic/)
-    └── exports/              ← vos sauvegardes du site (.json)</pre></li>
-        <li><b>Nommez vos fichiers sans espaces ni accents</b> : <code>trame-noire.jpg</code>, pas <code>Trame noire (1).jpg</code>. Formats acceptés : JPG, PNG, WebP, GIF, AVIF, BMP, SVG. Les HEIC (iPhone) et TIFF doivent être convertis en JPG.</li>
-      </ol>
+  partenaire-creatif/
+    index.html            le site : double-cliquez pour l'ouvrir
+    README.md
+    LICENSE
+    fichiers/             consignes et modèles (00 à 08)
+    captures/             les vidéos du tutoriel
+    mes-images/
+      1-j-aime/           8 à 20 images
+      2-je-n-aime-pas/    4 à 20 images
+      3-hors-champ/       4 à 20 images
+      4-mes-creations/    3 à 20 images
+    mes-fiches/           si vous notez vos fiches à part
+    seances/              une séance par dossier (ex. 2026-12-17-basilic)
+    exports/              vos sauvegardes du site (.json)</pre>
+        <p>Nommez vos fichiers <b>sans espaces ni accents</b> : <code>trame-noire.jpg</code>, pas <code>Trame noire (1).jpg</code>. Formats acceptés : JPG, PNG, WebP, GIF, AVIF, BMP, SVG. Les HEIC (iPhone) et les TIFF sont à convertir en JPG.</p></div>
 
-      <h4 class="sous-titre">2.3 Installer LM Studio</h4>
-      <ol class="pas">
-        <li>Téléchargez LM Studio sur <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a> (gratuit) et installez-le.</li>
-        <li>Au premier lancement, passez l'écran d'accueil sans télécharger le modèle proposé.</li>
-        <li>En bas de la fenêtre, passez en mode <b>Power User</b> ou <b>Developer</b> : c'est ce qui affiche l'onglet <b>Developer</b> (le serveur) et tous les réglages de chargement.</li>
-      </ol>
-      <figure class="capture" data-src="captures/pas-01-lmstudio.mp4"><figcaption>LM Studio installé, en mode Power User.</figcaption></figure>
+      <div class="etape-tuto"><h4><span>Étape 3</span> Installer LM Studio</h4>
+        <p>Téléchargez LM Studio sur <a href="https://lmstudio.ai" target="_blank" rel="noopener">lmstudio.ai</a> (gratuit) et installez-le. Au premier lancement, passez l'écran d'accueil sans télécharger le modèle proposé. En bas de la fenêtre, passez en mode <b>Power User</b> ou <b>Developer</b> : c'est ce qui affiche l'onglet Developer (le serveur) et tous les réglages de chargement.</p>
+        <figure class="capture" data-src="captures/pas-01-lmstudio.mp4"><figcaption>Installer LM Studio et passer en mode Power User.</figcaption></figure></div>
 
-      <h4 class="sous-titre">2.4 Télécharger le bon modèle</h4>
-      <ol class="pas">
-        <li>Ouvrez l'onglet de recherche (la loupe) et tapez <code>Qwen3-VL-8B-Instruct</code>.</li>
-        <li>Choisissez la version selon votre carte :
-          <div class="tableau-d"><table>
-            <thead><tr><th>Mémoire vidéo</th><th>Modèle</th><th>Version (quantification)</th><th>Taille</th></tr></thead>
-            <tbody>
-              <tr><td>12 Go ou plus</td><td>Qwen3-VL-8B-Instruct</td><td><b>Q6_K</b> (plus précis) ou <b>Q4_K_M</b> (plus rapide)</td><td>≈ 7 Go / ≈ 5 Go</td></tr>
-              <tr><td>8 Go</td><td>Qwen3-VL-8B-Instruct</td><td><b>Q4_K_M</b></td><td>≈ 5 Go</td></tr>
-              <tr><td>6 Go ou moins, ou sans carte</td><td>Qwen3-VL-4B-Instruct</td><td><b>Q4_K_M</b></td><td>≈ 3 Go</td></tr>
-            </tbody>
-          </table></div></li>
-        <li>Vérifiez que le modèle porte la mention <b>Vision</b> (une petite icône d'œil) : sans elle, il ne peut pas lire les images. LM Studio télécharge avec lui le petit fichier qui lui permet de voir.</li>
-        <li>Les modèles se rangent seuls dans <code>.lmstudio/models</code>, dans votre dossier utilisateur (ex. <code>C:\Users\votre-nom\.lmstudio\models\</code>). Ne les déplacez pas à la main.</li>
-      </ol>
-      <figure class="capture" data-src="captures/pas-02-modele.mp4"><figcaption>Le modèle et ses versions dans la recherche de LM Studio.</figcaption></figure>
+      <div class="etape-tuto"><h4><span>Étape 4</span> Télécharger le bon modèle</h4>
+        <p>Ouvrez l'onglet de recherche (la loupe) et tapez <code>Qwen3-VL-8B-Instruct</code>. Choisissez la version selon votre carte :</p>
+        <div class="tableau-d"><table>
+          <thead><tr><th>Mémoire vidéo</th><th>Modèle</th><th>Version</th><th>Taille</th></tr></thead>
+          <tbody>
+            <tr><td>12 Go ou plus</td><td>Qwen3-VL-8B-Instruct</td><td><b>Q6_K</b> (plus précis) ou <b>Q4_K_M</b> (plus rapide)</td><td>7 Go ou 5 Go environ</td></tr>
+            <tr><td>8 Go</td><td>Qwen3-VL-8B-Instruct</td><td><b>Q4_K_M</b></td><td>5 Go environ</td></tr>
+            <tr><td>6 Go ou moins, ou sans carte</td><td>Qwen3-VL-4B-Instruct</td><td><b>Q4_K_M</b></td><td>3 Go environ</td></tr>
+          </tbody>
+        </table></div>
+        <p>Vérifiez que le modèle porte la mention <b>Vision</b> (une petite icône d'œil) : sans elle, il ne lit pas les images. Les modèles se rangent seuls dans <code>.lmstudio/models</code>, dans votre dossier utilisateur : ne les déplacez pas à la main.</p>
+        <figure class="capture" data-src="captures/pas-02-modele.mp4"><figcaption>Trouver le modèle et choisir sa version.</figcaption></figure></div>
 
-      <h4 class="sous-titre">2.5 Charger le modèle avec les bons réglages</h4>
-      <p>En haut de LM Studio, cliquez sur « Select a model to load », choisissez le modèle et ouvrez ses réglages avant de valider :</p>
-      <div class="tableau-d"><table>
-        <thead><tr><th>Réglage</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
-        <tbody>
-          <tr><td><b>Context Length</b></td><td>16 384 (12 Go) · 8 192 à 12 288 (8 Go) · 8 192 (petite carte)</td><td>La mémoire de travail du modèle. Trop haut, elle déborde de la carte et tout devient très lent.</td></tr>
-          <tr><td><b>GPU Offload</b></td><td>au maximum (36 / 36 pour le 8B)</td><td>Tout le modèle sur la carte graphique.</td></tr>
-          <tr><td><b>Flash Attention</b></td><td>activé, si l'option existe</td><td>Réduit la mémoire utilisée par le contexte.</td></tr>
-          <tr><td><b>Keep Model in Memory</b></td><td>activé</td><td>Évite de recharger le modèle entre deux demandes.</td></tr>
-          <tr><td><b>Remember settings</b></td><td>coché</td><td>Garde ces réglages pour les prochaines fois.</td></tr>
-        </tbody>
-      </table></div>
-      <p><b>Vérifier :</b> pendant une réponse, ouvrez le Gestionnaire des tâches (Ctrl + Maj + Échap) → Performances → GPU. La mémoire GPU dédiée doit rester sous le maximum de la carte, et la mémoire GPU partagée proche de zéro. Sinon, baissez le Context Length.</p>
-      <figure class="capture" data-src="captures/pas-03-chargement.mp4"><figcaption>Les réglages de chargement.</figcaption></figure>
+      <div class="etape-tuto"><h4><span>Étape 5</span> Charger le modèle avec les bons réglages</h4>
+        <p>En haut de LM Studio, cliquez sur « Select a model to load », choisissez le modèle et ouvrez ses réglages avant de valider :</p>
+        <div class="tableau-d"><table>
+          <thead><tr><th>Réglage</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
+          <tbody>
+            <tr><td><b>Context Length</b></td><td>16 384 avec 12 Go, 8 192 à 12 288 avec 8 Go, 8 192 sur une petite carte</td><td>La mémoire de travail du modèle. Trop haut, elle déborde de la carte et tout devient très lent.</td></tr>
+            <tr><td><b>GPU Offload</b></td><td>au maximum (36 sur 36 pour le 8B)</td><td>Tout le modèle sur la carte graphique.</td></tr>
+            <tr><td><b>Flash Attention</b></td><td>activé, si l'option existe</td><td>Réduit la mémoire utilisée par le contexte.</td></tr>
+            <tr><td><b>Keep Model in Memory</b></td><td>activé</td><td>Évite de recharger le modèle entre deux demandes.</td></tr>
+            <tr><td><b>Remember settings</b></td><td>coché</td><td>Garde ces réglages pour les prochaines fois.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Pour vérifier, ouvrez le Gestionnaire des tâches (Ctrl + Maj + Échap), onglet Performances, GPU, pendant une réponse. La mémoire dédiée doit rester sous le maximum de la carte, et la mémoire partagée proche de zéro. Sinon, baissez le Context Length.</p>
+        <figure class="capture" data-src="captures/pas-03-chargement.mp4"><figcaption>Régler le chargement du modèle.</figcaption></figure></div>
 
-      <h4 class="sous-titre">2.6 Démarrer le serveur local</h4>
-      <ol class="pas">
-        <li>Onglet <b>Developer</b> (icône verte à gauche) : passez <b>Status</b> sur <b>Running</b>.</li>
-        <li>Ouvrez les réglages du serveur (Settings) :
-          <ul>
-            <li><b>Server Port</b> : 1234 (valeur par défaut) ;</li>
-            <li><b>Enable CORS</b> : <b>activé</b>, sinon le navigateur bloque le site ;</li>
-            <li><b>Serve on Local Network</b> : <b>désactivé</b> (inutile, et tout reste sur votre machine) ;</li>
-            <li><b>Just-in-Time Model Loading</b> : au choix (charge le modèle à la première demande).</li>
-          </ul></li>
-        <li>Notez l'adresse affichée : en général <code>http://localhost:1234</code>.</li>
-        <li>Pour vérifier, ouvrez <code>http://localhost:1234/v1/models</code> dans le navigateur : le nom du modèle doit apparaître.</li>
-      </ol>
-      <figure class="capture" data-src="captures/pas-04-serveur-cors.mp4"><figcaption>Le serveur en marche, CORS activé.</figcaption></figure>
+      <div class="etape-tuto"><h4><span>Étape 6</span> Démarrer le serveur local</h4>
+        <p>Onglet <b>Developer</b> (icône verte à gauche) : passez Status sur <b>Running</b>. Dans les réglages du serveur, gardez le port <b>1234</b>, activez <b>Enable CORS</b> (sinon le navigateur bloque le site) et laissez <b>Serve on Local Network</b> désactivé : tout reste sur votre machine. L'adresse affichée est en général <code>http://localhost:1234</code>. Pour vérifier, ouvrez <code>http://localhost:1234/v1/models</code> dans le navigateur : le nom du modèle doit apparaître.</p>
+        <figure class="capture" data-src="captures/pas-04-serveur-cors.mp4"><figcaption>Démarrer le serveur et activer CORS.</figcaption></figure></div>
 
-      <h4 class="sous-titre">2.7 Ouvrir et régler le site</h4>
-      <ol class="pas">
-        <li>Double-cliquez sur <code>partenaire-creatif/index.html</code>. L'adresse commence par <code>file:///</code>. Ajoutez-la aux favoris.</li>
-        <li>Bouton puce en haut à droite, Configuration de l'outil :
-          <ul>
-            <li><b>Votre matériel</b> : vérifiez la carte détectée, corrigez si besoin ;</li>
-            <li><b>Connecter</b> : laissez <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> ; le site affiche le modèle, s'il lit les images et le contexte chargé ;</li>
-            <li><b>Niveau de détail</b> : <b>Équilibré</b> pour 12 Go, <b>Léger</b> pour une petite carte, <b>Approfondi</b> seulement avec 32 768 de contexte.</li>
-          </ul></li>
-      </ol>
+      <div class="etape-tuto"><h4><span>Étape 7</span> Relier le site à LM Studio</h4>
+        <p>Double-cliquez sur <code>partenaire-creatif/index.html</code> (l'adresse commence par <code>file:///</code>) et ajoutez-le aux favoris. Au premier lancement, la configuration s'ouvre seule ; ensuite, elle est derrière le <b>bouton puce</b> en haut à droite. Vérifiez la carte détectée, laissez <code>http://localhost:1234</code> et cliquez sur <b>Tester</b>. Choisissez le niveau : <b>Équilibré</b> pour 12 Go, <b>Léger</b> pour une petite carte, <b>Approfondi</b> seulement avec 32 768 de contexte. Le site en ligne marche aussi avec Chrome, Edge ou Firefox : au premier test, autorisez l'accès au réseau local.</p></div>
 
-      <h4 class="sous-titre">2.8 Les réglages utilisés par l'outil</h4>
-      <p>Le site règle seul ces paramètres à chaque demande. Ils sont donnés ici pour la traçabilité, et pour qui voudrait les reproduire dans LM Studio :</p>
-      <div class="tableau-d"><table>
-        <thead><tr><th>Usage</th><th>Température</th><th>top_p</th><th>Longueur maximale</th></tr></thead>
-        <tbody>
-          <tr><td>Analyse d'image : observation (temps 1)</td><td>0,1</td><td>0,8</td><td>700 tokens</td></tr>
-          <tr><td>Analyse d'image : fiche (temps 2)</td><td>0,1</td><td>0,8</td><td>900 tokens, réponse en JSON</td></tr>
-          <tr><td>Le Cartographe (01 Profil, 06 Bilan)</td><td>0,2</td><td>0,9</td><td rowspan="4">1 500 (Léger) · 2 500 (Équilibré) · 4 000 (Approfondi)</td></tr>
-          <tr><td>L'Archiviste (02 Pistes)</td><td>0,6</td><td>0,9</td></tr>
-          <tr><td>Le Contradicteur (03 Décision)</td><td>0,7</td><td>0,9</td></tr>
-          <tr><td>Le Critique (05 Critique)</td><td>0,3</td><td>0,9</td></tr>
-        </tbody>
-      </table></div>
-      <p>Taille de l'image envoyée au modèle : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite carte ou niveau Léger), 896 px (sans carte). Lecture en deux temps à partir de 12 Go, ou en niveau Approfondi. Les consignes complètes sont dans les fichiers <code>01</code> et <code>04</code> à <code>07</code>.</p>
+      <div class="etape-tuto"><h4><span>Étape 8</span> Sauvegarder son travail</h4>
+        <p>Vos données restent <b>dans le navigateur</b> de cet ordinateur : gardez le dossier au même endroit et ouvrez-le toujours avec le même navigateur. Après chaque séance, engrenage en haut à droite, <b>Exporter mon projet</b>, et rangez le fichier dans <code>exports/</code> avec la date. Pour reprendre sur un autre ordinateur, copiez le dossier, ouvrez <code>index.html</code>, puis engrenage, <b>Importer</b>. Avec Chrome ou Edge, « Retrouver mon travail sur un autre appareil » écrit tout seul dans un fichier rangé dans un dossier synchronisé.</p></div>
 
-      <h4 class="sous-titre">2.9 Sauvegarder son travail</h4>
-      <ul>
-        <li>Vos données restent <b>dans le navigateur</b> de cet ordinateur : gardez le dossier au même endroit et ouvrez-le toujours avec le même navigateur.</li>
-        <li>Après chaque séance : ⚙ Réglages → <b>Exporter mon projet</b>, rangé dans <code>exports/</code> avec la date (<code>exports/2026-12-17-basilic.json</code>).</li>
-        <li>Pour reprendre sur un autre ordinateur : copiez tout le dossier, ouvrez <code>index.html</code>, puis ⚙ Réglages → <b>Importer</b>.</li>
-        <li>Option : ⚙ Réglages → « Retrouver mon travail sur un autre appareil » → créez <code>exports/partenaire-creatif.json</code> dans un dossier synchronisé : le site y écrit seul à chaque modification.</li>
-      </ul>
+      <div class="etape-tuto"><h4><span>Si besoin</span> Si ça ne marche pas</h4>
+        <div class="tableau-d"><table>
+          <thead><tr><th>Ce que vous voyez</th><th>Cause probable</th><th>Que faire</th></tr></thead>
+          <tbody>
+            <tr><td>« LM Studio ne répond pas »</td><td>Serveur arrêté, ou mauvaise adresse</td><td>Passer le serveur sur Running, vérifier <code>http://localhost:1234</code></td></tr>
+            <tr><td>« LM Studio bloque le site »</td><td>CORS désactivé</td><td>Activer Enable CORS, puis arrêter et redémarrer le serveur</td></tr>
+            <tr><td>« Ce modèle ne lit pas les images »</td><td>Modèle sans vision</td><td>Charger Qwen3-VL (mention Vision)</td></tr>
+            <tr><td>Erreur 400</td><td>Demande refusée par le serveur</td><td>Le site réessaie seul ; sinon, mettre LM Studio à jour</td></tr>
+            <tr><td>« Channel Error », plantage</td><td>Mémoire de la carte saturée</td><td>Baisser le Context Length, recharger le modèle</td></tr>
+            <tr><td>Réponses très lentes</td><td>Le modèle déborde de la carte</td><td>Context Length à 16 384 ou moins, GPU Offload au maximum, fermer les autres logiciels lourds</td></tr>
+            <tr><td>Le site en ligne ne trouve pas LM Studio</td><td>Autorisation « réseau local » refusée, ou Safari</td><td>Dans Chrome ou Edge, autoriser l'accès au réseau local (icône à gauche de l'adresse, Paramètres du site). Sinon, ouvrir le fichier <code>index.html</code></td></tr>
+          </tbody>
+        </table></div></div>
 
-      <h4 class="sous-titre">2.10 Si ça ne marche pas</h4>
-      <div class="tableau-d"><table>
-        <thead><tr><th>Ce que vous voyez</th><th>Cause probable</th><th>Que faire</th></tr></thead>
-        <tbody>
-          <tr><td>« LM Studio ne répond pas »</td><td>Serveur arrêté, ou mauvaise adresse</td><td>Developer → Running ; vérifier <code>http://localhost:1234</code></td></tr>
-          <tr><td>« LM Studio bloque le site »</td><td>CORS désactivé</td><td>Activer Enable CORS, puis arrêter et redémarrer le serveur</td></tr>
-          <tr><td>« Ce modèle ne lit pas les images »</td><td>Modèle sans vision</td><td>Charger Qwen3-VL (mention Vision)</td></tr>
-          <tr><td>Erreur 400</td><td>Demande refusée par le serveur</td><td>Le site réessaie seul ; sinon mettre LM Studio à jour</td></tr>
-          <tr><td>« Channel Error », plantage</td><td>Mémoire de la carte saturée</td><td>Baisser le Context Length, recharger le modèle</td></tr>
-          <tr><td>Réponses très lentes</td><td>Le modèle déborde de la carte</td><td>Context Length à 16 384 ou moins, GPU Offload au maximum, fermer les autres logiciels lourds</td></tr>
-          <tr><td>Le site en ligne ne trouve pas LM Studio</td><td>Autorisation « réseau local » refusée, ou Safari</td><td>Dans Chrome ou Edge, autoriser l'accès au réseau local (icône à gauche de l'adresse, Paramètres du site). Sinon, ouvrir le fichier <code>index.html</code></td></tr>
-        </tbody>
-      </table></div>
-      <p><a class="btn" href="fichiers/08-tout-en-local.md" download>Télécharger ce tutoriel (Markdown)</a></p>
+      <div class="etape-tuto"><h4><span>Pour la traçabilité</span> Les réglages utilisés par l'outil</h4>
+        <p>Le site règle seul ces paramètres à chaque demande. Ils sont donnés ici pour qui voudrait les reproduire dans LM Studio :</p>
+        <div class="tableau-d"><table>
+          <thead><tr><th>Usage</th><th>Température</th><th>top_p</th><th>Longueur maximale</th></tr></thead>
+          <tbody>
+            <tr><td>Analyse d'image : observation (temps 1)</td><td>0,1</td><td>0,8</td><td>700 tokens</td></tr>
+            <tr><td>Analyse d'image : fiche (temps 2)</td><td>0,1</td><td>0,8</td><td>900 tokens, réponse en JSON</td></tr>
+            <tr><td>Le Cartographe (Profil, Bilan)</td><td>0,2</td><td>0,9</td><td rowspan="4">1 500 en Léger, 2 500 en Équilibré, 4 000 en Approfondi</td></tr>
+            <tr><td>L'Archiviste (Pistes)</td><td>0,6</td><td>0,9</td></tr>
+            <tr><td>Le Contradicteur (Décision)</td><td>0,7</td><td>0,9</td></tr>
+            <tr><td>Le Critique (Critique)</td><td>0,3</td><td>0,9</td></tr>
+          </tbody>
+        </table></div>
+        <p>Taille de l'image envoyée au modèle : 1 536 px avec 12 Go et plus, 1 280 px avec 8 Go, 1 024 px sur une petite carte ou en niveau Léger, 896 px sans carte. Lecture en deux temps à partir de 12 Go, ou en niveau Approfondi. Les consignes complètes sont dans les fichiers <code>01</code> et <code>04</code> à <code>07</code>.</p>
+        <p style="margin-top:16px !important"><a class="btn" href="fichiers/08-tout-en-local.md" download>Télécharger ce tutoriel (Markdown)</a></p></div>
     </div></article>
     </div>
   </div>
