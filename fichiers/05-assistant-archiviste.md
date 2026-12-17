@@ -3,7 +3,7 @@
 Il fouille vos références pour proposer trois directions de départ.
 
 Ce qu'il fait :
-- À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Loin de mon style ».
+- À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Horizons ».
 - Pour chaque piste : ce qu'on voit, les 8 valeurs, les images utilisées et l'écart avec votre profil.
 
 Quand l'utiliser :
@@ -61,7 +61,7 @@ FORME DE LA RÉPONSE :
 (collez ici les fiches J'aime)
 
 --- IMAGES « LOIN DE MON STYLE » ---
-(collez ici les fiches Loin de mon style)
+(collez ici les fiches Horizons)
 
 --- MES DUELS ---
 (collez ici Mes duels)

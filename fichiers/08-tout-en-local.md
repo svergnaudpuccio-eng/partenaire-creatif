@@ -30,7 +30,7 @@ Documents/
     mes-images/
       1-j-aime/           8 à 20 images
       2-je-n-aime-pas/    4 à 20 images
-      3-loin-de-mon-style/       4 à 20 images
+      3-horizons/       4 à 20 images
       4-mes-creations/    3 à 20 images
     mes-fiches/
     seances/              une séance par dossier (ex. 2026-12-17-basilic)

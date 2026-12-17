@@ -28,7 +28,7 @@ Pour une image très importante, ajoutez « | IMPORTANCE : FORTE (compte double)
 
 La ligne d'écart se remplit après le calcul du profil (`00-methode-sans-le-site.md`, étape 3) : comptez les caractéristiques où la fiche diffère de la ligne MON PROFIL.
 
-Minimum pour commencer : 8 images « J'aime », 4 « Je n'aime pas », 4 « Loin de mon style », 3 « Mes créations ». Maximum : 20 par famille.
+Minimum pour commencer : 8 images « J'aime », 4 « Je n'aime pas », 4 « Horizons », 3 « Mes créations ». Maximum : 20 par famille.
 
 ---
 

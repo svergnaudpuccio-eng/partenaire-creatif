@@ -61,7 +61,7 @@ FORME DE LA RÉPONSE :
 (collez ici les fiches Je n'aime pas)
 
 --- IMAGES « LOIN DE MON STYLE » ---
-(collez ici les fiches Loin de mon style)
+(collez ici les fiches Horizons)
 
 --- IMAGES « MES CRÉATIONS » ---
 (collez ici les fiches Mes créations)

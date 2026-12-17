@@ -1431,6 +1431,17 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 
 #demarche .doc-tete{max-width:none}
 #demarche .doc-tete > p,#demarche .doc-tete > h2{max-width:760px}
+
+/* Icônes des familles */
+.ico-cat{display:inline-grid;place-items:center;width:18px;height:18px;flex:none;align-self:center}
+.ico-cat svg{width:100%;height:100%;display:block;overflow:visible}
+.familles button{align-items:center}
+.familles button[aria-pressed="true"] .ico-cat{--ico-fond:var(--ink)}
+.familles button:not([aria-pressed="true"]) .ico-cat{--ico-fond:var(--surface)}
+.fx-filtres button{display:inline-flex;align-items:center;gap:6px}
+.fx-filtres .ico-cat{width:14px;height:14px;--ico-fond:var(--bg)}
+.familles button:hover .ico-cat svg{transform:scale(1.12)}
+.ico-cat svg{transition:transform .3s var(--doux)}
 </style>
 </head>
 <body>
@@ -1692,7 +1703,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
     <article class="doc-partie" id="t-prise"><div>
       <h3><span class="n">1.</span> Prise en main du site</h3>
       <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>À la première visite, la configuration s'ouvre <b>juste après l'animation d'ouverture</b>. Ensuite, elle se rouvre avec le <b>bouton puce</b> en haut à droite (son point indique si l'IA est connectée). Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.mp4"><figcaption>Juste après l'ouverture : Tester, choisir le niveau, puis « Accéder au site ».</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Loin de mon style » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Horizons » (réussies mais loin de votre style) et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description. Pour tout reprendre d'un coup, <b>Mon univers → Fiches</b> : chaque caractéristique se corrige dans un tableau, et vous choisissez quelles fiches <b>comptent</b> (ou comptent <b>double</b>) dans le profil.</p><figure class="capture" data-src="captures/tuto-03-fiche.mp4"><figcaption>Ouvrir une fiche, écrire le pourquoi, signaler une erreur de l'IA.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches, avec un score par valeur : votre profil, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.mp4"><figcaption>Lire le profil et ouvrir le détail du calcul.</figcaption></figure></div>
@@ -1730,7 +1741,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
     mes-images/
       1-j-aime/           8 à 20 images
       2-je-n-aime-pas/    4 à 20 images
-      3-loin-de-mon-style/       4 à 20 images
+      3-horizons/         4 à 20 images
       4-mes-creations/    3 à 20 images
     mes-fiches/           si vous notez vos fiches à part
     seances/              une séance par dossier (ex. 2026-12-17-basilic)
@@ -1920,7 +1931,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
           <tr><td><b>Ma signature</b></td><td>score de <b>+30 ou plus</b>, et la valeur est dans au moins 2 images J'aime</td></tr>
           <tr><td><b>Ce que j'évite</b></td><td>score de <b>−30 ou moins</b>, et la valeur est dans au moins 2 images Je n'aime pas</td></tr>
           <tr><td><b>Mon profil</b></td><td>pour chaque caractéristique, la valeur des J'aime qui a le meilleur score</td></tr>
-          <tr><td><b>Jamais dans ce que j'aime</b></td><td>les valeurs vues dans vos images « Loin de mon style », « Je n'aime pas » ou « Mes créations », mais jamais dans vos « J'aime »</td></tr>
+          <tr><td><b>Jamais dans ce que j'aime</b></td><td>les valeurs vues dans vos images « Horizons », « Je n'aime pas » ou « Mes créations », mais jamais dans vos « J'aime »</td></tr>
           <tr><td><b>Écart d'une image</b></td><td>sur combien des 8 caractéristiques elle diffère de Mon profil (0 ou 1 : proche, 2 ou 3 : un peu éloignée, 4 ou plus : loin)</td></tr>
         </tbody>
       </table></div>
@@ -2071,7 +2082,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
         <article class="essai"><div>
           <h5><span class="n">Étape 09</span> Les premières réponses de l'Archiviste</h5>
           <p class="meta">Qwen3-VL-8B, température 0,6</p>
-          <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté à une image « Loin de mon style »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
+          <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté à une image « Horizons »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
           <p class="retenu"><b>Décision :</b> Les pistes deviennent vérifiables : on sait d'où elles viennent.</p>
           <figure class="capture" data-src="captures/carnet-05-archiviste-avant.png"><figcaption>Une réponse avant la réécriture.</figcaption></figure>
           <figure class="capture" data-src="captures/carnet-06-archiviste-apres.png"><figcaption>La même demande après.</figcaption></figure>
@@ -2255,9 +2266,20 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 const CATS = {
   aime:{titre:"J'aime", aide:"Les images qui **vous ressemblent** ou **vous attirent**.", avis:"J'AIME", min:8, max:20},
   pasaime:{titre:"Je n'aime pas", aide:"Les images que vous **rejetez**. L'IA s'en servira pour savoir **quoi éviter**.", avis:"JE N'AIME PAS", min:4, max:20},
-  horschamp:{titre:"Loin de mon style", aide:"Des images **réussies mais loin de votre style**. Elles servent à **sortir de vos habitudes**.", avis:"LOIN DE MON STYLE (à étudier, pas à imiter)", min:4, max:20},
+  horschamp:{titre:"Horizons", aide:"Des images **réussies mais loin de votre style** : des horizons pour **sortir de vos habitudes**.", avis:"LOIN DE MON STYLE (à étudier, pas à imiter)", min:4, max:20},
   mestravaux:{titre:"Mes créations", aide:"**Vos propres travaux**, finis ou abandonnés.", avis:"MA CRÉATION", min:3, max:20}
 };
+/* Une icône par famille, au trait du site : cœur, cœur brisé, cœur vide dans une ceinture d'astéroïdes, coffre */
+const COEUR = "M12 20.3C6.6 16.6 3.6 13.6 3.6 9.7 3.6 7.1 5.6 5.1 8.1 5.1c1.6 0 3 .8 3.9 2.1.9-1.3 2.3-2.1 3.9-2.1 2.5 0 4.5 2 4.5 4.6 0 3.9-3 6.9-8.4 10.6z";
+const ICONES_CAT = {
+  aime:`<path d="${COEUR}" fill="currentColor"/>`,
+  pasaime:`<path d="M11.3 6.9C10.4 5.8 9.3 5.1 8 5.1 5.5 5.1 3.6 7.1 3.6 9.7c0 3.8 2.9 6.8 7.9 10.3l-.7-3.7 1.5-3.1-1.8-2.7 1.8-3.6z" fill="currentColor"/><path d="M13.2 6.6c.8-.9 1.9-1.5 3.1-1.5 2.5 0 4.4 2 4.4 4.6 0 3.8-2.9 6.8-7.9 10.3l.9-3.4-1.6-3.2 1.9-2.6-1.8-3.6z" fill="currentColor"/>`,
+  horschamp:`<ellipse cx="12" cy="12.4" rx="11.4" ry="3.4" transform="rotate(-18 12 12.4)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0.01 2.5"/><path d="M12 18.4c-4.3-2.9-6.7-5.4-6.7-8.4 0-2 1.6-3.6 3.5-3.6 1.3 0 2.4.7 3.2 1.7.8-1 1.9-1.7 3.2-1.7 1.9 0 3.5 1.6 3.5 3.6 0 3-2.4 5.5-6.7 8.4z" fill="var(--ico-fond, #fff)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>`,
+
+
+  mestravaux:`<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 10.5V8.8A3.3 3.3 0 0 1 6.8 5.5h10.4a3.3 3.3 0 0 1 3.3 3.3v1.7"/><rect x="3.5" y="10.5" width="17" height="9" rx="1.4"/><rect x="10.4" y="9" width="3.2" height="4" rx=".7" fill="var(--ico-fond, transparent)"/></g>`
+};
+function iconeCat(c){ const sp = el("span", {class:"ico-cat", "aria-hidden":"true"}); sp.innerHTML = `<svg viewBox="0 0 24 24">${ICONES_CAT[c] || ""}</svg>`; return sp; }
 const FORMATS_OK = ["jpg","jpeg","jfif","png","webp","gif","avif","bmp","svg"];
 const ACCEPT = ".jpg,.jpeg,.jfif,.png,.webp,.gif,.avif,.bmp,.svg,image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp,image/svg+xml";
 const FORMATS_AIDE = {
@@ -2410,7 +2432,7 @@ const INFOS = {
  "archiviste": {
   "accroche": "Il fouille vos références pour proposer trois directions de départ.",
   "fait": [
-   "À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Loin de mon style ».",
+   "À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Horizons ».",
    "Pour chaque piste : ce qu'on voit, les 8 valeurs, les images utilisées et l'écart avec votre profil."
   ],
   "quand": [
@@ -2476,7 +2498,7 @@ const ADN_STRUCT = [
    intro:"Le Critique s'appuie sur **ces trois critères**. Gardez-les ou **réécrivez-les avec vos mots**.", champs:[
     {cle:"critere1", label:"Critère 1", defaut:"Elle ouvre une vraie question visuelle ou formelle plutôt que d'appliquer un réflexe."},
     {cle:"critere2", label:"Critère 2", defaut:"Elle assume un choix fort sur au moins deux des cinq axes graphiques."},
-    {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références « J'aime », mes travaux et mes images « Loin de mon style »."}]},
+    {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références « J'aime », mes travaux et mes images « Horizons »."}]},
   {num:"05", titre:"Notes libres", entete:"5. Notes libres", facultatif:true,
    intro:"**Facultatif** : tout ce qui ne rentre pas dans les cases (influences, contexte du projet, contraintes).", champs:[
     {cle:"notes", label:"Notes", ex:"ex. je travaille sur un édito autour d'une légende bordelaise ; j'aime le pixel art et le dither"}]}
@@ -3639,7 +3661,7 @@ async function lancerFile(){
 function dessinerFamilles(){
   const L = limites();
   $("#familles").replaceChildren(...Object.keys(CATS).map(c => el("button", {"aria-pressed":String(etat.cat === c), onclick:() => { etat.cat = c; const g = $("#grille"); g.classList.remove("anime"); dessinerImages(); void g.offsetWidth; g.classList.add("anime"); setTimeout(() => g.classList.remove("anime"), 1200); }},
-    nomCat(c), el("small", {text:`${etat.projet.fiches.filter(f => f.cat === c).length}/${L.max}`}))));
+    iconeCat(c), nomCat(c), el("small", {text:`${etat.projet.fiches.filter(f => f.cat === c).length}/${L.max}`}))));
   const n = etat.projet.fiches.filter(f => f.cat === etat.cat).length, mi = minCat(etat.cat, L);
   riche($("#familleAide"), CATS[etat.cat].aide + (n < mi ? (mi >= L.max ? ` **${mi} images** : le nombre que votre niveau permet de lire.` : ` **Au moins ${mi}**, ${L.max} au plus.`) : n > L.max ? ` Seules **${L.max}** seront lues par l'IA (celles avec un « pourquoi » d'abord).` : ""));
   dessinerAvertissements("#avertImages", a => /Trop d'images|Mémoire trop juste|ne lit pas/.test(a.titre));
@@ -3780,7 +3802,7 @@ function dessinerFiches(){
   fx.avant ||= resumeProfil();
   const faites = etat.projet.fiches.filter(f => f.statut === "fait");
   $("#fxFiltres").replaceChildren(...[["tout", "Toutes"], ...Object.keys(CATS).map(k => [k, nomCat(k)])].map(([k, t]) => el("button", {type:"button", "aria-pressed":String(fx.cat === k), onclick:() => { fx.cat = k; dessinerFiches(); }},
-    t, el("small", {text:String(k === "tout" ? faites.length : faites.filter(f => f.cat === k).length)}))));
+    k === "tout" ? null : iconeCat(k), t, el("small", {text:String(k === "tout" ? faites.length : faites.filter(f => f.cat === k).length)}))));
   const l = fichesVisibles();
   const entete = el("div", {class:"fx-ligne fx-entete", role:"row"},
     el("div", {class:"fx-tete"}, el("span", {text:"Image"}), el("span", {class:"fx-cpt-t", text:"Compte · double"})), el("div", {class:"fx-pq", text:"Pourquoi"}), ...CARAC.map(c => el("div", {class:"fx-c", text:c.nom})));
@@ -3959,7 +3981,7 @@ const MOTS = {
   typographie:["linéales","caractères à empattements","caractères expressifs","lettrage à la main","typographie monumentale","contrastes d'échelle","lettres déformées ou étirées","petite typo très lisible","la typo comme image","chasse fixe"],
   chromatique:["palette réduite","monochrome","noir et blanc","couleurs saturées","fluo","tons pastel","couleurs primaires","aplats francs","dégradés","couleurs complémentaires","tons terreux"],
   matiere:["grain","trame et demi-teinte","rendu sérigraphie","rendu riso","scan et photocopie","texture du papier","pixel et dithering","3D lisse","3D brute","flou et effets optiques","vectoriel net"],
-  tension:["déséquilibre maîtrisé","point focal fort","contraste d'échelle","mouvement","calme et silence","rupture, accident","symétrie stricte","jeu figure / fond","cadrage serré","loin-de-mon-style"],
+  tension:["déséquilibre maîtrisé","point focal fort","contraste d'échelle","mouvement","calme et silence","rupture, accident","symétrie stricte","jeu figure / fond","cadrage serré","hors-champ"],
   anti:["les dégradés brillants façon application","les visuels faits entièrement par IA générative","le luxe doré","le flat design générique","les photos de banques d'images","les effets 3D chromés","les scripts décoratifs","les pages surchargées sans hiérarchie","le minimalisme corporate sans parti pris","les mockups à la mode"],
   format:["affiche A2","affiche 40 × 60 cm","A4","A5","livret","carré Instagram","story 9:16","vidéo 16:9","sérigraphie deux couleurs","impression riso","écran"],
   public:["étudiants","habitants du quartier","18-25 ans","25-40 ans","grand public","familles","professionnels du design","public culturel"],

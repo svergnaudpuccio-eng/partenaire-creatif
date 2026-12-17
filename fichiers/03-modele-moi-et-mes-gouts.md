@@ -61,7 +61,7 @@ Ce que je rejette :
 Comment j'évalue une piste ou un essai
 Critère 1 : Elle ouvre une vraie question visuelle ou formelle plutôt que d'appliquer un réflexe.
 Critère 2 : Elle assume un choix fort sur au moins deux des cinq axes graphiques.
-Critère 3 : Elle crée un dialogue inattendu entre mes références « J'aime », mes travaux et mes images « Loin de mon style ».
+Critère 3 : Elle crée un dialogue inattendu entre mes références « J'aime », mes travaux et mes images « Horizons ».
 
 Notes libres
 Notes :
