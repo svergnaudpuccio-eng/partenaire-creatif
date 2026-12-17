@@ -276,7 +276,7 @@ section.entree{animation:entre-page .75s cubic-bezier(.2,.8,.2,1) both}
 .t-mot{display:inline-block;white-space:nowrap}
 .t-l{display:inline-block;animation:t-lettre .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 24ms + 60ms)}
 @keyframes t-lettre{from{opacity:.06;filter:blur(7px);transform:translateY(.2em)}to{opacity:1;filter:blur(0);transform:none}}
-@media (prefers-reduced-motion: reduce){section.entree,.t-l{animation:none}}
+html.calme section.entree,html.calme .t-l{animation:none}
 .grille.anime .carte-img,.mosaique img,.etape,.trait,.chiffre{animation:monte .45s var(--doux) both;animation-delay:calc(var(--i,0) * 35ms)}
 .msg{animation:monte .35s var(--doux)}
 .role.change{animation:apparait .3s ease}
@@ -294,9 +294,7 @@ dialog.ferme{animation:fermeture .2s ease forwards}
 .btn.attente::after{content:"";display:inline-block;width:12px;height:12px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:tourne .7s linear infinite}
 @keyframes tourne{to{transform:rotate(360deg)}}
 .jauge i,.remplissage i{transition:width .6s var(--doux)}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important}
-}
+html.calme *,html.calme *::before,html.calme *::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important}
 
 /* ===== Thème clair / sombre et crédits ===== */
 .droite{justify-self:end;display:flex;align-items:center;gap:14px}
@@ -698,7 +696,7 @@ main{padding-top:20px}
 @keyframes trait{to{transform:scaleX(1)}}
 body.ouverture main > section:not([hidden]){animation:monte .7s var(--doux) both;animation-delay:.15s}
 body.ouverture .barre{animation:apparait .6s ease both;animation-delay:.1s}
-@media (prefers-reduced-motion: reduce){.intro{display:none}}
+html.calme .intro{display:none}
 
 /* Menu : apparaît en douceur quand on descend sur l'accueil */
 .barre{transition:background-color .35s ease, box-shadow .35s ease}
@@ -707,7 +705,7 @@ body.haut-accueil .barre .onglets{opacity:0;transform:translateY(-14px) scale(.9
 body.haut-accueil .barre{background:transparent}
 body.defile .barre{box-shadow:0 1px 0 var(--line), 0 8px 30px rgba(0,0,0,.05)}
 @media (max-width:1000px){body.haut-accueil .barre .onglets{opacity:1;transform:none;filter:none;pointer-events:auto}}
-@media (prefers-reduced-motion: reduce){.barre .onglets{transition:none}}
+html.calme .barre .onglets{transition:none}
 
 /* Collage qui défile : colonnes alternées haut / bas */
 .une-visuel:has(.collage){height:min(620px,72vh);overflow:hidden;position:relative;contain:paint}
@@ -725,7 +723,7 @@ body.defile .barre{box-shadow:0 1px 0 var(--line), 0 8px 30px rgba(0,0,0,.05)}
 .collage .col > *{animation:none !important}
 .une-visuel .collage{animation:apparait .8s ease both}
 @media (max-width:900px){.une-visuel:has(.collage){height:340px}}
-@media (prefers-reduced-motion: reduce){.une-visuel .collage .col{animation:none}}
+html.calme .une-visuel .collage .col{animation:none}
 
 /* ===== Ouverture pilotée par la molette ===== */
 .intro-nom span{animation:none !important;transform:none;opacity:.12;will-change:transform,opacity;transition:none}
@@ -797,7 +795,7 @@ details[open] > :not(summary){animation:net .5s var(--fluide) both}
 @keyframes souligne{to{transform:scaleX(1)}}
 .mots button[aria-pressed="true"]{animation:net .35s var(--fluide)}
 body.ouverture main > section:not([hidden]){animation:none}
-@media (prefers-reduced-motion: reduce){.revele{opacity:1;filter:none;transform:none;transition:none}.msg,.role.change,details[open] > :not(summary),.mots button{animation:none}.parcours button[aria-current="step"]::after{animation:none;transform:none}}
+html.calme .revele{opacity:1;filter:none;transform:none;transition:none}html.calme .msg,html.calme .role.change,html.calme details[open] > :not(summary),html.calme .mots button{animation:none}html.calme .parcours button[aria-current="step"]::after{animation:none;transform:none}
 
 /* ===== Séance : une étape à la fois ===== */
 .espace.etape-seule{display:block;max-width:860px}
@@ -1217,7 +1215,7 @@ body.mr-fige .mise-en-route{overflow:hidden}
 .mise-en-route.joue .mr-bas-in{animation-delay:1.35s}
 .mise-en-route.joue .cfg-num{animation:pop .5s var(--doux) both;animation-delay:calc(var(--k, 0) * 130ms + 1s)}
 @media (max-width:640px){.mr-cadre{padding:40px 16px 150px}.mr-bas{padding:12px 16px max(12px,env(safe-area-inset-bottom,0px))}.mr-bas-in{flex-direction:column;align-items:stretch;gap:10px}.mr-etat{font-size:13px}#mrEntrer{width:100%;justify-content:center}}
-@media (prefers-reduced-motion: reduce){.mise-en-route,.mise-en-route *{animation:none !important;transition:none !important}}
+html.calme .mise-en-route,html.calme .mise-en-route *{animation:none !important;transition:none !important}
 
 /* Captures animées du Tuto */
 .capture video{display:block;width:100%;aspect-ratio:1280/760;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
@@ -1439,6 +1437,10 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 .fx-filtres .ico-cat{width:14px;height:14px;--ico-fond:var(--bg)}
 .familles button:hover .ico-cat svg{transform:scale(1.12)}
 .ico-cat svg{transition:transform .3s var(--doux)}
+
+.reglage-calme{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:0 0 28px;cursor:pointer;max-width:640px}
+.reglage-calme input{accent-color:var(--ink);margin-top:3px}
+.reglage-calme b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -2205,6 +2207,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 <!-- RÉGLAGES -->
 <section id="reglages" hidden>
   <div class="tete"><h2>Réglages</h2><p>Sauvegarde et synchronisation de votre travail. La configuration de l'IA est derrière le <button class="lien" type="button" onclick="ouvrirConfig()">bouton puce</button>, en haut à droite.</p></div>
+  <label class="reglage-calme"><input type="checkbox" id="optCalme"> <span><b>Réduire les animations</b> : pas d'ouverture animée, pas d'effets de flou ni d'apparition.</span></label>
   <div class="reglages">
 
         <div class="panneau">
@@ -3104,7 +3107,7 @@ function aller(id){
 const REVELE = ".tete p, .une-texte .chapo, .une-texte .actions, .une-texte .etat-ligne, .parcours-accueil h2, .parcours-accueil .chapo-petit, .lignes > li, .bloc-form, .panneau, .lien-duels, .sous, .famille-aide, .duel-question, .tete-moi, .jauge-moi";
 let observateurRevele = null;
 function revelerPage(sec){
-  if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (!sec || calme() || !("IntersectionObserver" in window)) return;
   observateurRevele ||= new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const x = e.target; x.classList.add("vu"); observateurRevele.unobserve(x);
     setTimeout(() => x.classList.remove("revele", "vu"), 1400 + (parseFloat(x.style.getPropertyValue("--i")) || 0) * 70); }), {rootMargin:"0px 0px -6% 0px"});
   const vus = new Map();
@@ -3324,7 +3327,7 @@ function fermerMiseEnRoute(){
     document.body.classList.add("ouverture"); setTimeout(() => document.body.classList.remove("ouverture"), 1600);
     animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
   }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fin();
+  if (calme()) return fin();
   m.classList.add("part"); setTimeout(fin, 760);
 }
 $("#mrEntrer").addEventListener("click", fermerMiseEnRoute);
@@ -4820,7 +4823,7 @@ if ("IntersectionObserver" in window) {
 function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
   try { localStorage.removeItem("pc-intro-vue"); } catch (e) {}   /* l'animation d'ouverture se joue à chaque ouverture du site */
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); apresIntro(); return; }
+  if (calme()) { intro.classList.add("fini"); apresIntro(); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
   const PHRASES = ["Des pages blanches à longueur de journée\u00A0?", "La peur de perdre votre patte artistique\u00A0?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
   const scenes = PHRASES.map((t, s) => {
@@ -4919,6 +4922,11 @@ function rejouerIntro(){
 }
 
 $("#btnMarque").addEventListener("click", rejouerIntro);
+/* Animations : jouées par défaut, même si Windows ou macOS demande de les réduire. Un réglage du site permet de les calmer. */
+function calme(){ try { return localStorage.getItem("pc-calme") === "1"; } catch (e) { return false; } }
+document.documentElement.classList.toggle("calme", calme());
+$("#optCalme").checked = calme();
+$("#optCalme").addEventListener("change", e => { try { localStorage.setItem("pc-calme", e.target.checked ? "1" : "0"); } catch (x) {} document.documentElement.classList.toggle("calme", e.target.checked); toast(e.target.checked ? "Animations réduites" : "Animations rétablies"); });
 /* ===== Démarrage ===== */
 (async () => {
   try { await navigator.storage?.persist?.(); } catch (e) {}
