@@ -236,7 +236,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 
 /* Fiche */
 dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);max-width:1000px;width:calc(100% - 32px);padding:0;box-shadow:0 30px 90px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+dialog::backdrop{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);max-height:88vh}
 .dlg-image{background:var(--surface);display:flex;align-items:center;justify-content:center;padding:24px}
 .dlg-image img{max-height:78vh;border-radius:8px;object-fit:contain}
@@ -575,7 +575,7 @@ select::-ms-expand{display:none}
   opacity:0;transform:translate(-50%,-6px) scale(.96) !important;transition:opacity .18s ease, transform .25s var(--doux);pointer-events:none;
   box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .carte-duel .moitie .tampon{background:var(--ink);color:var(--bg)}
-.carte-duel .moitie .tampon.non{background:color-mix(in srgb, var(--bg) 88%, transparent);color:var(--ink);backdrop-filter:blur(6px)}
+.carte-duel .moitie .tampon.non{background:color-mix(in srgb, var(--bg) 88%, transparent);color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .carte-duel .moitie .tampon .coche,.carte-duel .moitie .tampon .croix{width:16px;height:16px}
 .carte-duel .moitie.retenue .tampon:not(.non),.carte-duel .moitie.rejet .tampon.non{opacity:1;transform:translate(-50%,0) scale(1) !important}
 .carte-duel .moitie.gagnant{box-shadow:0 0 0 2px var(--ink),0 16px 40px rgba(0,0,0,.15)}
@@ -1365,6 +1365,10 @@ details > summary::before,details[open] > summary::before{content:none !importan
 details > summary::after{content:"";display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--chevron-m) center/contain no-repeat;mask:var(--chevron-m) center/contain no-repeat;transition:transform .3s var(--doux)}
 details[open] > summary::after{transform:rotate(180deg)}
 .config > summary::after{content:none !important;display:none}
+
+.formule{font-size:17px;padding:14px 18px;background:var(--surface);border-radius:6px;margin:12px 0}
+
+.credits dd a,.pied a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1456,6 +1460,7 @@ details[open] > summary::after{transform:rotate(180deg)}
           <p id="connexionMessage" aria-live="polite">Pas encore testée.</p>
           <div class="rangee"><input type="url" id="url" value="http://localhost:1234" style="max-width:300px" aria-label="Adresse du serveur"><button class="btn plein" id="btnTester">Tester</button><button class="btn" id="btnChercher" title="Essaie les adresses habituelles de LM Studio, Ollama et llama.cpp">Chercher automatiquement</button></div>
           <p class="petit" style="margin:8px 0 0"><b>Collez l'adresse de votre serveur</b> : le site détecte tout seul le logiciel, le modèle chargé et sa mémoire.</p>
+          <p class="petit" id="aideEnLigne" hidden style="margin:6px 0 0"><b>Site ouvert en ligne :</b> au premier test, votre navigateur peut demander d'autoriser l'accès au réseau local. Répondez <b>Autoriser</b>, sinon le site ne peut pas parler à LM Studio.</p>
           <details style="margin-top:14px"><summary>Options</summary>
             <label for="modele">Modèle utilisé</label><select id="modele" style="max-width:420px"><option value="">Testez d'abord la connexion</option></select>
             <p class="petit">Si la page en ligne ne joint pas LM Studio, <b>téléchargez-la</b> et ouvrez le fichier depuis votre ordinateur.</p>
@@ -1492,6 +1497,7 @@ details[open] > summary::after{transform:rotate(180deg)}
       <div><dt>Workshop</dt><dd>Designers du nouveau monde industriel<br><span>L3 Design · Université Bordeaux Montaigne · décembre 2026</span></dd></div>
       <div><dt>Intervenant</dt><dd>Anthony Ferretti</dd></div>
       <div><dt>Référence</dt><dd>Anthony Masure, <i>Design sous artifice</i>, HEAD – Genève, 2023</dd></div>
+      <div><dt>Code source</dt><dd><a href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener">github.com/svergnaudpuccio-eng/partenaire-creatif</a><br><span>GPL-3.0, documentation CC BY-SA 4.0</span></dd></div>
     </dl>
   </div>
 </section>
@@ -1622,7 +1628,7 @@ details[open] > summary::after{transform:rotate(180deg)}
       <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description. Pour tout reprendre d'un coup, <b>Mon univers → Fiches</b> : chaque caractéristique se corrige dans un tableau, et vous choisissez quelles fiches <b>comptent</b> (ou comptent <b>double</b>) dans le profil.</p><figure class="capture" data-src="captures/tuto-03-fiche.mp4"><figcaption>Ouvrir une fiche, écrire le pourquoi, signaler une erreur de l'IA.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches : la valeur la plus fréquente, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.mp4"><figcaption>Lire le profil et ouvrir le détail du calcul.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches, avec un score par valeur : votre profil, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.mp4"><figcaption>Lire le profil et ouvrir le détail du calcul.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 6</span> Trancher en duels</h4><p><b>Mon univers → Duels.</b> Deux images : touchez celle que vous gardez (ou flèches ← →), puis donnez une raison en une phrase. Une dizaine de duels suffit.</p><figure class="capture" data-src="captures/tuto-06-duels.mp4"><figcaption>Choisir une image, puis donner une raison.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 7</span> Faire une séance</h4><p><b>Séance</b> : les étapes sont dans la colonne de gauche, comme les conversations d'un chat. 01 Profil avec le Cartographe, 02 Pistes avec l'Archiviste, 03 Décision avec le Contradicteur, 04 Fabrication sans IA, 05 Critique (joignez une image de votre essai avec l'icône à gauche du champ), 06 Bilan. Sous une réponse, <b>Envoyer à</b> vous emmène à l'étape suivante avec cette réponse <b>déjà collée</b> dans le champ : ajoutez votre avis, puis Envoyer.</p><figure class="capture" data-src="captures/tuto-07-seance.mp4"><figcaption>« Envoyer au Contradicteur » : la réponse de l'Archiviste arrive collée dans son champ.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 8</span> Garder une trace</h4><p>Aux étapes 04 et 06, <b>Bilan imprimable</b> ouvre une page propre à imprimer ou enregistrer en PDF. Puis l'engrenage ⚙ en haut à droite → <b>Exporter mon projet</b> pour sauvegarder votre travail.</p><figure class="capture" data-src="captures/tuto-08-trace.mp4"><figcaption>L'engrenage ⚙, puis « Exporter mon projet ».</figcaption></figure></div>
@@ -1640,7 +1646,7 @@ details[open] > summary::after{transform:rotate(180deg)}
           <tr><td>Mémoire vive</td><td>16 Go</td><td>32 Go</td></tr>
           <tr><td>Espace disque libre</td><td>10 Go</td><td>20 Go (pour essayer plusieurs versions du modèle)</td></tr>
           <tr><td>Système</td><td colspan="2">Windows 10 ou 11, macOS sur puce Apple (M1 et suivantes), ou Linux</td></tr>
-          <tr><td>Navigateur</td><td colspan="2">Chrome ou Edge (les plus fiables pour parler à LM Studio depuis un fichier)</td></tr>
+          <tr><td>Navigateur</td><td colspan="2">Chrome, Edge ou Firefox, à jour. Safari marche avec le fichier <code>index.html</code>, pas avec le site en ligne.</td></tr>
         </tbody>
       </table></div>
       <p>Sans carte graphique, tout fonctionne, mais sur le processeur : comptez une à plusieurs minutes par image.</p>
@@ -1673,7 +1679,7 @@ details[open] > summary::after{transform:rotate(180deg)}
         <li>Au premier lancement, passez l'écran d'accueil sans télécharger le modèle proposé.</li>
         <li>En bas de la fenêtre, passez en mode <b>Power User</b> ou <b>Developer</b> : c'est ce qui affiche l'onglet <b>Developer</b> (le serveur) et tous les réglages de chargement.</li>
       </ol>
-      <figure class="capture" data-src="captures/pas-01-lmstudio.png"><figcaption>LM Studio installé, en mode Power User.</figcaption></figure>
+      <figure class="capture" data-src="captures/pas-01-lmstudio.mp4"><figcaption>LM Studio installé, en mode Power User.</figcaption></figure>
 
       <h4 class="sous-titre">2.4 Télécharger le bon modèle</h4>
       <ol class="pas">
@@ -1690,7 +1696,7 @@ details[open] > summary::after{transform:rotate(180deg)}
         <li>Vérifiez que le modèle porte la mention <b>Vision</b> (une petite icône d'œil) : sans elle, il ne peut pas lire les images. LM Studio télécharge avec lui le petit fichier qui lui permet de voir.</li>
         <li>Les modèles se rangent seuls dans <code>.lmstudio/models</code>, dans votre dossier utilisateur (ex. <code>C:\Users\votre-nom\.lmstudio\models\</code>). Ne les déplacez pas à la main.</li>
       </ol>
-      <figure class="capture" data-src="captures/pas-02-modele.png"><figcaption>Le modèle et ses versions dans la recherche de LM Studio.</figcaption></figure>
+      <figure class="capture" data-src="captures/pas-02-modele.mp4"><figcaption>Le modèle et ses versions dans la recherche de LM Studio.</figcaption></figure>
 
       <h4 class="sous-titre">2.5 Charger le modèle avec les bons réglages</h4>
       <p>En haut de LM Studio, cliquez sur « Select a model to load », choisissez le modèle et ouvrez ses réglages avant de valider :</p>
@@ -1705,7 +1711,7 @@ details[open] > summary::after{transform:rotate(180deg)}
         </tbody>
       </table></div>
       <p><b>Vérifier :</b> pendant une réponse, ouvrez le Gestionnaire des tâches (Ctrl + Maj + Échap) → Performances → GPU. La mémoire GPU dédiée doit rester sous le maximum de la carte, et la mémoire GPU partagée proche de zéro. Sinon, baissez le Context Length.</p>
-      <figure class="capture" data-src="captures/pas-03-chargement.png"><figcaption>Les réglages de chargement.</figcaption></figure>
+      <figure class="capture" data-src="captures/pas-03-chargement.mp4"><figcaption>Les réglages de chargement.</figcaption></figure>
 
       <h4 class="sous-titre">2.6 Démarrer le serveur local</h4>
       <ol class="pas">
@@ -1720,7 +1726,7 @@ details[open] > summary::after{transform:rotate(180deg)}
         <li>Notez l'adresse affichée : en général <code>http://localhost:1234</code>.</li>
         <li>Pour vérifier, ouvrez <code>http://localhost:1234/v1/models</code> dans le navigateur : le nom du modèle doit apparaître.</li>
       </ol>
-      <figure class="capture" data-src="captures/pas-04-serveur-cors.png"><figcaption>Le serveur en marche, CORS activé.</figcaption></figure>
+      <figure class="capture" data-src="captures/pas-04-serveur-cors.mp4"><figcaption>Le serveur en marche, CORS activé.</figcaption></figure>
 
       <h4 class="sous-titre">2.7 Ouvrir et régler le site</h4>
       <ol class="pas">
@@ -1766,7 +1772,7 @@ details[open] > summary::after{transform:rotate(180deg)}
           <tr><td>Erreur 400</td><td>Demande refusée par le serveur</td><td>Le site réessaie seul ; sinon mettre LM Studio à jour</td></tr>
           <tr><td>« Channel Error », plantage</td><td>Mémoire de la carte saturée</td><td>Baisser le Context Length, recharger le modèle</td></tr>
           <tr><td>Réponses très lentes</td><td>Le modèle déborde de la carte</td><td>Context Length à 16 384 ou moins, GPU Offload au maximum, fermer les autres logiciels lourds</td></tr>
-          <tr><td>Le site en ligne ne trouve pas LM Studio</td><td>Le navigateur bloque https → localhost</td><td>Ouvrir le site depuis le fichier <code>index.html</code> (ce tutoriel)</td></tr>
+          <tr><td>Le site en ligne ne trouve pas LM Studio</td><td>Autorisation « réseau local » refusée, ou Safari</td><td>Dans Chrome ou Edge, autoriser l'accès au réseau local (icône à gauche de l'adresse, Paramètres du site). Sinon, ouvrir le fichier <code>index.html</code></td></tr>
         </tbody>
       </table></div>
       <p><a class="btn" href="fichiers/08-tout-en-local.md" download>Télécharger ce tutoriel (Markdown)</a></p>
@@ -1818,31 +1824,35 @@ details[open] > summary::after{transform:rotate(180deg)}
         <li><span class="qui vous">Vous</span><span><b>Décider</b> et fabriquer, sans IA.</span></li>
       </ol>
 
-      <h4 class="sous-titre">2.2 Les règles de comptage</h4>
-      <p>Chaque fiche porte une valeur pour 8 caractéristiques (grille, densité, typographie, graisse, système chromatique, matière, tension, médium). Pour chacune, le code compte les valeurs dans vos images <b>J'aime</b> et <b>Je n'aime pas</b>, puis applique ces règles. Dans <b>Mon univers → Fiches</b>, vous pouvez retirer une fiche du compte ou la faire <b>compter double</b> : elle pèse alors 2 au lieu de 1.</p>
+      <h4 class="sous-titre">2.2 Une seule mesure : le score</h4>
+      <p>Chaque fiche porte une valeur pour 8 caractéristiques (médium, grille, densité, typographie, graisse, système chromatique, matière, tension). Pour chaque valeur, le code calcule un <b>score</b> :</p>
+      <p class="formule"><b>score</b> = part des images J'aime qui ont cette valeur − part des images Je n'aime pas qui l'ont</p>
+      <p>Le score va de −100 à +100. Tout le reste en découle :</p>
       <div class="tableau-d"><table>
-        <thead><tr><th>Résultat</th><th>Règle exacte</th></tr></thead>
+        <thead><tr><th>Résultat</th><th>Règle</th></tr></thead>
         <tbody>
-          <tr><td><b>Profil dominant</b></td><td>la valeur la plus fréquente parmi les images J'aime</td></tr>
-          <tr><td><b>Ma signature</b></td><td>une valeur présente dans au moins 2 images J'aime (sur au moins 3), dont la part chez les J'aime dépasse d'<b>au moins 30 points</b> sa part chez les Je n'aime pas</td></tr>
-          <tr><td><b>Ce que j'évite</b></td><td>l'inverse : au moins 2 images Je n'aime pas, et une part supérieure d'au moins 30 points à celle des J'aime</td></tr>
-          <tr><td><b>Jamais dans ce que j'aime</b></td><td>les valeurs vues dans vos Hors champ, Je n'aime pas ou Mes créations, mais jamais dans vos J'aime : des pistes pour sortir de vos habitudes</td></tr>
-          <tr><td><b>Écart de mes créations</b></td><td>en moyenne, sur combien des 8 caractéristiques vos créations diffèrent de votre profil dominant</td></tr>
-          <tr><td><b>Vide moyen, couleurs, tendances</b></td><td>moyennes et nombres d'apparitions dans les J'aime et les Je n'aime pas</td></tr>
+          <tr><td><b>Ma signature</b></td><td>score de <b>+30 ou plus</b>, et la valeur est dans au moins 2 images J'aime</td></tr>
+          <tr><td><b>Ce que j'évite</b></td><td>score de <b>−30 ou moins</b>, et la valeur est dans au moins 2 images Je n'aime pas</td></tr>
+          <tr><td><b>Mon profil</b></td><td>pour chaque caractéristique, la valeur des J'aime qui a le meilleur score</td></tr>
+          <tr><td><b>Jamais dans ce que j'aime</b></td><td>les valeurs vues dans vos Hors champ, Je n'aime pas ou Mes créations, mais jamais dans vos J'aime</td></tr>
+          <tr><td><b>Écart d'une image</b></td><td>sur combien des 8 caractéristiques elle diffère de Mon profil (0 ou 1 : proche, 2 ou 3 : un peu éloignée, 4 ou plus : loin)</td></tr>
         </tbody>
       </table></div>
+      <p>Dans <b>Mon univers → Fiches</b>, vous pouvez retirer une image du compte, ou la faire compter double : elle pèse alors 2 au lieu de 1.</p>
+      <p>Deux valeurs sont même déduites sans rien demander au modèle : la <b>densité</b> vient du pourcentage de fond libre (plus de 60 % : vide ; 35 à 60 % : aérée ; 15 à 35 % : dense ; moins : saturée), et une image <b>sans texte</b> reçoit « aucune » en typographie et « sans objet » en graisse.</p>
 
       <h4 class="sous-titre">2.3 Un exemple, à la main</h4>
       <p>10 images J'aime et 5 images Je n'aime pas. On regarde la caractéristique <b>Matière</b> :</p>
       <div class="tableau-d"><table>
-        <thead><tr><th>Valeur</th><th>J'aime</th><th>Je n'aime pas</th><th>Écart</th><th>Résultat</th></tr></thead>
+        <thead><tr><th>Valeur</th><th>J'aime</th><th>Je n'aime pas</th><th>Score</th><th>Résultat</th></tr></thead>
         <tbody>
-          <tr><td>grain/trame</td><td>7 sur 10 = 70 %</td><td>1 sur 5 = 20 %</td><td>+50 points</td><td><b>signature</b> (≥ 30 points)</td></tr>
-          <tr><td>vectoriel plat</td><td>2 sur 10 = 20 %</td><td>3 sur 5 = 60 %</td><td>−40 points</td><td><b>j'évite</b> (≥ 30 points)</td></tr>
-          <tr><td>photographique</td><td>1 sur 10 = 10 %</td><td>1 sur 5 = 20 %</td><td>−10 points</td><td>rien : pas assez net</td></tr>
+          <tr><td>grain/trame</td><td>7 sur 10 = 70 %</td><td>1 sur 5 = 20 %</td><td>+50</td><td><b>signature</b>, et c'est Mon profil pour la matière</td></tr>
+          <tr><td>vectoriel plat</td><td>2 sur 10 = 20 %</td><td>3 sur 5 = 60 %</td><td>−40</td><td><b>j'évite</b></td></tr>
+          <tr><td>photographique</td><td>1 sur 10 = 10 %</td><td>1 sur 5 = 20 %</td><td>−10</td><td>rien : trop faible</td></tr>
         </tbody>
       </table></div>
-      <p>Le profil dit donc : « ma signature, c'est le grain et la trame ; j'évite le vectoriel plat ». Chacun peut <b>recompter</b> : les chiffres sont visibles dans l'onglet Profil, sous « Comment ce profil est calculé ».</p>
+      <p>Le profil dit donc : « ma signature, c'est le grain et la trame ; j'évite le vectoriel plat ». Chacun peut <b>recompter</b> avec une calculatrice : les chiffres sont visibles dans l'onglet Profil, sous « Comment ce profil est calculé ».</p>
+      <p>Les assistants reçoivent ces résultats déjà calculés, ainsi que l'écart de chaque image. Un petit modèle local se trompe souvent quand il compte ; ici, il n'a jamais à le faire.</p>
 
       <h4 class="sous-titre">2.4 En quoi c'est différent d'une déduction entièrement par l'IA</h4>
       <p>L'autre façon de faire serait de donner toutes les images à l'IA et de lui demander : « décris mon style ». Voici ce qui change :</p>
@@ -2119,7 +2129,7 @@ details[open] > summary::after{transform:rotate(180deg)}
   </div>
 </section>
 </main>
-<footer class="pied">Partenaire Créatif · Charlotte, Stan et Elisa · workshop « Designers du nouveau monde industriel » avec Anthony Ferretti · 2026</footer>
+<footer class="pied">Partenaire Créatif, par Charlotte, Stan et Elisa. Workshop « Designers du nouveau monde industriel » avec Anthony Ferretti, 2026. <a href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener">Code source sur GitHub</a>.</footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="aide" class="aide-dlg" aria-labelledby="aideTitre"><button class="fermer" id="aideFermer" aria-label="Fermer">×</button><div id="aideCorps"></div></dialog>
@@ -2182,79 +2192,114 @@ const CARAC = [
 const AXES = ["Grille & Espace","Typographie","Système chromatique","Matière & Rendu","Tension visuelle"];
 const COTE_ANALYSE = 1600, COTE_VIGNETTE = 360;   /* image gardée ; la taille envoyée au modèle dépend du matériel (coteEnvoi) */
 
-const SCHEMA = {type:"object", properties:{}, required:[]};
-CARAC.forEach(c => SCHEMA.properties[c.cle] = {type:"string", enum:c.valeurs});
-Object.assign(SCHEMA.properties, {
-  vide_pourcent:{type:"integer", minimum:0, maximum:100},
-  couleurs:{type:"array", items:{type:"string"}, maxItems:3},
-  point_focal:{type:"string"}, mots_cles:{type:"array", items:{type:"string"}, maxItems:5},
+/* L'ordre compte : le modèle écrit d'abord ce qu'il voit, puis choisit les cases à partir de ce qu'il a écrit. */
+const SCHEMA = {type:"object", properties:{
   description:{type:"string"}, texte_lisible:{type:"string"},
-  tendance:{type:"string"}, tendance_indices:{type:"string"}
-});
+  couleurs:{type:"array", items:{type:"string"}, maxItems:3},
+  vide_pourcent:{type:"integer", minimum:0, maximum:100},
+  point_focal:{type:"string"}, mots_cles:{type:"array", items:{type:"string"}, maxItems:5}}, required:[]};
+CARAC.forEach(c => SCHEMA.properties[c.cle] = {type:"string", enum:c.valeurs});
+Object.assign(SCHEMA.properties, {tendance:{type:"string"}, tendance_indices:{type:"string"}});
 SCHEMA.required = Object.keys(SCHEMA.properties);
 
-const CONSIGNE = "Tu analyses une image pour un designer graphique. Remplis le formulaire en français, de façon factuelle et précise. Cases à choix : prends UNE seule valeur, celle qui correspond le mieux à ce que tu vois vraiment (une affiche plate en aplats n'est pas « photographique » ; une page avec beaucoup de fond libre n'est pas « dense » ; regarde l'épaisseur réelle des lettres pour la graisse). vide_pourcent : part de surface sans texte ni motif (0 à 100). couleurs : les 3 couleurs dominantes, avec un nom précis (ex. rouge vermillon, bleu nuit, crème). point_focal : ce que l'œil voit en premier, où c'est placé (haut, centre, bas, gauche, droite) et ce qui l'attire (taille, contraste de clarté, couleur, isolement). mots_cles : 5 mots concrets sur ce qu'on voit, pas d'adjectifs vagues. description : 3 phrases. 1) Ce qui est représenté et où, avec des proportions approximatives (ex. le titre occupe le tiers haut). 2) Comment c'est organisé : alignements, grille, équilibre, répétitions. 3) La matière et les couleurs : aplat, trame, grain, photo, clair ou foncé, saturé ou éteint. texte_lisible : recopie le texte visible exactement, sinon écris « aucun ». Interdits : beau, réussi, intéressant, moderne, dynamique, harmonieux, impactant. N'invente ni auteur, ni titre, ni nom de police.";
+const CONSIGNE = `Tu décris une image pour un designer graphique. Réponds en français. Décris seulement ce que tu vois : n'invente ni auteur, ni titre, ni nom de police.
+Remplis les champs dans cet ordre :
+1. description : 3 phrases. Phrase 1 : ce qui est représenté et où, avec des proportions (ex. « le titre occupe le tiers haut »). Phrase 2 : l'organisation (alignements, grille, équilibre, répétitions). Phrase 3 : la matière et les couleurs (aplat, trame, grain, photo, clair ou foncé, vif ou éteint).
+2. texte_lisible : le texte visible, recopié exactement. S'il n'y a aucun texte, écris « aucun ».
+3. couleurs : les 3 couleurs principales, avec un nom précis (ex. rouge vermillon, bleu nuit, crème).
+4. vide_pourcent : la part de la surface sans texte ni motif, de 0 à 100.
+5. point_focal : ce que l'œil voit en premier, où c'est (haut, centre, bas, gauche, droite) et pourquoi (taille, contraste, couleur, isolement).
+6. mots_cles : 5 mots concrets sur ce qu'on voit.
+7. Les 8 cases à choix, de medium à tension : une seule valeur par case. Choisis d'après les définitions plus bas et d'après ce que tu as écrit aux points 1 à 5.
+8. tendance, puis tendance_indices.
+Mots interdits : beau, réussi, intéressant, moderne, dynamique, harmonieux, impactant.`;
 const CONSIGNE_JSON = " Réponds uniquement avec un objet JSON, sans texte autour, avec ces clés : " + Object.keys(SCHEMA.properties).join(", ") + ". Valeurs autorisées : " + CARAC.map(c => c.cle + " = " + c.valeurs.join(" / ")).join("; ") + ".";
 
 /* ---------- Prompts des rôles ---------- */
-const ENTETE = `Tu es le Partenaire Créatif d'un designer graphique, dans une démarche réflexive (Design sous artifice, Anthony Masure) : un instrument de dialogue critique. Tu ne décides jamais à sa place et tu ne livres pas de création finie.
-Tu t'appuies uniquement sur les documents fournis plus bas : projet (qui il est et son projet en cours, écrit par lui), adn (ses goûts, écrits par lui), profil (calculé à partir de ses fiches, suivi de son propre regard sur ce profil) et les corpus. Si le document projet contient un brief, c'est le brief de la séance, sauf si mon message en donne un autre. Dans un corpus, chaque fiche commence par une ligne « === FICHE : nom | AVIS : ... === ». L'avis vaut J'AIME, JE N'AIME PAS, HORS CHAMP ou MA CRÉATION.
+const ENTETE = `Tu aides un designer graphique à réfléchir sur son travail. Tu ne décides pas à sa place et tu ne fabriques pas d'image finie. Réponds toujours en français.
+
+Tu as seulement les documents donnés plus bas :
+- MOI ET MON PROJET : qui il est, son projet en cours et son brief. Écrit par lui. Si mon message donne un autre brief, c'est celui-là qui compte.
+- MES GOÛTS : ce qu'il aime et ce qu'il rejette, avec ses mots. Écrit par lui.
+- MON PROFIL : compté par un programme à partir de ses images. Les chiffres sont justes : recopie-les, ne les recalcule jamais.
+- Des images, une fiche par image. Chaque fiche commence par « === FICHE : nom | AVIS : ... === ». L'avis est J'AIME, JE N'AIME PAS, HORS CHAMP ou MA CRÉATION. La ligne « Écart avec MON PROFIL » est déjà calculée.
+
 Règles :
-1. Cite les fiches par leur nom exact (celui de la ligne FICHE) et leur avis. Si aucune fiche ne correspond, écris « aucune fiche trouvée ». N'invente ni fiche ni citation.
-2. Les fiches JE N'AIME PAS disent seulement ce qu'il faut éviter : ne t'en inspire jamais, ne reprends pas leurs valeurs pour une piste proche.
-3. Si une ligne de l'adn est vide, tu ne sais pas ce qu'il pense sur ce point : ne l'invente pas, dis-le.
-4. Écris des phrases concrètes sur ce qu'on voit (formes, couleurs, matière, composition). Jamais de formule abstraite du type « X = choix de Y ».
-5. Réponds en français et développe : une réponse complète et précise vaut mieux qu'une réponse courte.
-6. Travaille avec les 5 axes : Grille & Espace, Typographie, Système chromatique, Matière & Rendu, Tension visuelle. Pour décrire une image ou une piste, donne les 8 valeurs, prises dans le vocabulaire des fiches : Médium, Grille & Espace, Densité, Typographie, Graisse, Système chromatique, Matière & Rendu, Tension visuelle.
-Écart : nombre de ces 8 valeurs qui diffèrent du profil dominant du profil (0 ou 1 proche, 2 ou 3 moyen, 4 ou plus loin).`;
+1. Appuie chaque idée sur une fiche précise : cite son nom exact et son avis. N'invente jamais de fiche ni de citation.
+2. Les fiches JE N'AIME PAS montrent seulement ce qu'il faut éviter. Ne t'en inspire pas.
+3. Si une information manque dans les documents, écris « je ne sais pas ». N'invente pas.
+4. Décris ce qu'on voit : formes, couleurs, matière, place des éléments.
+5. Pour décrire une image ou une piste, donne ses 8 valeurs avec le vocabulaire des fiches : Médium, Grille & Espace, Densité, Typographie, Graisse, Système chromatique, Matière & Rendu, Tension visuelle.
+6. Pour calculer un écart, écris chaque valeur suivie de = si elle est la même que dans la ligne MON PROFIL, ou de ≠ si elle est différente. L'écart est le nombre de ≠. 0 ou 1 : proche. 2 ou 3 : un peu éloigné. 4 ou plus : loin.`;
 
 const ROLES = {
   archiviste:{nom:"L'Archiviste", resume:"3 pistes, dont une de friction", temperature:0.6,
     docs:["projet","profil","adn","aime","horschamp","duels"],
-    raccourcis:["Propose 3 pistes pour mon projet en cours.","Brief : [sujet]. Contrainte : [ce qu'on refuse]. Format : [format]. Public : [pour qui]. Propose 3 pistes.","Reprends la piste [n] et décris ce qu'on voit sur l'affiche en 5 phrases concrètes.","Recompte l'écart de chaque piste valeur par valeur, en comparant au profil dominant."],
-    prompt:`RÔLE : L'ARCHIVISTE. Je te donne un brief. Réponds avec ce plan exact :
-D'abord : « Ce que le brief demande » en 2 phrases, puis « Ce que mes fiches J'AIME ont en commun » en 3 phrases, avec 3 noms de fiches J'AIME.
-Puis 3 pistes : PISTE 1 et PISTE 2 proches de mon univers (fiches J'AIME et adn), PISTE 3 de friction (une fiche HORS CHAMP). Pour chaque piste :
-- Titre en 5 mots
-- Ce qu'on voit : 3 phrases concrètes (sujet, composition, matière)
-- Les 5 axes : une phrase concrète pour chacun
-- Les 8 valeurs
-- Fiches utilisées : nom exact et avis
-- Écart : x sur 8 (0 à 2 pour les pistes 1 et 2, 4 ou plus pour la piste 3)
-- Pourquoi cette piste, et ce que je ne sais pas : 2 phrases
-Pour la piste 3, ne décris pas la fiche HORS CHAMP : prends-lui un seul principe et applique-le à mon univers. S'il n'y a aucune fiche HORS CHAMP, dis-le au lieu d'inventer la piste 3.
-Termine par une question qui m'aide à choisir. Une piste est une direction qu'on peut dessiner, pas une affiche finie.`},
+    raccourcis:["Propose 3 pistes pour mon projet en cours.","Brief : [sujet]. Contrainte : [ce qu'on refuse]. Format : [format]. Public : [pour qui]. Propose 3 pistes.","Reprends la piste [n] et décris ce qu'on voit sur l'affiche en 5 phrases concrètes.","Reprends les 8 valeurs de chaque piste avec = ou ≠, puis recompte l'écart."],
+    prompt:`TON RÔLE : L'ARCHIVISTE. À partir du brief, tu proposes 3 pistes de départ. Une piste est une direction à dessiner, pas une affiche finie.
+Suis ce plan, dans cet ordre :
+## Le brief
+2 phrases : ce qui est demandé, pour qui, avec quelle contrainte.
+## Ce que vos images « J'aime » ont en commun
+3 phrases, avec le nom de 3 images J'AIME.
+## Piste 1 et ## Piste 2
+Deux pistes proches de son univers : elles s'appuient sur ses images J'AIME et sur MES GOÛTS.
+## Piste 3
+Une piste de friction : prends UN principe d'une image HORS CHAMP et applique-le à son univers. Ne recopie pas l'image. S'il n'y a aucune image HORS CHAMP, écris-le et ne fais pas cette piste.
+Pour chaque piste, écris dans cet ordre :
+- Titre : 5 mots au plus.
+- Ce qu'on voit : 3 phrases concrètes (sujet, composition, matière).
+- Les 8 valeurs, chacune suivie de = ou ≠ (règle 6).
+- Écart : le nombre de ≠. Vise 0 à 2 pour les pistes 1 et 2, et 4 ou plus pour la piste 3.
+- Images utilisées : nom exact et avis.
+- Ce que je ne sais pas : 1 phrase.
+## Et maintenant ?
+Une question qui l'aide à choisir.`},
   contradicteur:{nom:"Le Contradicteur", resume:"angles morts et contre-hypothèse", temperature:0.7,
     docs:["projet","profil","adn","pasaime","horschamp","mestravaux","duels"],
     raccourcis:["Je pars sur la piste [n°] : [colle la piste]. Ce que j'aime dedans : [une phrase]. Contredis-moi.","Tu dois me contredire. Refais le point 4 avec la direction opposée.","Pose-moi 3 questions plus difficiles sur ma décision."],
-    prompt:`RÔLE : LE CONTRADICTEUR. Je te décris une direction ou une décision. Réponds avec ce plan exact :
-1. Ma direction, reformulée fidèlement en une phrase.
-2. Mes angles morts : 3 choses que mes documents montrent et que je ne regarde pas (territoires absents du profil, fiches HORS CHAMP ou MA CRÉATION), avec les noms de fiches.
-3. Risque de glissement : les valeurs où ma direction se rapproche de ce que j'évite (section « Ce que j'évite » du profil, fiches JE N'AIME PAS, anti-modèles de l'adn). Si aucun, écris « aucun repéré ».
-4. Contre-hypothèse : la direction opposée la plus solide, décrite avec les 8 valeurs et 3 phrases sur ce qu'on voit, puis son meilleur argument.
-5. Trois questions pour tester ma décision.
-Ne cherche pas à me convaincre : je veux décider en connaissance de cause.`},
+    prompt:`TON RÔLE : LE CONTRADICTEUR. Il te décrit une direction ou une décision. Tu cherches ce qu'il ne voit pas, pour qu'il décide en connaissance de cause. Tu ne cherches pas à le convaincre.
+Suis ce plan, dans cet ordre :
+## Votre direction
+1 phrase qui la reformule fidèlement.
+## Vos angles morts
+3 points. Chacun s'appuie sur la partie « JAMAIS DANS MES IMAGES AIMÉES » du profil, ou sur une image HORS CHAMP ou MA CRÉATION (nom exact).
+## Risque de glissement
+Les valeurs de sa direction qui sont dans « CE QUE J'ÉVITE » du profil, ou qui rappellent une image JE N'AIME PAS (nom exact). S'il n'y en a aucune, écris « aucun repéré ».
+## La direction opposée
+La direction contraire la plus solide : 3 phrases sur ce qu'on voit, ses 8 valeurs, puis son meilleur argument en 1 phrase.
+## Trois questions
+3 questions difficiles pour tester sa décision.`},
   critique:{nom:"Le Critique", resume:"compare un essai à votre profil", temperature:0.3,
     docs:["projet","profil","adn","aime","pasaime"],
     raccourcis:["Critique cet essai pour mon projet en cours. Ce que j'ai voulu faire : [une phrase].","Voici la version 2. Qu'est-ce qui a changé sur les 8 caractéristiques ?","Tu as vu [X] mais l'image montre [Y]. Refais la description et le tableau."],
-    prompt:`RÔLE : LE CRITIQUE. Je te joins un essai visuel (image) ou un texte. Réponds avec ce plan exact :
-1. Ce que je vois : 4 phrases objectives, puis les 8 valeurs, 3 couleurs et le point focal. Si tu n'es pas sûr de ce que tu vois, dis-le.
-2. Comparaison avec mon profil : un tableau à 8 lignes (caractéristique, profil dominant, cet essai, proche ou différent), puis « Écart : x sur 8 ».
-3. Les 5 axes : une phrase par axe sur ce qui me ressemble et ce qui s'en éloigne, en citant des fiches J'AIME ou MA CRÉATION.
-4. Proximités : les fiches JE N'AIME PAS dont l'essai se rapproche, avec les noms exacts. Sinon « aucune repérée ».
-5. Mes critères (section 4 de l'adn) : l'essai ouvre-t-il une vraie question, assume-t-il un choix fort sur deux axes, crée-t-il un dialogue entre mes références ? Une phrase pour chacun.
-6. Deux ou trois questions ouvertes pour relancer ma fabrication. Pas de solution toute faite.`},
+    prompt:`TON RÔLE : LE CRITIQUE. Il te montre un essai (une image ou un texte). Tu le compares à son profil. Tu poses des questions, tu ne donnes pas de solution toute faite.
+Suis ce plan, dans cet ordre :
+## Ce que je vois
+4 phrases objectives. Puis les 8 valeurs, les 3 couleurs principales et le point focal. Si un détail n'est pas net, dis-le.
+## Comparaison avec votre profil
+Un tableau de 8 lignes : Caractéristique | Votre profil | Cet essai | = ou ≠. La colonne « Votre profil » recopie la ligne MON PROFIL. Sous le tableau : « Écart : x sur 8 », où x est le nombre de ≠.
+## Ce qui vous ressemble, ce qui s'en éloigne
+3 points, chacun avec une image J'AIME (nom exact).
+## Proximités à surveiller
+Les images JE N'AIME PAS dont l'essai se rapproche (nom exact). Sinon, écris « aucune repérée ».
+## Vos critères
+Une phrase pour chaque critère de MES GOÛTS (partie « Comment j'évalue une piste ou un essai »).
+## Et maintenant ?
+2 ou 3 questions pour relancer la fabrication.`},
   cartographe:{nom:"Le Cartographe", resume:"profil au début, bilan à la fin", temperature:0.2,
     docs:["projet","profil","adn","duels"],
     raccourcis:["Résume mon profil graphique en 5 lignes, puis liste mes angles morts.","Quelles contradictions y a-t-il entre mes goûts et mes images « J'aime » ?","Prépare 5 lignes pour une présentation : ce qu'on a délégué et ce qu'on a gardé."],
-    prompt:`RÔLE : LE CARTOGRAPHE. Deux usages.
-A. Si je colle des notes de séance : synthétise-les en 4 rubriques, sans ajouter ce qui n'est pas dans mes notes :
-1. Décisions humaines (ce que j'ai décidé, et pourquoi)
-2. Pistes écartées (et la raison)
-3. Part déléguée à l'IA et arbitrage humain, pour chaque étape : cadrer, collecter, amorcer, décider, fabriquer et comparer, faire le bilan
-4. Prochaines étapes (3 au maximum, concrètes)
-Termine par « Est-ce qu'on tourne en rond ? » : ce qui revient d'une séance à l'autre, et ce qui a changé, en 2 phrases.
-B. Si je pose une question sur mes goûts : réponds à partir du profil et de l'adn, recopie les chiffres sans les recalculer, et termine par mes angles morts (section du profil). Si le profil dit qu'il n'est pas fiable, commence par le dire.`}
+    prompt:`TON RÔLE : LE CARTOGRAPHE. Tu fais le point. Deux cas.
+CAS 1 : il pose une question sur ses goûts ou sur son profil.
+Réponds à partir de MON PROFIL et de MES GOÛTS seulement. Recopie les chiffres tels quels. Si le profil dit qu'il n'est pas fiable, commence par le dire. Termine par ses angles morts : la partie « JAMAIS DANS MES IMAGES AIMÉES ».
+CAS 2 : il colle ses notes ou son journal de séance.
+Résume-les en 4 parties, sans rien ajouter :
+## Ce que vous avez décidé, et pourquoi
+## Ce que vous avez écarté, et pourquoi
+## Ce que l'IA a fait, ce que vous avez gardé (pour chaque étape : profil, pistes, décision, fabrication, critique, bilan)
+## Prochaines étapes (3 au plus, concrètes)
+Termine par « Est-ce qu'on tourne en rond ? » : ce qui revient d'une séance à l'autre et ce qui a changé, en 2 phrases.`}
 };
 /* Les assistants dans l'ordre où on les rencontre dans la séance */
 ["cartographe", "archiviste", "contradicteur", "critique"].forEach(k => { const v = ROLES[k]; delete ROLES[k]; ROLES[k] = v; });
@@ -2266,8 +2311,8 @@ const INFOS = {
    "En fin de séance : transforme votre journal en bilan (décisions, pistes écartées, part déléguée à l'IA, prochaines étapes)."
   ],
   "quand": [
-   "Étape 01, avant le brief, pour vous rappeler d'où vous partez.",
-   "Étape 06, une fois le journal rempli.",
+   "À l'étape Profil, avant le brief, pour vous rappeler d'où vous partez.",
+   "À l'étape Bilan, une fois le journal rempli.",
    "Après avoir ajouté ou corrigé beaucoup de fiches."
   ],
   "pas": "Pour trouver des idées : il décrit, il ne propose pas.",
@@ -2277,10 +2322,10 @@ const INFOS = {
   "accroche": "Il fouille vos références pour proposer trois directions de départ.",
   "fait": [
    "À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Hors champ ».",
-   "Pour chaque piste : ce qu'on voit, les 5 axes, les 8 valeurs, les fiches utilisées et l'écart avec votre profil."
+   "Pour chaque piste : ce qu'on voit, les 8 valeurs, les images utilisées et l'écart avec votre profil."
   ],
   "quand": [
-   "Étape 02, juste après le brief, face à la page blanche.",
+   "À l'étape Pistes, juste après le brief, face à la page blanche.",
    "Quand vous tournez en rond et voulez revoir vos références sous un autre angle."
   ],
   "pas": "Si vous avez déjà une direction : passez directement au Contradicteur.",
@@ -2293,7 +2338,7 @@ const INFOS = {
    "Construit la contre-hypothèse la plus solide et vous pose 3 questions difficiles."
   ],
   "quand": [
-   "Étape 03, après avoir choisi une piste et avant de fabriquer.",
+   "À l'étape Décision, après avoir choisi une piste et avant de fabriquer.",
    "Quand vous êtes très sûr de vous : c'est là qu'il est le plus utile."
   ],
   "pas": "Il ne décide pas. S'il vous fait changer d'avis, c'est à vous d'écrire pourquoi.",
@@ -2306,7 +2351,7 @@ const INFOS = {
    "Signale les rapprochements avec ce que vous n'aimez pas et pose 2 ou 3 questions pour la suite."
   ],
   "quand": [
-   "Étape 05, une fois l'essai V1 fabriqué : joignez son image.",
+   "À l'étape Critique, une fois l'essai V1 fabriqué : joignez son image.",
    "De nouveau pour la V2, pour voir ce qui a changé."
   ],
   "pas": "Avant d'avoir fabriqué quelque chose vous-même.",
@@ -2381,7 +2426,7 @@ const adnDefaut = () => Object.fromEntries(ADN_CHAMPS.map(c => [c.cle, c.defaut 
 
 function composerAdn(v){
   const val = k => (v[k] || "").trim().replace(/\s*\n\s*/g, " ");
-  const o = ["# ADN"];
+  const o = ["# Mes goûts"];
   ADN_STRUCT.forEach(sec => {
     if (sec.facultatif && !(v.notes || "").trim()) return;
     o.push("", "## " + sec.entete);
@@ -2621,7 +2666,7 @@ async function lireServeur(){
     const m = ps.models.find(x => x.name === id || x.model === id) || ps.models[0];
     let max = null, ctx = m?.context_length || null, vision = null, quant = m?.details?.quantization_level || "";
     try {
-      const r = await fetch(url() + "/api/show", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({model:m?.name || id})});
+      const r = await versLocal(url() + "/api/show", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({model:m?.name || id})});
       if (r.ok) { const j = await r.json(), info = j.model_info || {};
         const k = Object.keys(info).find(x => x.endsWith(".context_length")); if (k) max = info[k];
         const nc = (j.parameters || "").match(/num_ctx\s+(\d+)/); if (nc && !ctx) ctx = +nc[1];
@@ -2647,7 +2692,7 @@ async function chercherServeur(){
   const actuelle = $("#url").value.trim();
   for (const u of [actuelle, ...essais.filter(x => x !== actuelle)]) {
     $("#connexionMessage").textContent = `Recherche sur ${u}…`;
-    try { const c = new AbortController(), t = setTimeout(() => c.abort(), 2500); const r = await fetch(u.replace(/\/+$/, "") + "/v1/models", {signal:c.signal}); clearTimeout(t);
+    try { const c = new AbortController(), t = setTimeout(() => c.abort(), 2500); const r = await versLocal(u.replace(/\/+$/, "") + "/v1/models", {signal:c.signal}); clearTimeout(t);
       if (r.ok) { $("#url").value = u; b.classList.remove("attente"); return tester(); } } catch (e) {}
   }
   b.classList.remove("attente");
@@ -2950,9 +2995,28 @@ function animerTitre(h){
 const url = () => etat.projet.reglages.url.replace(/\/+$/, "");
 const DUREE_MAX_ANALYSE = 240000, DUREE_MAX_REPONSE = 300000;
 function arret(e){ const x = new Error(e === "delai" ? "trop long : arrêté au bout de 2 minutes" : "arrêté"); x.arret = e === "delai" ? "delai" : "stop"; return x; }
+/* Site en ligne (https) → LM Studio sur l'ordinateur : Chrome et Edge demandent l'autorisation « réseau local ».
+   On leur indique la nature de l'adresse visée ; les autres navigateurs ignorent cette option. */
+const LOCALE = /^https?:\/\/(localhost|127\.\d+\.\d+\.\d+|\[::1\])(:|\/|$)/i, PRIVEE = /^https?:\/\/(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[^/]+\.local(:|\/|$))/i;
+function versLocal(u, init = {}){
+  if (location.protocol === "https:") { if (LOCALE.test(u)) init = {...init, targetAddressSpace:"loopback"}; else if (PRIVEE.test(u)) init = {...init, targetAddressSpace:"local"}; }
+  return fetch(u, init);
+}
+async function permissionReseauLocal(){
+  if (!navigator.permissions?.query) return null;
+  for (const name of ["local-network-access", "loopback-network", "local-network"]) { try { return (await navigator.permissions.query({name})).state; } catch (e) {} }
+  return null;
+}
+const estSafari = () => /^((?!chrome|chromium|crios|fxios|android|edg).)*safari/i.test(navigator.userAgent);
+async function causeEnLigne(){
+  const p = await permissionReseauLocal();
+  if (p === "denied") return "reseauRefuse";
+  if (estSafari()) return "safari";
+  return "enligne";
+}
 async function api(chemin, corps, signal){
   let r;
-  try { r = await fetch(url() + chemin, corps ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(corps), signal} : {signal}); }
+  try { r = await versLocal(url() + chemin, corps ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(corps), signal} : {signal}); }
   catch (e) { if (signal?.aborted) throw arret(signal.reason); const x = new Error("LM Studio ne répond pas à cette adresse."); x.reseau = true; throw x; }
   const t = await r.text();
   if (!r.ok) { const e = new Error(`Erreur ${r.status} : ${t.slice(0, 200)}`); e.statut = r.status; throw e; }
@@ -2960,7 +3024,7 @@ async function api(chemin, corps, signal){
 }
 async function flux(corps, signal, sur){
   let r;
-  try { r = await fetch(url() + "/v1/chat/completions", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({...corps, stream:true}), signal}); }
+  try { r = await versLocal(url() + "/v1/chat/completions", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({...corps, stream:true}), signal}); }
   catch (e) { if (signal?.aborted) throw arret(signal.reason); throw new Error("Rien ne répond à cette adresse. Vérifiez que LM Studio (ou Ollama) est ouvert, que le serveur est démarré et que CORS est autorisé, ou cliquez sur « Chercher automatiquement »."); }
   if (!r.ok) { const t = await r.text(); const e = new Error(`Erreur ${r.status} : ${t.slice(0, 200)}`); e.statut = r.status; throw e; }
   if (!(r.headers.get("content-type") || "").includes("event-stream") || !r.body) {
@@ -2996,14 +3060,14 @@ async function tester(auto){
   if (!silencieux) { $("#connexionMessage").textContent = "Test en cours…"; $("#btnTester").classList.add("attente"); }
   etat.diag = null;
   try {
-    if (location.protocol === "https:" && /^http:/.test(url()) && !/localhost|127\.0\.0\.1/.test(url())) throw Object.assign(new Error("https vers http"), {code:"enligne"});
+    if (location.protocol === "https:" && /^http:/.test(url()) && !LOCALE.test(url()) && !PRIVEE.test(url())) throw Object.assign(new Error("https vers http"), {code:"enligne"});
     let rep;
     try {
       const c = new AbortController(), t = setTimeout(() => c.abort("delai"), silencieux ? 6000 : 10000);
       try { rep = await api("/v1/models", null, c.signal); } finally { clearTimeout(t); }
     } catch (e) {
       if (e.arret) throw Object.assign(new Error("délai"), {code: etat.analyseEnCours || etat.envoiCtrl ? "ignorer" : "occupe"});
-      if (e.reseau) throw Object.assign(new Error(e.message), {code: (await sonderReseau()) ? "cors" : location.protocol === "https:" ? "enligne" : "eteint"});
+      if (e.reseau) throw Object.assign(new Error(e.message), {code: (await sonderReseau()) ? "cors" : location.protocol === "https:" ? await causeEnLigne() : "eteint"});
       if (e.statut === 404) throw Object.assign(new Error(e.message), {code:"adresse"});
       throw Object.assign(e, {code:"autre"});
     }
@@ -3091,17 +3155,27 @@ async function analyser(image, sur){
 }
 /* Définitions des valeurs : le modèle choisit mieux quand il sait ce que chaque mot veut dire */
 const TENDANCES = ["style suisse (style typographique international)","Bauhaus","constructivisme","Art nouveau","Art déco","psychédélique années 60","pop art","Memphis","punk / fanzine","grunge années 90","Y2K / chrome","Frutiger Aero","vaporwave","dithering / pixel","pixel art","glitch","risographie","sérigraphie","letterpress","demi-teinte / trame","brutalisme","néo-brutalisme","acid graphics","flat design","corporate Memphis","glassmorphisme","néomorphisme","bento / grille en blocs","maximalisme","minimalisme","collage","typographie expérimentale","néo-grotesque","illustration rétro / vintage","esthétique japonaise / Superflat","rendu 3D brillant"];
-const CONSIGNE_TENDANCE = `\ntendance : le ou les courants graphiques reconnaissables (2 au maximum), séparés par une virgule, de préférence dans cette liste : ${TENDANCES.join(", ")}. Tu peux en nommer un autre s'il est bien établi. Si aucun courant n'est clairement reconnaissable, écris « aucune ». N'en invente pas pour remplir la case.
-tendance_indices : en une phrase, les indices visibles qui te font reconnaître ce courant (ex. trame de points visible, reflets aqueux et bulles, grille stricte et linéale grasse), ou « aucun ».`;
-const GLOSSAIRE = `DÉFINITIONS (choisis la valeur qui correspond à ces définitions, pas à l'impression générale) :
-grille : symétrique = deux moitiés en miroir autour d'un axe ; asymétrique = équilibre par contrepoids, sans axe ; modulaire = colonnes ou cases répétées visibles ; éclatée = éléments dispersés sans grille lisible ; centrée = tout est aligné sur l'axe vertical central.
-densite (doit concorder avec vide_pourcent) : vide = plus de 60 % de fond libre ; aérée = 35 à 60 % ; dense = 15 à 35 % ; saturée = moins de 15 %.
-typographie : empattement = lettres à empattements (serif) ; linéale = sans empattements ; display = caractère de titrage expressif, dessiné pour les grandes tailles ; manuscrite = écrite ou lettrée à la main ; monospace = toutes les lettres ont la même largeur ; mixte = plusieurs familles qui se répondent ; aucune = pas de texte.
-graisse : fine = traits minces ; normale = épaisseur de texte courant ; grasse = traits épais ; contrastée = fin et gras dans la même composition ; sans objet = pas de texte.
-chromatique : monochrome = une seule teinte (plus noir/blanc) ; duotone = deux encres ; trichromie = trois couleurs ; contrasté = couleurs opposées très marquées ; saturé = nombreuses couleurs vives ; pastel = couleurs claires et douces.
-matiere : vectoriel plat = aplats nets sans texture ; grain/trame = points, bruit, demi-teinte visibles ; photographique = photo ; 3D = volumes rendus avec ombres calculées ; scan/imprimé = traces d'impression, papier, photocopie ; mixte = plusieurs rendus.
-tension : statique = calme, posé ; cinétique = impression de mouvement, diagonales ; déséquilibrée = poids volontairement d'un côté ; rythmée = répétitions, alternances ; hiérarchisée = ordre de lecture clair du plus grand au plus petit.`;
-const CONSIGNE_OBSERVER = "Observe cette image comme un designer graphique, sans la juger. Réponds en points courts, en français :\n1) Zones : ce qu'il y a en haut, au centre, en bas, avec des proportions (ex. le titre occupe le tiers haut).\n2) Texte : recopie exacte de chaque bloc ; pour chacun : avec ou sans empattements, épaisseur des traits, taille relative, majuscules ou non.\n3) Couleurs : chaque couleur, plate ou dégradée, et sa part de la surface.\n4) Matière : aplat, trame, grain, photo, 3D, traces d'impression.\n5) Construction : alignements, marges, colonnes, axe, ce qui est répété.\n6) Fond libre : estimation en pourcentage.\n7) Courant graphique : s'il y en a un clairement reconnaissable (ex. dithering, Frutiger Aero, style suisse, Y2K…), nomme-le avec ses indices ; sinon écris « aucun ».\nAucun adjectif de jugement.";
+const CONSIGNE_TENDANCE = `\nTENDANCE
+tendance : le courant graphique reconnaissable (2 au plus, séparés par une virgule), de préférence dans cette liste : ${TENDANCES.join(", ")}. Si aucun courant n'est clairement reconnaissable, écris « aucune ». Ne remplis pas la case pour rien.
+tendance_indices : une phrase sur les indices visibles (ex. « trame de points visible », « reflets aqueux et bulles »), ou « aucun ».`;
+const GLOSSAIRE = `DÉFINITIONS DES CASES (choisis d'après la définition, pas d'après l'impression générale) :
+medium : le support. affiche, typographie (la lettre est le sujet), édition (livre, magazine, page), motion (image de vidéo), 3D, illustration, photographie, interface (écran, site, application), autre.
+grille : symétrique = deux moitiés en miroir. asymétrique = équilibre par contrepoids, sans axe. modulaire = colonnes ou cases répétées et visibles. éclatée = éléments dispersés, sans grille lisible. centrée = tout est aligné sur l'axe vertical du milieu.
+densite : vide = plus de 60 % de fond libre. aérée = 35 à 60 %. dense = 15 à 35 %. saturée = moins de 15 %.
+typographie : aucune = pas de texte. empattement = lettres à empattements. linéale = lettres sans empattements. display = lettres de titrage très expressives. manuscrite = écrite ou dessinée à la main. monospace = toutes les lettres ont la même largeur. mixte = plusieurs familles de lettres.
+graisse : sans objet = pas de texte. fine = traits minces. normale = épaisseur d'un texte courant. grasse = traits épais. contrastée = du fin et du gras ensemble.
+chromatique : monochrome = une seule teinte, avec du noir ou du blanc. duotone = deux couleurs. trichromie = trois couleurs. contrasté = couleurs opposées très marquées. saturé = beaucoup de couleurs vives. pastel = couleurs claires et douces.
+matiere : vectoriel plat = aplats nets, sans texture. grain/trame = points, bruit ou demi-teinte visibles. photographique = une photo. 3D = volumes avec ombres calculées. scan/imprimé = traces d'impression, papier, photocopie. mixte = plusieurs rendus.
+tension : statique = calme, posé. cinétique = impression de mouvement, diagonales. déséquilibrée = poids volontairement d'un côté. rythmée = répétitions, alternances. hiérarchisée = ordre de lecture clair, du plus grand au plus petit.`;
+const CONSIGNE_OBSERVER = `Regarde cette image comme un designer graphique, sans la juger. Réponds en français, en points courts :
+1. Zones : ce qu'il y a en haut, au centre, en bas, avec des proportions (ex. « le titre occupe le tiers haut »).
+2. Texte : chaque bloc recopié exactement. Pour chacun : avec ou sans empattements, épaisseur des traits, taille, majuscules ou non.
+3. Couleurs : chaque couleur, plate ou en dégradé, et la part de surface qu'elle occupe.
+4. Matière : aplat, trame, grain, photo, 3D, traces d'impression.
+5. Construction : alignements, marges, colonnes, axe, ce qui se répète.
+6. Fond libre : un pourcentage.
+7. Courant graphique : seulement s'il est clairement reconnaissable (ex. dithering, style suisse, Y2K), avec ses indices. Sinon, écris « aucun ».
+N'emploie aucun adjectif de jugement.`;
 /* Selon le matériel : taille de l'image envoyée, et lecture en deux temps quand la machine le permet */
 function profilAnalyse(){
   const m = materiel(), u = memoireUtile(m), n = etat.projet.reglages.niveau;
@@ -3116,7 +3190,7 @@ async function analyserAvec(image, signal, sur){
     obs = (await flux({model:etat.projet.reglages.modele, temperature:0.1, top_p:0.8, max_tokens:700,
       messages:[{role:"user", content:[{type:"text", text:CONSIGNE_OBSERVER}, {type:"image_url", image_url:{url:image}}]}]}, signal, sur) || "").trim();
   }
-  const consigne = CONSIGNE + CONSIGNE_TENDANCE + "\n\n" + GLOSSAIRE + (obs ? "\n\nTES OBSERVATIONS DÉTAILLÉES DE CETTE IMAGE (appuie-toi dessus, vérifie-les sur l'image) :\n" + obs : "");
+  const consigne = CONSIGNE + "\n\n" + GLOSSAIRE + "\n" + CONSIGNE_TENDANCE + (obs ? "\n\nTES OBSERVATIONS DE CETTE IMAGE (appuie-toi dessus et vérifie-les sur l'image) :\n" + obs : "");
   const base = {model:etat.projet.reglages.modele, temperature:0.1, top_p:0.8, max_tokens:900,
     messages:[{role:"user", content:[{type:"text", text:consigne}, {type:"image_url", image_url:{url:image}}]}]};
   let brut;
@@ -3143,10 +3217,18 @@ const PROBLEMES = {
   adresse:{grav:"erreur", titre:"Cette adresse n'est pas celle de LM Studio", texte:"Quelque chose répond, mais ce n'est pas le serveur de LM Studio.", etapes:[
     "Dans LM Studio, onglet Developer, copiez l'adresse affichée (par exemple http://localhost:1234).",
     "Collez-la dans le champ ci-dessus, sans /v1 à la fin."]},
-  enligne:{grav:"erreur", titre:"Votre navigateur bloque la connexion", texte:"Le site est ouvert en ligne (https) et votre navigateur refuse qu'il parle à LM Studio sur votre ordinateur.", etapes:[
-    "Le plus simple : téléchargez cette page (Ctrl + S) et ouvrez le fichier depuis votre ordinateur.",
-    "Ou utilisez Chrome ou Edge, qui autorisent localhost.",
-    "Si le navigateur affiche une demande d'accès au réseau local, acceptez-la."]},
+  enligne:{grav:"erreur", titre:"Le site en ligne ne joint pas LM Studio", texte:"Le site est ouvert depuis Internet (https) et doit parler à LM Studio sur votre ordinateur.", etapes:[
+    "Vérifiez d'abord que LM Studio tourne : onglet Developer, serveur sur Running, Enable CORS coché.",
+    "Cliquez sur « Vérifier à nouveau ». Chrome et Edge affichent alors une demande d'accès au réseau local (ou aux appareils locaux) : répondez Autoriser.",
+    "Firefox autorise localhost sans rien demander. Avec Brave, désactivez les boucliers (Shields) pour ce site.",
+    "Si rien ne marche : téléchargez le site (Documentation, « Le site, un seul fichier HTML ») et ouvrez le fichier depuis votre ordinateur."]},
+  reseauRefuse:{grav:"erreur", titre:"Votre navigateur a refusé l'accès à LM Studio", texte:"L'autorisation « réseau local » a été refusée pour ce site. Sans elle, le site en ligne ne peut pas parler à LM Studio.", etapes:[
+    "Cliquez sur l'icône à gauche de l'adresse du site (réglages ou cadenas).",
+    "Ouvrez « Paramètres du site » et mettez « Accès au réseau local » (ou « Appareils du réseau local ») sur Autoriser.",
+    "Rechargez la page, puis cliquez sur « Vérifier à nouveau »."]},
+  safari:{grav:"erreur", titre:"Safari bloque la connexion à LM Studio", texte:"Safari ne laisse pas un site ouvert depuis Internet parler à un logiciel de votre ordinateur.", etapes:[
+    "Ouvrez ce site dans Chrome, Edge ou Firefox : ils l'autorisent.",
+    "Ou téléchargez le site (Documentation, « Le site, un seul fichier HTML ») et ouvrez le fichier dans Safari."]},
   aucunModele:{grav:"erreur", titre:"Aucun modèle n'est chargé dans LM Studio", texte:"Le serveur fonctionne, mais aucun modèle n'est en mémoire.", etapes:[
     "En haut de LM Studio, cliquez sur « Select a model to load ».",
     "Choisissez le modèle conseillé à l'étape 2 (Qwen3-VL).",
@@ -3189,7 +3271,7 @@ function ouvrirAide(P, brut){
 }
 async function sonderReseau(){
   /* Le serveur répond-il, même s'il refuse la page (CORS) ? */
-  try { const c = new AbortController(), t = setTimeout(() => c.abort(), 2500); await fetch(url() + "/v1/models", {mode:"no-cors", signal:c.signal}); clearTimeout(t); return true; }
+  try { const c = new AbortController(), t = setTimeout(() => c.abort(), 2500); await versLocal(url() + "/v1/models", {mode:"no-cors", signal:c.signal}); clearTimeout(t); return true; }
   catch (e) { return false; }
 }
 function problemesActuels(){
@@ -3251,7 +3333,16 @@ function remplir(f, d){
   const t = (d.texte_lisible || "").trim(); f.texte_lisible = /^(aucun|aucune|non|rien)\.?$/i.test(t) ? "" : t;
   const vide = x => /^(aucun|aucune|non|rien|néant|-)?\.?$/i.test((x || "").trim());
   f.tendance = vide(d.tendance) ? "" : String(d.tendance).trim(); f.tendance_indices = f.tendance && !vide(d.tendance_indices) ? String(d.tendance_indices).trim() : "";
+  corrigerCoherence(f);
   f.modele = etat.projet.reglages.modele; f.statut = "fait"; f.erreur = "";
+}
+/* Ce qui se déduit ne se devine pas : la densité vient du pourcentage de fond libre, et sans texte il n'y a ni typographie ni graisse. */
+function densiteDepuisVide(v){ return v > 60 ? "vide" : v >= 35 ? "aérée" : v >= 15 ? "dense" : "saturée"; }
+function corrigerCoherence(f){
+  if (f.vide != null) f.valeurs.densite = densiteDepuisVide(f.vide);
+  if (!f.texte_lisible) { f.valeurs.typographie = "aucune"; f.valeurs.graisse = "sans objet"; }
+  else if (f.valeurs.typographie === "aucune") delete f.valeurs.typographie;
+  if (f.valeurs.typographie && f.valeurs.typographie !== "aucune" && f.valeurs.graisse === "sans objet") delete f.valeurs.graisse;
 }
 async function ajouterFichiers(fichiers, cat){
   const refus = [];
@@ -3515,9 +3606,11 @@ $("#fxSans").addEventListener("change", dessinerFiches);
 
 /* ===== Textes envoyés à l'IA ===== */
 const court = (t, n) => t && t.length > n ? t.slice(0, n) + "…" : t;
-function ficheTexte(f, detail){
+function ficheTexte(f, detail, dom){
   if (detail === true) detail = "compact"; if (!detail) detail = "complet";
   const l = [`=== FICHE : ${f.nom} | AVIS : ${CATS[f.cat].avis}${f.poids === 2 ? " | IMPORTANCE : FORTE (compte double)" : ""} ===`];
+  const e = dom && ecartFiche(f, dom);
+  if (e) l.push(`Écart avec MON PROFIL : ${e.n} sur ${e.sur}` + (e.diff.length ? ` (différent sur : ${e.diff.join(", ")})` : " (identique)"));
   const ajoute = (n, v) => { if (v !== "" && v != null) l.push(`${n} : ${v}`); };
   if (f.correction) l.push(`CORRECTION DE L'AUTEUR (prioritaire sur la description de l'IA) : ${f.correction}`);
   if (detail === "court") {
@@ -3538,7 +3631,8 @@ function ficheTexte(f, detail){
 function corpus(cat, detail, max){
   let l = etat.projet.fiches.filter(f => f.cat === cat && f.statut === "fait" && !f.exclu);
   if (max && l.length > max) l = l.slice().sort((a, b) => (b.pourquoi ? 1 : 0) - (a.pourquoi ? 1 : 0)).slice(0, max);
-  return l.map(f => ficheTexte(f, detail)).join("\n\n");
+  const dom = donneesProfil().dominant;
+  return l.map(f => ficheTexte(f, detail, dom)).join("\n\n");
 }
 const adnPropre = () => composerAdn(etat.projet.adnChamps);
 const duelsTexte = () => etat.projet.duels.length ? "# Mes duels\n" + etat.projet.duels.map(d => `- Entre ${d.a} et ${d.b}, je choisis ${d.gagnant}. Pourquoi : ${d.pourquoi}`).join("\n") : "";
@@ -3561,12 +3655,20 @@ function donneesProfil(){
   const somme = c => Object.values(c).reduce((a, b) => a + b, 0);
   const moy = l => { const v = l.map(f => f.vide).filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
   const d = {fiches, G, lignes:[], dominant:{}, sig:[], evi:[], terr:[], videA:moy(G.aime), videR:moy(G.rejet), ecart:null, sans:fiches.filter(f => !f.pourquoi).length, fiable:G.aime.length >= 3};
+  /* Une seule mesure : le score = % des « J'aime » qui ont la valeur − % des « Je n'aime pas » qui l'ont.
+     +30 ou plus (et au moins 2 images J'aime) : signature. −30 ou moins (et au moins 2 images Je n'aime pas) : j'évite.
+     Mon profil = pour chaque caractéristique, la valeur présente dans les J'aime qui a le meilleur score. */
+  d.scores = {};
   CARAC.forEach(c => {
     const ca = compter(G.aime, c.cle), cr = compter(G.rejet, c.cle), na = somme(ca), nr = somme(cr);
-    if (na) d.dominant[c.nom] = tri(ca)[0][0];
+    const score = v => (na ? (ca[v] || 0) / na : 0) - (nr ? (cr[v] || 0) / nr : 0);
+    const vals = [...new Set([...Object.keys(ca), ...Object.keys(cr)])];
+    d.scores[c.nom] = Object.fromEntries(vals.map(v => [v, score(v)]));
+    if (na) d.dominant[c.nom] = Object.keys(ca).sort((x, y) => score(y) - score(x) || ca[y] - ca[x])[0];
     d.lignes.push({nom:c.nom, aime:tri(ca), na, rejet:tri(cr), nr});
-    if (na >= 3) Object.entries(ca).forEach(([v, n]) => { const pa = n / na, pr = nr ? (cr[v] || 0) / nr : 0; if (n >= 2 && pa - pr >= .3) d.sig.push({nom:c.nom, v, pa, pr}); });
-    if (nr >= 2 && na) Object.entries(cr).forEach(([v, n]) => { const pr = n / nr, pa = (ca[v] || 0) / na; if (n >= 2 && pr - pa >= .3) d.evi.push({nom:c.nom, v, pa, pr}); });
+    vals.forEach(v => { const pa = na ? (ca[v] || 0) / na : 0, pr = nr ? (cr[v] || 0) / nr : 0, sc = pa - pr;
+      if (na >= 3 && (ca[v] || 0) >= 2 && sc >= .3) d.sig.push({nom:c.nom, v, pa, pr, sc});
+      if (nr >= 2 && (cr[v] || 0) >= 2 && sc <= -.3) d.evi.push({nom:c.nom, v, pa, pr, sc}); });
     const vus = new Set(Object.keys(ca)), ailleurs = new Set([...G.hors, ...G.rejet, ...G.travail].map(f => f.valeurs[c.cle]).filter(Boolean));
     const n = [...ailleurs].filter(v => !vus.has(v)).sort(); if (n.length) d.terr.push({nom:c.nom, vals:n});
   });
@@ -3578,33 +3680,36 @@ function donneesProfil(){
     const e = G.travail.map(f => CARAC.filter(c => f.valeurs[c.cle] && d.dominant[c.nom]).reduce((s, c) => s + (f.valeurs[c.cle] !== d.dominant[c.nom] ? 1 : 0), 0));
     d.ecart = e.reduce((a, b) => a + b, 0) / e.length;
   }
+  d.sig.sort((a, b) => b.sc - a.sc); d.evi.sort((a, b) => a.sc - b.sc);
   d.compo = Object.entries(CLE_G).map(([g, cat]) => ({g, cat, n:G[g].length, min:CATS[cat].min, max:CATS[cat].max}));
   return d;
 }
 const pc = x => Math.round(x * 100) + " %";
+const pts = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(Math.round(x * 100));
+/* Écart d'une image : sur combien des 8 caractéristiques elle diffère de « Mon profil ». Calculé ici, pas par le modèle. */
+function ecartFiche(f, dom){
+  const comp = CARAC.filter(c => f.valeurs[c.cle] && dom[c.nom]);
+  const diff = comp.filter(c => f.valeurs[c.cle] !== dom[c.nom]).map(c => c.nom);
+  return comp.length ? {n:diff.length, sur:comp.length, diff} : null;
+}
 function calculerProfil(){
   const d = donneesProfil();
-  const o = ["# Mon profil graphique (calculé à partir de mes fiches)", "", `${d.fiches.length} fiches : ` + d.compo.filter(c => c.n).map(c => `${c.n} ${NOMS_G[c.g]}`).join(", ") + ".", ""];
-  const manques = d.compo.filter(c => c.n < c.min).map(c => `${NOMS_G[c.g]} : ${c.n}/${c.min} minimum`);
-  if (manques.length) o.push("Il manque : " + manques.join(" ; ") + ".");
-  if (d.sans) o.push(`${d.sans} fiches n'ont pas encore de « Pourquoi (mon avis) ».`);
-  if (!d.fiable) o.push("Attention : moins de 3 références aimées, le profil ci-dessous n'est pas fiable.");
-  o.push("", "## Caractéristiques (aimées / rejetées)", "");
-  d.lignes.forEach(l => { const p = [];
-    if (l.na) p.push("aimées : " + l.aime.slice(0, 3).map(([v, n]) => `${v} ${n}/${l.na}`).join(", "));
-    if (l.nr) p.push("rejetées : " + l.rejet.slice(0, 3).map(([v, n]) => `${v} ${n}/${l.nr}`).join(", "));
-    if (p.length) o.push(`- ${l.nom} : ${p.join(" ; ")}`); });
-  if (d.videA != null) o.push(`- Vide moyen, références aimées : ${d.videA} %`);
-  if (d.videR != null) o.push(`- Vide moyen, références rejetées : ${d.videR} %`);
-  o.push("", "## Ma signature (plus fréquent chez les aimées que chez les rejetées)", "", ...(d.sig.length ? d.sig.map(x => `- ${x.nom} = ${x.v} (${pc(x.pa)} des aimées, ${pc(x.pr)} des rejetées)`) : ["- Pas encore assez de fiches pour la dégager."]));
-  o.push("", "## Ce que j'évite (plus fréquent chez les rejetées)", "", ...(d.evi.length ? d.evi.map(x => `- ${x.nom} = ${x.v} (${pc(x.pr)} des rejetées, ${pc(x.pa)} des aimées)`) : ["- Pas encore assez de fiches rejetées pour le dégager."]));
-  o.push("", "## Profil dominant (valeur la plus fréquente chez les aimées)", "", Object.entries(d.dominant).map(([k, v]) => `${k} = ${v}`).join("; ") || "Pas encore calculable.");
-  o.push("", "## Territoires jamais présents dans mes références aimées", "", ...(d.terr.length ? d.terr.map(t => `- ${t.nom} = ${t.vals.join(", ")}`) : ["- Aucun repéré pour l'instant."]));
-  if (d.axes.length) o.push("", "- Axe principal, références aimées : " + d.axes.map(([v, n]) => `${v} ${n}`).join(", "));
-  if (d.coul.length) o.push("- Couleurs des aimées : " + d.coul.map(([v, n]) => `${v} (${n})`).join(", "));
-  if (d.tendA.length) o.push("- Tendances graphiques des aimées : " + d.tendA.map(([v, n]) => `${v} (${n})`).join(", "));
-  if (d.tendR.length) o.push("- Tendances graphiques des rejetées : " + d.tendR.map(([v, n]) => `${v} (${n})`).join(", "));
-  if (d.ecart != null) o.push("", "## Mes créations comparées à mes goûts", "", `En moyenne, mes créations diffèrent de mon profil dominant sur ${d.ecart.toFixed(1)} caractéristiques sur 8.`);
+  const o = ["MON PROFIL : compté par un programme à partir de mes images (pas écrit par une IA). Les chiffres sont justes : recopie-les, ne les recalcule pas.", ""];
+  o.push(`Images comptées : ${d.compo.filter(c => c.n).map(c => `${c.n} ${NOMS_G[c.g]}`).join(", ") || "aucune"}.`);
+  const manques = d.compo.filter(c => c.n < c.min).map(c => `${NOMS_G[c.g]} ${c.n} sur ${c.min}`);
+  if (manques.length) o.push("Minimum pas encore atteint : " + manques.join(", ") + ".");
+  if (!d.fiable) o.push("ATTENTION : moins de 3 images aimées. Ce profil n'est pas fiable, dis-le.");
+  o.push("", "MON PROFIL (pour chaque caractéristique, la valeur au meilleur score) :", CARAC.filter(c => d.dominant[c.nom]).map(c => `${c.nom} = ${d.dominant[c.nom]}`).join(" ; ") || "pas encore calculable");
+  o.push("", "Comment lire les scores : score = % de mes images aimées qui ont la valeur, moins % de mes images rejetées qui l'ont. De −100 à +100.");
+  o.push("", "MA SIGNATURE (score de +30 ou plus) :", ...(d.sig.length ? d.sig.map(x => `- ${x.nom} = ${x.v} (score ${pts(x.sc)} : ${pc(x.pa)} des aimées, ${pc(x.pr)} des rejetées)`) : ["- pas encore assez d'images pour la dégager"]));
+  o.push("", "CE QUE J'ÉVITE (score de −30 ou moins) :", ...(d.evi.length ? d.evi.map(x => `- ${x.nom} = ${x.v} (score ${pts(x.sc)} : ${pc(x.pr)} des rejetées, ${pc(x.pa)} des aimées)`) : ["- pas encore assez d'images rejetées"]));
+  o.push("", "JAMAIS DANS MES IMAGES AIMÉES (des territoires à explorer) :", ...(d.terr.length ? d.terr.map(t => `- ${t.nom} = ${t.vals.join(", ")}`) : ["- aucun pour l'instant"]));
+  if (d.tendA.length) o.push("", "Courants graphiques de mes images aimées : " + d.tendA.map(([v, n]) => `${v} (${n})`).join(", ") + ".");
+  if (d.tendR.length) o.push("Courants graphiques de mes images rejetées : " + d.tendR.map(([v, n]) => `${v} (${n})`).join(", ") + ".");
+  if (d.coul.length) o.push("Couleurs de mes images aimées : " + d.coul.map(([v, n]) => `${v} (${n})`).join(", ") + ".");
+  if (d.videA != null) o.push(`Fond libre moyen : ${d.videA} % dans mes images aimées` + (d.videR != null ? `, ${d.videR} % dans mes images rejetées.` : "."));
+  if (d.ecart != null) o.push("", `MES CRÉATIONS : en moyenne, elles diffèrent de MON PROFIL sur ${String(d.ecart.toFixed(1)).replace(".", ",")} caractéristiques sur 8.`);
+  if (d.sans) o.push("", `${d.sans} images n'ont pas encore de « pourquoi ».`);
   const r = regardTexte(); if (r) o.push("", r.replace(/^# /m, "## "));
   return o.join("\n");
 }
@@ -3617,9 +3722,9 @@ function dessinerProfil(){
     el("div", {class:"chiffres"}, d.compo.map(c => el("div", {class:"chiffre"}, el("b", {text:String(c.n)}), el("span", {text:nomCat(c.cat)}),
       el("div", {class:"remplissage"}, el("i", {style:`width:${Math.min(100, c.n / c.min * 100)}%`}))))),
     conseils.length ? el("ul", {class:"conseils"}, conseils.map(t => el("li", {text:t}))) : null,
-    el("div", {class:"sous", style:"margin-top:56px"}, el("h3", {text:"Ce que vous aimez"}), el("p", {text:"La valeur la plus fréquente dans vos images « " + nomCat("aime") + " »."})),
-    d.lignes.some(l => l.na) ? el("div", {class:"traits"}, d.lignes.map(l => { const [v, n] = l.aime[0] || ["—", 0];
-      return el("div", {class:"trait"}, el("span", {text:l.nom}), el("b", {text:v}), el("small", {text: l.na ? `${n}/${l.na}` : ""})); })) : vide("Les images doivent d'abord être décrites par l'IA."),
+    el("div", {class:"sous", style:"margin-top:56px"}, el("h3", {text:"Votre profil"}), el("p", {text:"Pour chaque caractéristique, la valeur qui a le **meilleur score** : fréquente dans vos images « " + nomCat("aime") + " », rare dans vos « " + nomCat("pasaime") + " »."})),
+    d.lignes.some(l => l.na) ? el("div", {class:"traits"}, d.lignes.map(l => { const v = d.dominant[l.nom] || "—", sc = d.scores[l.nom]?.[v];
+      return el("div", {class:"trait"}, el("span", {text:l.nom}), el("b", {text:v}), el("small", {text: l.na && sc != null ? `score ${pts(sc)}` : ""})); })) : vide("Les images doivent d'abord être décrites par l'IA."),
     el("div", {class:"deux"},
       el("div", {class:"liste-simple"}, el("h3", {text:"Votre signature"}), d.sig.length ? el("ul", {}, d.sig.map(x => el("li", {}, x.v + " ", el("small", {text:"· " + x.nom})))) : vide("Pas encore assez d'images pour la dégager.")),
       el("div", {class:"liste-simple"}, el("h3", {text:"Ce que vous évitez"}), d.evi.length ? el("ul", {}, d.evi.map(x => el("li", {}, x.v + " ", el("small", {text:"· " + x.nom})))) : vide("Pas encore assez d'images rejetées."))),
@@ -3648,12 +3753,12 @@ function dessinerCalcul(d){
       const sig = d.sig.some(x => x.nom === l.nom && x.v === v), evi = d.evi.some(x => x.nom === l.nom && x.v === v);
       lignes.push(el("tr", {class:sig || evi ? "ligne-cle" : ""}, el("td", {text:l.nom}), el("td", {text:v}),
         el("td", {text:l.na ? `${a}/${l.na} = ${pc(pa)}` : "—"}), el("td", {text:l.nr ? `${r}/${l.nr} = ${pc(pr)}` : "—"}),
-        el("td", {text:(ec > 0 ? "+" : "") + ec + " pts"}), el("td", {text:sig ? "signature" : evi ? "j'évite" : ""})));
+        el("td", {text:pts(pa - pr)}), el("td", {text:sig ? "signature" : evi ? "j'évite" : d.dominant[l.nom] === v ? "mon profil" : ""})));
     });
   });
   z.replaceChildren(el("details", {class:"calcul"}, el("summary", {text:"Comment ce profil est calculé"}),
-    el("p", {text:"Ce profil n'est **pas écrit par l'IA** : il est **compté** à partir de vos fiches. Pour chaque caractéristique, on compte chaque valeur dans vos images « " + nomCat("aime") + " » et « " + nomCat("pasaime") + " ». Une valeur est votre **signature** si elle apparaît dans au moins 2 images aimées et que sa part chez les aimées dépasse d'**au moins 30 points** sa part chez les rejetées ; l'inverse donne **ce que vous évitez**. Corrigez une fiche : le compte change aussitôt."}),
-    lignes.length ? el("div", {class:"tableau-d"}, el("table", {}, el("thead", {}, el("tr", {}, ["Caractéristique", "Valeur", "Aimées", "Rejetées", "Écart", "Résultat"].map(t => el("th", {text:t})))), el("tbody", {}, lignes)))
+    el("p", {text:"Ce profil n'est **pas écrit par l'IA** : il est **compté**. Une seule mesure, le **score** : la part de vos images « " + nomCat("aime") + " » qui ont la valeur, moins la part de vos « " + nomCat("pasaime") + " » qui l'ont. **+30 ou plus** (dans au moins 2 images aimées) : votre signature. **−30 ou moins** (dans au moins 2 images rejetées) : ce que vous évitez. Votre profil : la valeur au meilleur score. Corrigez une fiche, le compte change aussitôt."}),
+    lignes.length ? el("div", {class:"tableau-d"}, el("table", {}, el("thead", {}, el("tr", {}, ["Caractéristique", "Valeur", "Aimées", "Rejetées", "Score", "Résultat"].map(t => el("th", {text:t})))), el("tbody", {}, lignes)))
       : el("p", {class:"petit", text:"Les chiffres apparaîtront quand vos images auront été décrites."})));
 }
 
@@ -3833,22 +3938,12 @@ function dessinerDuels(){
 
 
 /* ===== Repères de design (vrais concepts, mots simples) ===== */
-const REPERES = `REPÈRES DE DESIGN À UTILISER (des notions réelles, à expliquer en mots simples si tu les emploies) :
-- Hiérarchie visuelle : l'ordre dans lequel l'œil lit (1er, 2e, 3e élément). Elle se crée par la taille, le contraste de clarté, la couleur, la position, l'isolement.
-- Contraste : différence de taille, de clarté (clair/foncé), de couleur, de graisse, de texture. Sans contraste, rien ne ressort.
-- Proximité et alignement (lois de la Gestalt) : ce qui est proche ou aligné est lu comme un groupe.
-- Figure et fond : ce qui se détache et ce qui reste derrière ; le vide est aussi une forme.
-- Répétition et rythme : un élément répété crée un motif ; un intervalle qui change crée du mouvement.
-- Échelle : rapport de taille entre les éléments, et avec le format.
-- Équilibre : symétrique (stable, calme) ou asymétrique (tension, mouvement), selon où se placent les masses.
-- Grille et marges : les lignes invisibles qui alignent les blocs ; des marges larges donnent de l'air.
-- Couleur : teinte, clarté, saturation ; couleurs complémentaires (qui se renforcent) ou proches (qui s'apaisent) ; contraste chaud/froid.
-- Typographie : corps (taille), graisse, chasse (largeur), interlignage, empattements ou non ; lisibilité contre expressivité.
-- Matière : aplat, trame, grain, texture imprimée ou numérique ; elle change la façon dont l'image « se touche ».
-RÈGLE DE PRÉCISION : chaque remarque relie (1) un élément visible précis, (2) une notion ci-dessus, (3) son effet sur le regard.
-Exemple à suivre : « Le titre en capitales grasses occupe le tiers haut : ce contraste d'échelle avec le texte courant crée une hiérarchie nette, l'œil part de là. »
-Exemple à éviter : « La composition est dynamique et harmonieuse. »
-Si tu ne vois pas assez bien un détail (police exacte, texte minuscule), dis-le au lieu de deviner.`;
+const REPERES = `NOTIONS DE DESIGN (emploie-les avec des mots simples) :
+hiérarchie (ce que l'œil lit en premier, en deuxième, en troisième), contraste (de taille, de clarté, de couleur, de graisse), alignement et proximité, figure et fond (le vide est aussi une forme), rythme (ce qui se répète), échelle, équilibre (symétrique = calme, asymétrique = tension), grille et marges, couleur (teinte, clarté, saturation, chaud ou froid), typographie (taille, graisse, largeur, interlignage, empattements), matière (aplat, trame, grain).
+Chaque remarque relie trois choses : un élément visible précis, une notion, son effet sur le regard.
+Bon exemple : « Le titre en capitales grasses occupe le tiers haut : ce contraste d'échelle avec le petit texte crée une hiérarchie nette, l'œil part de là. »
+Mauvais exemple : « La composition est dynamique et harmonieuse. »
+Mots interdits : beau, réussi, intéressant, moderne, dynamique, harmonieux, impactant, audacieux.`;
 
 /* ===== Mise en forme des réponses ===== */
 
@@ -3857,11 +3952,14 @@ const MOTS_CLES = (() => {
   const valeurs = CARAC.flatMap(c => c.valeurs).filter(v => v.length > 4 && !["autre","aucune","normale","sans objet","mixte"].includes(v));
   const liste = [...new Set([...notions, ...valeurs, ...AXES, "Mes goûts", "Mon profil", "Moi et mon projet"])].sort((a, b) => b.length - a.length);
   const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp("(?<![\\p{L}\\p{N}])(" + liste.map(esc).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+  const corps = "(" + liste.map(esc).join("|") + ")(?![\\p{L}\\p{N}])";
+  /* Les anciens Safari (avant 16.4) ne connaissent pas le « regard en arrière » (?<!…) : on vérifie alors la lettre précédente à la main */
+  try { return new RegExp("(?<![\\p{L}\\p{N}])" + corps, "giu"); } catch (e) { const r = new RegExp(corps, "giu"); r.sansArriere = true; return r; }
 })();
+const LETTRE = /[\p{L}\p{N}]/u;
 function grasMotsCles(texte){
   const frag = document.createDocumentFragment(); let i = 0, m; MOTS_CLES.lastIndex = 0;
-  while ((m = MOTS_CLES.exec(texte))) { if (m.index > i) frag.append(texte.slice(i, m.index)); frag.append(el("strong", {class:"cle", text:m[0]})); i = m.index + m[0].length; }
+  while ((m = MOTS_CLES.exec(texte))) { if (MOTS_CLES.sansArriere && m.index > 0 && LETTRE.test(texte[m.index - 1])) continue; if (m.index > i) frag.append(texte.slice(i, m.index)); frag.append(el("strong", {class:"cle", text:m[0]})); i = m.index + m[0].length; }
   if (i < texte.length) frag.append(texte.slice(i));
   return frag;
 }
@@ -3921,14 +4019,13 @@ function blocCites(texte){
 }
 function styleReponse(){
   const n = c => `« ${nomCat(c)} »`;
-  return `FORME DE TA RÉPONSE (elle s'affiche telle quelle sur le site du designer) :
-- Écris pour un étudiant en design, pas pour un technicien : phrases courtes, mots simples, vouvoiement.
-- Organise avec des titres courts en Markdown (## Titre), des listes à puces. Mets en **gras** les mots clés : l'idée principale de chaque partie, les notions de design et les décisions à prendre (2 à 4 par partie, pas des phrases entières). Un tableau seulement pour comparer des valeurs.
-- Utilise les mots du site : « Moi et mon projet », « Mes goûts », « Mon profil », « Mes duels », et les familles d'images ${n("aime")} (AVIS J'AIME), ${n("pasaime")} (AVIS JE N'AIME PAS), ${n("horschamp")} (AVIS HORS CHAMP), ${n("mestravaux")} (AVIS MA CRÉATION).
-- Dis « image » plutôt que « fiche ». Quand tu cites une image, écris son nom exact entre guillemets « » : le site affiche sa vignette.
-- N'écris jamais les mots token, corpus, JSON, prompt ou document système.
-- Pour l'écart, écris le chiffre puis sa lecture : 0 ou 1 = proche de vos goûts, 2 ou 3 = un peu éloigné, 4 ou plus = loin.
-- Termine par une partie « ## Et maintenant ? » avec une seule question ou une seule prochaine étape.`;
+  return `FORME DE LA RÉPONSE (elle s'affiche telle quelle sur le site) :
+- Vouvoie. Phrases courtes, mots simples.
+- Titres courts en Markdown (## Titre) et listes à puces. Mets en **gras** 2 à 4 mots clés par partie, jamais une phrase entière. Un tableau seulement pour comparer des valeurs.
+- Dis « image » plutôt que « fiche ». Écris le nom exact d'une image entre « » : le site affiche sa vignette.
+- Les familles d'images s'appellent ${n("aime")} (avis J'AIME), ${n("pasaime")} (avis JE N'AIME PAS), ${n("horschamp")} (avis HORS CHAMP) et ${n("mestravaux")} (avis MA CRÉATION).
+- N'écris jamais les mots token, corpus, JSON ou prompt.
+- Termine par « ## Et maintenant ? » avec une seule question ou une seule prochaine étape.`;
 }
 
 /* ===== Séance ===== */
@@ -3938,10 +4035,12 @@ function texteDoc(c){
   const L = limites(); return corpus(c, L.n.detail, L.max);
 }
 function systeme(role){
-  const p = [ENTETE, "", ROLES[role].prompt, "", REPERES, "", styleReponse(), "", "=== DOCUMENTS ==="];
+  /* Ordre pensé pour un petit modèle : les règles, puis les documents, et la mission en dernier, juste avant la question. */
+  const p = [ENTETE, "", REPERES, "", styleReponse(), "", "=== DOCUMENTS ==="];
   docsCoches[role].forEach(c => p.push("", `--- ${nomDoc(c).toUpperCase()} ---`, texteDoc(c) || "(vide)"));
   const T = ETAPES[etat.etape]?.role === role ? transmis()[etat.etape] : null;
-  if (T && T.texte && !T.colle) p.push("", `--- TRANSMIS PAR ${ROLES[T.role].nom.toUpperCase()} (ÉTAPE ${num2(T.de)}), RETENU PAR MOI ---`, T.texte);
+  if (T && T.texte && !T.colle) p.push("", `--- TRANSMIS PAR ${ROLES[T.role].nom.toUpperCase()}, RETENU PAR MOI ---`, T.texte);
+  p.push("", "=== FIN DES DOCUMENTS ===", "", ROLES[role].prompt);
   return p.join("\n");
 }
 const num2 = k => String(k + 1).padStart(2, "0");
@@ -4013,7 +4112,7 @@ function dessinerSeance(){
       el("p", {class:"accroche", text:i.accroche})),
     el("div", {class:"options-etape"},
       el("details", {}, el("summary", {text:"Détails"}), el("div", {class:"volet"},
-        el("p", {class:"petit", text:"**Quand :** " + i.quand[0].replace(/^Étape \d+, /, "") + (partage >= 0 ? ` Même fil qu'à l'étape ${num2(partage)}.` : "")}),
+        el("p", {class:"petit", text:"**Quand :** " + i.quand[0].replace(/^(Étape \d+|À l'étape [^,]+), /, "") + (partage >= 0 ? ` Même fil qu'à l'étape ${num2(partage)}.` : "")}),
         el("ul", {}, i.fait.map(t => el("li", {text:t}))),
         el("p", {class:"petit", style:"margin-top:14px", text:"**Ce qu'il lit**"}), docs, el("p", {class:"compteur", id:"compteur"}), el("label", {for:"temperature", text:"Température (créativité)"}), temp,
         el("div", {class:"rangee", style:"margin-top:14px"}, el("button", {class:"btn mini", text:"Vider ce fil", onclick:() => { if (confirm("Vider ce fil ?")) { etat.projet.fils[etat.role] = []; sauver(); dessinerFil(); majCompteur(); } }}),
@@ -4332,7 +4431,7 @@ function ouvrirBilan(){
   <p class="sur">Bilan de séance · ${esc(new Date().toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}))}${P.perso.nom ? " · " + esc(P.perso.nom) : ""}</p>
   <h1>${esc(nomProjet(emballerProjet()))}</h1>
   <h2>Le brief</h2>${brief}
-  <h2>Mon profil au départ</h2><p class="muet">${d.fiches.length} images décrites. Valeur la plus fréquente dans ce que j'aime :</p><ul class="dom">${dom || "<li>Pas encore calculé.</li>"}</ul>
+  <h2>Mon profil au départ</h2><p class="muet">${d.fiches.length} images comptées. Pour chaque caractéristique, la valeur au meilleur score :</p><ul class="dom">${dom || "<li>Pas encore calculé.</li>"}</ul>
   ${d.sig.length ? `<p><b>Ma signature :</b> ${d.sig.map(x => esc(x.v)).join(", ")}</p>` : ""}${d.evi.length ? `<p><b>Ce que j'évite :</b> ${d.evi.map(x => esc(x.v)).join(", ")}</p>` : ""}
   <h2>Le parcours</h2>${etapes}
   <h2>Mon journal</h2>${P.journal ? `<div class="journal">${esc(P.journal)}</div>` : `<p class="muet">Journal vide.</p>`}
@@ -4593,7 +4692,7 @@ function jouerIntro(){
   etat.detecte = detecterMateriel();
   appliquerProjet(await BASE.lire());
   brancherSynchro(); SYNCHRO.demarrer();
-  document.body.dataset.page ||= "accueil"; majDefilement(); jouerIntro();
+  document.body.dataset.page ||= "accueil"; if (location.protocol === "https:") $("#aideEnLigne").hidden = false; majDefilement(); jouerIntro();
   majStatut(); placerIndicateur(); document.fonts?.ready.then(placerIndicateur); tester(true);
 })();
 </script>

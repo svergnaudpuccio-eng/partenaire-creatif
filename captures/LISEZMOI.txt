@@ -1,0 +1,21 @@
+Vidéos du tutoriel
+
+Déposez ici vos vidéos (MP4), avec exactement ces noms. Le site les affiche tout seul, en boucle et sans son. Une vidéo absente ne laisse pas de case vide.
+
+Prise en main du site (onglet Tuto, partie 1) :
+tuto-01-configuration.mp4   configurer l'outil juste après l'ouverture
+tuto-02-images.mp4          déposer ses images
+tuto-03-fiche.mp4           vérifier une fiche
+tuto-04-moi.mp4             parler de soi
+tuto-05-profil.mp4          lire son profil
+tuto-06-duels.mp4           trancher en duels
+tuto-07-seance.mp4          faire une séance
+tuto-08-trace.mp4           garder une trace
+
+Tout faire en local (onglet Tuto, partie 2) :
+pas-01-lmstudio.mp4         installer LM Studio, mode Power User
+pas-02-modele.mp4           trouver et télécharger le modèle
+pas-03-chargement.mp4       charger le modèle avec les bons réglages
+pas-04-serveur-cors.mp4     démarrer le serveur et activer CORS
+
+Conseil : 1280 px de large, quelques secondes, format MP4 (H.264), sans informations personnelles à l'écran.

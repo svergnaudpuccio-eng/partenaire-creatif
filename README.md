@@ -1,16 +1,31 @@
 # Partenaire Créatif
 
-Une page web qui fait d'un modèle d'IA installé sur votre ordinateur (LM Studio) un partenaire de réflexion pour designers graphiques : fiches d'images, profil, duels et quatre assistants (Archiviste, Contradicteur, Critique, Cartographe). Il ne crée pas à votre place : il vous aide à y voir plus clair.
+Une page web qui fait d'un modèle d'IA installé sur votre ordinateur (LM Studio) un partenaire de réflexion pour designers graphiques : fiches d'images, profil, duels et quatre assistants (le Cartographe, l'Archiviste, le Contradicteur, le Critique). Il ne crée rien à votre place : il vous aide à y voir plus clair.
 
-La page ne contient aucune IA et n'envoie rien sur Internet : elle parle uniquement au LM Studio de votre ordinateur.
+La page ne contient aucune IA et n'envoie rien sur Internet. Elle parle seulement au LM Studio de votre ordinateur.
+
+- Le site : https://svergnaudpuccio-eng.github.io/partenaire-creatif/
+- Le code : https://github.com/svergnaudpuccio-eng/partenaire-creatif
 
 ## Utilisation
 
-1. Ouvrez le site (GitHub Pages) ou le fichier `index.html` dans Chrome, Edge ou Firefox.
-2. Suivez la « Configuration de l'outil » sur la page d'accueil : votre matériel, le modèle conseillé, la connexion à LM Studio (serveur démarré, **Enable CORS** coché), le niveau de détail.
-3. Ajoutez vos images, parlez de vous, faites des duels, puis lancez une séance.
+1. Ouvrez le site en ligne, ou le fichier `index.html` téléchargé, dans Chrome, Edge ou Firefox.
+2. Juste après l'animation d'ouverture, la configuration s'affiche : votre matériel, le modèle conseillé, la connexion à LM Studio (serveur démarré, Enable CORS coché) et le niveau de détail.
+3. Sur le site en ligne, Chrome et Edge demandent d'autoriser l'accès au réseau local au premier test : répondez Autoriser. Safari refuse cette connexion : utilisez un autre navigateur ou le fichier `index.html`.
+4. Ajoutez vos images, vérifiez les fiches, parlez de vous, faites des duels, puis lancez une séance.
 
-Vos données restent dans votre navigateur. Exportez votre projet après chaque séance (Réglages → Sauvegarde).
+Vos données restent dans votre navigateur. Exportez votre projet après chaque séance (engrenage en haut à droite).
+
+## Le profil est compté, pas deviné
+
+Une seule mesure : le score d'une valeur = part de vos images J'aime qui l'ont, moins part de vos images Je n'aime pas qui l'ont. +30 ou plus : votre signature. −30 ou moins : ce que vous évitez. Votre profil : la valeur au meilleur score pour chaque caractéristique. Les assistants reçoivent ces résultats déjà calculés, ainsi que l'écart de chaque image : le modèle local n'a jamais à compter.
+
+## Dossiers
+
+- `fichiers/` : tout pour suivre la méthode sans le site, avec LM Studio seul (consigne d'analyse d'image, modèle de fiche, modèle « Moi et mes goûts », les prompts des quatre assistants, le tutoriel complet).
+- `captures/` : les vidéos du tutoriel. Les noms attendus sont dans `captures/LISEZMOI.txt`.
+
+La documentation complète (situation et intention, tutoriel, fichiers, services, carnet de recherche, analyse critique) est dans les onglets Tuto et Documentation du site.
 
 ## Crédits
 
@@ -18,15 +33,9 @@ Projet réalisé par Charlotte, Stan et Elisa, dans le cadre du workshop « Desi
 
 Référence : Anthony Masure, *Design sous artifice : la création au risque du machine learning*, HEAD – Genève, 2023.
 
+Contenus générés : le code du site et les premiers jets de la documentation ont été générés avec Claude (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions et les réponses sont générées par Qwen3-VL-8B-Instruct (Q4_K_M) dans LM Studio. Aucune image n'est générée.
+
 ## Licences
 
 - Code (`index.html`) : GNU GPL v3.0, voir `LICENSE`.
-- Documentation (ce README, tutoriels, captures) : Creative Commons BY-SA 4.0.
-
-## Documentation et fichiers
-
-La documentation complète (situation et intention, tutoriel complet en local, fichiers, services, carnet de recherche, analyse critique) est dans l'onglets **Tuto** et **Documentation** du site.
-
-Le dossier [`fichiers/`](fichiers/) contient tout pour reproduire la méthode **sans le site**, avec LM Studio seul : consigne d'analyse d'image, modèle de fiche, modèle « Moi et mes goûts », prompts des quatre assistants, guide complet.
-
-**Contenus générés :** le code du site et les premiers jets de la documentation ont été générés avec Claude (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions et réponses sont générées par Qwen3-VL-8B-Instruct (Q4_K_M) dans LM Studio. Aucune image n'est générée.
+- Documentation (ce README, les fichiers, les vidéos) : Creative Commons BY-SA 4.0.

@@ -1,43 +1,86 @@
 # Consigne d'analyse d'image
 
-Avec un modèle qui voit les images (ex. Qwen3-VL-8B-Instruct), dans LM Studio. Réglages utilisés par le site : température 0,1, top_p 0,8. Réduisez l'image à environ 1 500 px de côté (1 000 px sur une petite machine).
+À utiliser dans LM Studio avec un modèle qui lit les images (Qwen3-VL-8B-Instruct). Une nouvelle conversation par image.
 
-## Temps 1 · Observer (si votre machine le permet)
+Réglages : température 0,1, top_p 0,8. Réduisez l'image à 1 500 px de côté environ (1 000 px sur une petite machine) : au-delà, le modèle ralentit sans voir mieux.
 
-Nouvelle conversation, glissez l'image, envoyez :
+## Temps 1. Observer
 
-```text
-Observe cette image comme un designer graphique, sans la juger. Réponds en points courts, en français :
-1) Zones : ce qu'il y a en haut, au centre, en bas, avec des proportions (ex. le titre occupe le tiers haut).
-2) Texte : recopie exacte de chaque bloc ; pour chacun : avec ou sans empattements, épaisseur des traits, taille relative, majuscules ou non.
-3) Couleurs : chaque couleur, plate ou dégradée, et sa part de la surface.
-4) Matière : aplat, trame, grain, photo, 3D, traces d'impression.
-5) Construction : alignements, marges, colonnes, axe, ce qui est répété.
-6) Fond libre : estimation en pourcentage.
-7) Courant graphique : s'il y en a un clairement reconnaissable (ex. dithering, Frutiger Aero, style suisse, Y2K…), nomme-le avec ses indices ; sinon écris « aucun ».
-Aucun adjectif de jugement.
-```
-
-Gardez la réponse : elle sert au temps 2.
-
-## Temps 2 · Remplir la fiche
-
-Nouvelle conversation, glissez la même image, envoyez la consigne ci-dessous, suivie de « TES OBSERVATIONS DÉTAILLÉES DE CETTE IMAGE : » et de la réponse du temps 1.
+Ce premier temps est facultatif, mais il rend la fiche plus juste : le modèle regarde d'abord, il classe ensuite. Glissez l'image et envoyez :
 
 ```text
-Tu analyses une image pour un designer graphique. Remplis le formulaire en français, de façon factuelle et précise. Cases à choix : prends UNE seule valeur, celle qui correspond le mieux à ce que tu vois vraiment (une affiche plate en aplats n'est pas « photographique » ; une page avec beaucoup de fond libre n'est pas « dense » ; regarde l'épaisseur réelle des lettres pour la graisse). vide_pourcent : part de surface sans texte ni motif (0 à 100). couleurs : les 3 couleurs dominantes, avec un nom précis (ex. rouge vermillon, bleu nuit, crème). point_focal : ce que l'œil voit en premier, où c'est placé (haut, centre, bas, gauche, droite) et ce qui l'attire (taille, contraste de clarté, couleur, isolement). mots_cles : 5 mots concrets sur ce qu'on voit, pas d'adjectifs vagues. description : 3 phrases. 1) Ce qui est représenté et où, avec des proportions approximatives (ex. le titre occupe le tiers haut). 2) Comment c'est organisé : alignements, grille, équilibre, répétitions. 3) La matière et les couleurs : aplat, trame, grain, photo, clair ou foncé, saturé ou éteint. texte_lisible : recopie le texte visible exactement, sinon écris « aucun ». Interdits : beau, réussi, intéressant, moderne, dynamique, harmonieux, impactant. N'invente ni auteur, ni titre, ni nom de police.
-tendance : le ou les courants graphiques reconnaissables (2 au maximum), séparés par une virgule, de préférence dans cette liste : style suisse (style typographique international), Bauhaus, constructivisme, Art nouveau, Art déco, psychédélique années 60, pop art, Memphis, punk / fanzine, grunge années 90, Y2K / chrome, Frutiger Aero, vaporwave, dithering / pixel, pixel art, glitch, risographie, sérigraphie, letterpress, demi-teinte / trame, brutalisme, néo-brutalisme, acid graphics, flat design, corporate Memphis, glassmorphisme, néomorphisme, bento / grille en blocs, maximalisme, minimalisme, collage, typographie expérimentale, néo-grotesque, illustration rétro / vintage, esthétique japonaise / Superflat, rendu 3D brillant. Tu peux en nommer un autre s'il est bien établi. Si aucun courant n'est clairement reconnaissable, écris « aucune ». N'en invente pas pour remplir la case.
-tendance_indices : en une phrase, les indices visibles qui te font reconnaître ce courant (ex. trame de points visible, reflets aqueux et bulles, grille stricte et linéale grasse), ou « aucun ».
-
-DÉFINITIONS (choisis la valeur qui correspond à ces définitions, pas à l'impression générale) :
-grille : symétrique = deux moitiés en miroir autour d'un axe ; asymétrique = équilibre par contrepoids, sans axe ; modulaire = colonnes ou cases répétées visibles ; éclatée = éléments dispersés sans grille lisible ; centrée = tout est aligné sur l'axe vertical central.
-densite (doit concorder avec vide_pourcent) : vide = plus de 60 % de fond libre ; aérée = 35 à 60 % ; dense = 15 à 35 % ; saturée = moins de 15 %.
-typographie : empattement = lettres à empattements (serif) ; linéale = sans empattements ; display = caractère de titrage expressif, dessiné pour les grandes tailles ; manuscrite = écrite ou lettrée à la main ; monospace = toutes les lettres ont la même largeur ; mixte = plusieurs familles qui se répondent ; aucune = pas de texte.
-graisse : fine = traits minces ; normale = épaisseur de texte courant ; grasse = traits épais ; contrastée = fin et gras dans la même composition ; sans objet = pas de texte.
-chromatique : monochrome = une seule teinte (plus noir/blanc) ; duotone = deux encres ; trichromie = trois couleurs ; contrasté = couleurs opposées très marquées ; saturé = nombreuses couleurs vives ; pastel = couleurs claires et douces.
-matiere : vectoriel plat = aplats nets sans texture ; grain/trame = points, bruit, demi-teinte visibles ; photographique = photo ; 3D = volumes rendus avec ombres calculées ; scan/imprimé = traces d'impression, papier, photocopie ; mixte = plusieurs rendus.
-tension : statique = calme, posé ; cinétique = impression de mouvement, diagonales ; déséquilibrée = poids volontairement d'un côté ; rythmée = répétitions, alternances ; hiérarchisée = ordre de lecture clair du plus grand au plus petit. Réponds uniquement avec un objet JSON, sans texte autour, avec ces clés : medium, grille, densite, typographie, graisse, chromatique, matiere, tension, vide_pourcent, couleurs, point_focal, mots_cles, description, texte_lisible, tendance, tendance_indices. Valeurs autorisées : medium = affiche / typographie / édition / motion / 3D / illustration / photographie / interface / autre; grille = symétrique / asymétrique / modulaire / éclatée / centrée; densite = vide / aérée / dense / saturée; typographie = aucune / empattement / linéale / display / manuscrite / monospace / mixte; graisse = fine / normale / grasse / contrastée / sans objet; chromatique = monochrome / duotone / trichromie / contrasté / saturé / pastel; matiere = vectoriel plat / grain/trame / photographique / 3D / scan/imprimé / mixte; tension = statique / cinétique / déséquilibrée / rythmée / hiérarchisée.
+Regarde cette image comme un designer graphique, sans la juger. Réponds en français, en points courts :
+1. Zones : ce qu'il y a en haut, au centre, en bas, avec des proportions (ex. « le titre occupe le tiers haut »).
+2. Texte : chaque bloc recopié exactement. Pour chacun : avec ou sans empattements, épaisseur des traits, taille, majuscules ou non.
+3. Couleurs : chaque couleur, plate ou en dégradé, et la part de surface qu'elle occupe.
+4. Matière : aplat, trame, grain, photo, 3D, traces d'impression.
+5. Construction : alignements, marges, colonnes, axe, ce qui se répète.
+6. Fond libre : un pourcentage.
+7. Courant graphique : seulement s'il est clairement reconnaissable (ex. dithering, style suisse, Y2K), avec ses indices. Sinon, écris « aucun ».
+N'emploie aucun adjectif de jugement.
 ```
+
+Gardez la réponse.
+
+## Temps 2. Remplir la fiche
+
+Nouvelle conversation, même image. Envoyez le texte ci-dessous. Si vous avez fait le temps 1, ajoutez à la fin « TES OBSERVATIONS DE CETTE IMAGE (appuie-toi dessus et vérifie-les sur l'image) : » suivi de la réponse du temps 1.
+
+```text
+Tu décris une image pour un designer graphique. Réponds en français. Décris seulement ce que tu vois : n'invente ni auteur, ni titre, ni nom de police.
+Remplis les champs dans cet ordre :
+1. description : 3 phrases. Phrase 1 : ce qui est représenté et où, avec des proportions (ex. « le titre occupe le tiers haut »). Phrase 2 : l'organisation (alignements, grille, équilibre, répétitions). Phrase 3 : la matière et les couleurs (aplat, trame, grain, photo, clair ou foncé, vif ou éteint).
+2. texte_lisible : le texte visible, recopié exactement. S'il n'y a aucun texte, écris « aucun ».
+3. couleurs : les 3 couleurs principales, avec un nom précis (ex. rouge vermillon, bleu nuit, crème).
+4. vide_pourcent : la part de la surface sans texte ni motif, de 0 à 100.
+5. point_focal : ce que l'œil voit en premier, où c'est (haut, centre, bas, gauche, droite) et pourquoi (taille, contraste, couleur, isolement).
+6. mots_cles : 5 mots concrets sur ce qu'on voit.
+7. Les 8 cases à choix, de medium à tension : une seule valeur par case. Choisis d'après les définitions plus bas et d'après ce que tu as écrit aux points 1 à 5.
+8. tendance, puis tendance_indices.
+Mots interdits : beau, réussi, intéressant, moderne, dynamique, harmonieux, impactant.
+
+DÉFINITIONS DES CASES (choisis d'après la définition, pas d'après l'impression générale) :
+medium : le support. affiche, typographie (la lettre est le sujet), édition (livre, magazine, page), motion (image de vidéo), 3D, illustration, photographie, interface (écran, site, application), autre.
+grille : symétrique = deux moitiés en miroir. asymétrique = équilibre par contrepoids, sans axe. modulaire = colonnes ou cases répétées et visibles. éclatée = éléments dispersés, sans grille lisible. centrée = tout est aligné sur l'axe vertical du milieu.
+densite : vide = plus de 60 % de fond libre. aérée = 35 à 60 %. dense = 15 à 35 %. saturée = moins de 15 %.
+typographie : aucune = pas de texte. empattement = lettres à empattements. linéale = lettres sans empattements. display = lettres de titrage très expressives. manuscrite = écrite ou dessinée à la main. monospace = toutes les lettres ont la même largeur. mixte = plusieurs familles de lettres.
+graisse : sans objet = pas de texte. fine = traits minces. normale = épaisseur d'un texte courant. grasse = traits épais. contrastée = du fin et du gras ensemble.
+chromatique : monochrome = une seule teinte, avec du noir ou du blanc. duotone = deux couleurs. trichromie = trois couleurs. contrasté = couleurs opposées très marquées. saturé = beaucoup de couleurs vives. pastel = couleurs claires et douces.
+matiere : vectoriel plat = aplats nets, sans texture. grain/trame = points, bruit ou demi-teinte visibles. photographique = une photo. 3D = volumes avec ombres calculées. scan/imprimé = traces d'impression, papier, photocopie. mixte = plusieurs rendus.
+tension : statique = calme, posé. cinétique = impression de mouvement, diagonales. déséquilibrée = poids volontairement d'un côté. rythmée = répétitions, alternances. hiérarchisée = ordre de lecture clair, du plus grand au plus petit.
+
+TENDANCE
+tendance : le courant graphique reconnaissable (2 au plus, séparés par une virgule), de préférence dans cette liste : style suisse (style typographique international), Bauhaus, constructivisme, Art nouveau, Art déco, psychédélique années 60, pop art, Memphis, punk / fanzine, grunge années 90, Y2K / chrome, Frutiger Aero, vaporwave, dithering / pixel, pixel art, glitch, risographie, sérigraphie, letterpress, demi-teinte / trame, brutalisme, néo-brutalisme, acid graphics, flat design, corporate Memphis, glassmorphisme, néomorphisme, bento / grille en blocs, maximalisme, minimalisme, collage, typographie expérimentale, néo-grotesque, illustration rétro / vintage, esthétique japonaise / Superflat, rendu 3D brillant. Si aucun courant n'est clairement reconnaissable, écris « aucune ». Ne remplis pas la case pour rien.
+tendance_indices : une phrase sur les indices visibles (ex. « trame de points visible », « reflets aqueux et bulles »), ou « aucun ».
+
+Réponds avec ce formulaire, une ligne par champ, dans cet ordre, sans rien ajouter :
+description :
+texte_lisible :
+couleurs :
+vide_pourcent :
+point_focal :
+mots_cles :
+medium :
+grille :
+densite :
+typographie :
+graisse :
+chromatique :
+matiere :
+tension :
+tendance :
+tendance_indices :
+```
+
+## Après la réponse
+
+Recopiez les valeurs dans une fiche (`02-modele-fiche-image.md`), puis appliquez deux règles qui ne demandent pas de deviner :
+
+1. La densité se lit dans le pourcentage de fond libre : plus de 60 % vide, de 35 à 60 % aérée, de 15 à 35 % dense, moins de 15 % saturée.
+2. S'il n'y a aucun texte sur l'image : typographie « aucune » et graisse « sans objet ».
+
+Le site applique ces deux règles tout seul. Il demande aussi les champs dans cet ordre exprès : le modèle décrit d'abord ce qu'il voit, puis choisit les cases à partir de ce qu'il vient d'écrire. Un petit modèle se trompe beaucoup moins ainsi.
 
 ---
-Partenaire Créatif · Charlotte, Stan et Elisa · L3 Design, Université Bordeaux Montaigne · licence CC BY-SA 4.0
+
+Partenaire Créatif, par Charlotte, Stan et Elisa (L3 Design, Université Bordeaux Montaigne, décembre 2026). Licence CC BY-SA 4.0.
