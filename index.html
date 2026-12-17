@@ -1425,6 +1425,9 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 #installation .cmd{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
 #installation .cmd code{font-size:13px;padding:6px 10px;background:var(--surface);border-radius:6px;user-select:all}
 #logiciels{margin-top:4px}
+
+.btn-github{display:inline-flex;align-items:center;gap:8px}
+.btn-github svg{flex:none}
 </style>
 </head>
 <body>
@@ -1686,7 +1689,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
     <article class="doc-partie" id="t-prise"><div>
       <h3><span class="n">1.</span> Prise en main du site</h3>
       <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>À la première visite, la configuration s'ouvre <b>juste après l'animation d'ouverture</b>. Ensuite, elle se rouvre avec le <b>bouton puce</b> en haut à droite (son point indique si l'IA est connectée). Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.mp4"><figcaption>Juste après l'ouverture : Tester, choisir le niveau, puis « Accéder au site ».</figcaption></figure></div>
-      <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Loin de mon style » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description. Pour tout reprendre d'un coup, <b>Mon univers → Fiches</b> : chaque caractéristique se corrige dans un tableau, et vous choisissez quelles fiches <b>comptent</b> (ou comptent <b>double</b>) dans le profil.</p><figure class="capture" data-src="captures/tuto-03-fiche.mp4"><figcaption>Ouvrir une fiche, écrire le pourquoi, signaler une erreur de l'IA.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 5</span> Lire votre profil</h4><p><b>Mon univers → Profil.</b> Votre profil est <b>compté</b> à partir de vos fiches, avec un score par valeur : votre profil, votre signature, ce que vous évitez, vos tendances. « Comment ce profil est calculé » montre tous les chiffres. Si quelque chose vous semble faux, dites-le dans « Mon regard sur ce profil ».</p><figure class="capture" data-src="captures/tuto-05-profil.mp4"><figcaption>Lire le profil et ouvrir le détail du calcul.</figcaption></figure></div>
@@ -1724,7 +1727,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
     mes-images/
       1-j-aime/           8 à 20 images
       2-je-n-aime-pas/    4 à 20 images
-      3-hors-champ/       4 à 20 images
+      3-loin-de-mon-style/       4 à 20 images
       4-mes-creations/    3 à 20 images
     mes-fiches/           si vous notez vos fiches à part
     seances/              une séance par dossier (ex. 2026-12-17-basilic)
@@ -1863,7 +1866,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 
 <!-- DÉMARCHE -->
 <section id="demarche" hidden>
-  <header class="doc-tete"><p class="doc-sur">Workshop « Designers du nouveau monde industriel », Université Bordeaux Montaigne, décembre 2026</p><h2>Partenaire Créatif : documentation et recherche</h2><p>Comment comprendre, reproduire et adapter notre outil, entièrement en local. Charlotte, Stan et Elisa.</p><p class="doc-acces"><a class="btn plein" href="partenaire-creatif.zip" download>Télécharger le projet (.zip)</a><a class="btn" href="#d-fichiers" data-ancre>Tous les fichiers</a><button class="btn" type="button" data-aller="tuto">Le tutoriel</button></p></header>
+  <header class="doc-tete"><p class="doc-sur">Workshop « Designers du nouveau monde industriel », Université Bordeaux Montaigne, décembre 2026</p><h2>Partenaire Créatif : documentation et recherche</h2><p>Comment comprendre, reproduire et adapter notre outil, entièrement en local. Charlotte, Stan et Elisa.</p><p class="doc-acces"><a class="btn btn-github" href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" width="17" height="17"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="btn plein" href="partenaire-creatif.zip" download>Télécharger le projet (.zip)</a><a class="btn" href="#d-fichiers" data-ancre>Tous les fichiers</a><button class="btn" type="button" data-aller="tuto">Le tutoriel</button></p></header>
   <div class="doc">
     <nav class="doc-sommaire" aria-label="Sommaire"><p class="doc-sommaire-titre">Documentation</p>
       <a href="#d-intention"><b>Situation et intention</b><span class="p-role">Pourquoi cet outil</span></a>
@@ -1914,7 +1917,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
           <tr><td><b>Ma signature</b></td><td>score de <b>+30 ou plus</b>, et la valeur est dans au moins 2 images J'aime</td></tr>
           <tr><td><b>Ce que j'évite</b></td><td>score de <b>−30 ou moins</b>, et la valeur est dans au moins 2 images Je n'aime pas</td></tr>
           <tr><td><b>Mon profil</b></td><td>pour chaque caractéristique, la valeur des J'aime qui a le meilleur score</td></tr>
-          <tr><td><b>Jamais dans ce que j'aime</b></td><td>les valeurs vues dans vos Hors champ, Je n'aime pas ou Mes créations, mais jamais dans vos J'aime</td></tr>
+          <tr><td><b>Jamais dans ce que j'aime</b></td><td>les valeurs vues dans vos images « Loin de mon style », « Je n'aime pas » ou « Mes créations », mais jamais dans vos « J'aime »</td></tr>
           <tr><td><b>Écart d'une image</b></td><td>sur combien des 8 caractéristiques elle diffère de Mon profil (0 ou 1 : proche, 2 ou 3 : un peu éloignée, 4 ou plus : loin)</td></tr>
         </tbody>
       </table></div>
@@ -2065,7 +2068,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
         <article class="essai"><div>
           <h5><span class="n">Étape 09</span> Les premières réponses de l'Archiviste</h5>
           <p class="meta">Qwen3-VL-8B, température 0,6</p>
-          <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté au « hors champ »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
+          <p>Les premières pistes restaient générales et ne disaient pas d'où elles venaient. Nous avons réécrit sa consigne plusieurs fois, jusqu'à un plan imposé : ce que le brief demande, ce que nos images aimées ont en commun, puis trois pistes, deux proches de notre univers et une de <b>friction</b> (un seul principe emprunté à une image « Loin de mon style »). Pour chaque piste : les fiches utilisées, l'<b>écart</b> avec notre profil sur 8 caractéristiques, et « ce que je ne sais pas ».</p>
           <p class="retenu"><b>Décision :</b> Les pistes deviennent vérifiables : on sait d'où elles viennent.</p>
           <figure class="capture" data-src="captures/carnet-05-archiviste-avant.png"><figcaption>Une réponse avant la réécriture.</figcaption></figure>
           <figure class="capture" data-src="captures/carnet-06-archiviste-apres.png"><figcaption>La même demande après.</figcaption></figure>
@@ -2249,7 +2252,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 const CATS = {
   aime:{titre:"J'aime", aide:"Les images qui **vous ressemblent** ou **vous attirent**.", avis:"J'AIME", min:8, max:20},
   pasaime:{titre:"Je n'aime pas", aide:"Les images que vous **rejetez**. L'IA s'en servira pour savoir **quoi éviter**.", avis:"JE N'AIME PAS", min:4, max:20},
-  horschamp:{titre:"Hors champ", aide:"Des images **réussies mais loin de votre style**. Elles servent à **sortir de vos habitudes**.", avis:"HORS CHAMP (à étudier, pas à imiter)", min:4, max:20},
+  horschamp:{titre:"Loin de mon style", aide:"Des images **réussies mais loin de votre style**. Elles servent à **sortir de vos habitudes**.", avis:"LOIN DE MON STYLE (à étudier, pas à imiter)", min:4, max:20},
   mestravaux:{titre:"Mes créations", aide:"**Vos propres travaux**, finis ou abandonnés.", avis:"MA CRÉATION", min:3, max:20}
 };
 const FORMATS_OK = ["jpg","jpeg","jfif","png","webp","gif","avif","bmp","svg"];
@@ -2305,7 +2308,7 @@ Tu as seulement les documents donnés plus bas :
 - MOI ET MON PROJET : qui il est, son projet en cours et son brief. Écrit par lui. Si mon message donne un autre brief, c'est celui-là qui compte.
 - MES GOÛTS : ce qu'il aime et ce qu'il rejette, avec ses mots. Écrit par lui.
 - MON PROFIL : compté par un programme à partir de ses images. Les chiffres sont justes : recopie-les, ne les recalcule jamais.
-- Des images, une fiche par image. Chaque fiche commence par « === FICHE : nom | AVIS : ... === ». L'avis est J'AIME, JE N'AIME PAS, HORS CHAMP ou MA CRÉATION. La ligne « Écart avec MON PROFIL » est déjà calculée.
+- Des images, une fiche par image. Chaque fiche commence par « === FICHE : nom | AVIS : ... === ». L'avis est J'AIME, JE N'AIME PAS, LOIN DE MON STYLE ou MA CRÉATION. La ligne « Écart avec MON PROFIL » est déjà calculée.
 
 Règles :
 1. Appuie chaque idée sur une fiche précise : cite son nom exact et son avis. N'invente jamais de fiche ni de citation.
@@ -2328,7 +2331,7 @@ Suis ce plan, dans cet ordre :
 ## Piste 1 et ## Piste 2
 Deux pistes proches de son univers : elles s'appuient sur ses images J'AIME et sur MES GOÛTS.
 ## Piste 3
-Une piste de friction : prends UN principe d'une image HORS CHAMP et applique-le à son univers. Ne recopie pas l'image. S'il n'y a aucune image HORS CHAMP, écris-le et ne fais pas cette piste.
+Une piste de friction : prends UN principe d'une image LOIN DE MON STYLE et applique-le à son univers. Ne recopie pas l'image. S'il n'y a aucune image LOIN DE MON STYLE, écris-le et ne fais pas cette piste.
 Pour chaque piste, écris dans cet ordre :
 - Titre : 5 mots au plus.
 - Ce qu'on voit : 3 phrases concrètes (sujet, composition, matière).
@@ -2346,7 +2349,7 @@ Suis ce plan, dans cet ordre :
 ## Votre direction
 1 phrase qui la reformule fidèlement.
 ## Vos angles morts
-3 points. Chacun s'appuie sur la partie « JAMAIS DANS MES IMAGES AIMÉES » du profil, ou sur une image HORS CHAMP ou MA CRÉATION (nom exact).
+3 points. Chacun s'appuie sur la partie « JAMAIS DANS MES IMAGES AIMÉES » du profil, ou sur une image LOIN DE MON STYLE ou MA CRÉATION (nom exact).
 ## Risque de glissement
 Les valeurs de sa direction qui sont dans « CE QUE J'ÉVITE » du profil, ou qui rappellent une image JE N'AIME PAS (nom exact). S'il n'y en a aucune, écris « aucun repéré ».
 ## La direction opposée
@@ -2404,7 +2407,7 @@ const INFOS = {
  "archiviste": {
   "accroche": "Il fouille vos références pour proposer trois directions de départ.",
   "fait": [
-   "À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Hors champ ».",
+   "À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Loin de mon style ».",
    "Pour chaque piste : ce qu'on voit, les 8 valeurs, les images utilisées et l'écart avec votre profil."
   ],
   "quand": [
@@ -2470,7 +2473,7 @@ const ADN_STRUCT = [
    intro:"Le Critique s'appuie sur **ces trois critères**. Gardez-les ou **réécrivez-les avec vos mots**.", champs:[
     {cle:"critere1", label:"Critère 1", defaut:"Elle ouvre une vraie question visuelle ou formelle plutôt que d'appliquer un réflexe."},
     {cle:"critere2", label:"Critère 2", defaut:"Elle assume un choix fort sur au moins deux des cinq axes graphiques."},
-    {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références « J'aime », mes travaux et mes images « Hors champ »."}]},
+    {cle:"critere3", label:"Critère 3", defaut:"Elle crée un dialogue inattendu entre mes références « J'aime », mes travaux et mes images « Loin de mon style »."}]},
   {num:"05", titre:"Notes libres", entete:"5. Notes libres", facultatif:true,
    intro:"**Facultatif** : tout ce qui ne rentre pas dans les cases (influences, contexte du projet, contraintes).", champs:[
     {cle:"notes", label:"Notes", ex:"ex. je travaille sur un édito autour d'une légende bordelaise ; j'aime le pixel art et le dither"}]}
@@ -3825,7 +3828,7 @@ function groupe(f){
   const n = parseInt(f.note, 10); if (n) return n > 0 ? "aime" : "rejet";
   return f.cat === "aime" ? "aime" : "rejet";
 }
-const NOMS_G = {aime:"aimées", rejet:"rejetées", hors:"hors champ", travail:"mes créations"};
+const NOMS_G = {aime:"aimées", rejet:"rejetées", hors:"loin de mon style", travail:"mes créations"};
 const CLE_G = {aime:"aime", rejet:"pasaime", hors:"horschamp", travail:"mestravaux"};
 function donneesProfil(){
   const fiches = etat.projet.fiches.filter(f => f.statut === "fait" && !f.exclu);
@@ -3953,7 +3956,7 @@ const MOTS = {
   typographie:["linéales","caractères à empattements","caractères expressifs","lettrage à la main","typographie monumentale","contrastes d'échelle","lettres déformées ou étirées","petite typo très lisible","la typo comme image","chasse fixe"],
   chromatique:["palette réduite","monochrome","noir et blanc","couleurs saturées","fluo","tons pastel","couleurs primaires","aplats francs","dégradés","couleurs complémentaires","tons terreux"],
   matiere:["grain","trame et demi-teinte","rendu sérigraphie","rendu riso","scan et photocopie","texture du papier","pixel et dithering","3D lisse","3D brute","flou et effets optiques","vectoriel net"],
-  tension:["déséquilibre maîtrisé","point focal fort","contraste d'échelle","mouvement","calme et silence","rupture, accident","symétrie stricte","jeu figure / fond","cadrage serré","hors-champ"],
+  tension:["déséquilibre maîtrisé","point focal fort","contraste d'échelle","mouvement","calme et silence","rupture, accident","symétrie stricte","jeu figure / fond","cadrage serré","loin-de-mon-style"],
   anti:["les dégradés brillants façon application","les visuels faits entièrement par IA générative","le luxe doré","le flat design générique","les photos de banques d'images","les effets 3D chromés","les scripts décoratifs","les pages surchargées sans hiérarchie","le minimalisme corporate sans parti pris","les mockups à la mode"],
   format:["affiche A2","affiche 40 × 60 cm","A4","A5","livret","carré Instagram","story 9:16","vidéo 16:9","sérigraphie deux couleurs","impression riso","écran"],
   public:["étudiants","habitants du quartier","18-25 ans","25-40 ans","grand public","familles","professionnels du design","public culturel"],
@@ -4204,7 +4207,7 @@ function styleReponse(){
 - Vouvoie. Phrases courtes, mots simples.
 - Titres courts en Markdown (## Titre) et listes à puces. Mets en **gras** 2 à 4 mots clés par partie, jamais une phrase entière. Un tableau seulement pour comparer des valeurs.
 - Dis « image » plutôt que « fiche ». Écris le nom exact d'une image entre « » : le site affiche sa vignette.
-- Les familles d'images s'appellent ${n("aime")} (avis J'AIME), ${n("pasaime")} (avis JE N'AIME PAS), ${n("horschamp")} (avis HORS CHAMP) et ${n("mestravaux")} (avis MA CRÉATION).
+- Les familles d'images s'appellent ${n("aime")} (avis J'AIME), ${n("pasaime")} (avis JE N'AIME PAS), ${n("horschamp")} (avis LOIN DE MON STYLE) et ${n("mestravaux")} (avis MA CRÉATION).
 - N'écris jamais les mots token, corpus, JSON ou prompt.
 - Termine par « ## Et maintenant ? » avec une seule question ou une seule prochaine étape.`;
 }

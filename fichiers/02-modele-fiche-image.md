@@ -22,13 +22,13 @@ Je changerais :
 CORRECTION DE L'AUTEUR (si le modèle s'est trompé) :
 ```
 
-L'avis est l'un des quatre : J'AIME, JE N'AIME PAS, HORS CHAMP, MA CRÉATION.
+L'avis est l'un des quatre : J'AIME, JE N'AIME PAS, LOIN DE MON STYLE, MA CRÉATION.
 
 Pour une image très importante, ajoutez « | IMPORTANCE : FORTE (compte double) » sur la première ligne, et comptez-la deux fois dans votre profil.
 
 La ligne d'écart se remplit après le calcul du profil (`00-methode-sans-le-site.md`, étape 3) : comptez les caractéristiques où la fiche diffère de la ligne MON PROFIL.
 
-Minimum pour commencer : 8 J'aime, 4 Je n'aime pas, 4 Hors champ, 3 Mes créations. Maximum : 20 par famille.
+Minimum pour commencer : 8 images « J'aime », 4 « Je n'aime pas », 4 « Loin de mon style », 3 « Mes créations ». Maximum : 20 par famille.
 
 ---
 

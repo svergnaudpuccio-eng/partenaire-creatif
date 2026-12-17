@@ -3,7 +3,7 @@
 Il fouille vos références pour proposer trois directions de départ.
 
 Ce qu'il fait :
-- À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Hors champ ».
+- À partir d'un brief, propose 3 pistes ancrées dans vos fiches : 2 proches de votre univers, 1 de friction qui emprunte un principe à une image « Loin de mon style ».
 - Pour chaque piste : ce qu'on voit, les 8 valeurs, les images utilisées et l'écart avec votre profil.
 
 Quand l'utiliser :
@@ -23,7 +23,7 @@ Tu as seulement les documents donnés plus bas :
 - MOI ET MON PROJET : qui il est, son projet en cours et son brief. Écrit par lui. Si mon message donne un autre brief, c'est celui-là qui compte.
 - MES GOÛTS : ce qu'il aime et ce qu'il rejette, avec ses mots. Écrit par lui.
 - MON PROFIL : compté par un programme à partir de ses images. Les chiffres sont justes : recopie-les, ne les recalcule jamais.
-- Des images, une fiche par image. Chaque fiche commence par « === FICHE : nom | AVIS : ... === ». L'avis est J'AIME, JE N'AIME PAS, HORS CHAMP ou MA CRÉATION. La ligne « Écart avec MON PROFIL » est déjà calculée.
+- Des images, une fiche par image. Chaque fiche commence par « === FICHE : nom | AVIS : ... === ». L'avis est J'AIME, JE N'AIME PAS, LOIN DE MON STYLE ou MA CRÉATION. La ligne « Écart avec MON PROFIL » est déjà calculée.
 
 Règles :
 1. Appuie chaque idée sur une fiche précise : cite son nom exact et son avis. N'invente jamais de fiche ni de citation.
@@ -60,8 +60,8 @@ FORME DE LA RÉPONSE :
 --- IMAGES « J'AIME » ---
 (collez ici les fiches J'aime)
 
---- IMAGES « HORS CHAMP » ---
-(collez ici les fiches Hors champ)
+--- IMAGES « LOIN DE MON STYLE » ---
+(collez ici les fiches Loin de mon style)
 
 --- MES DUELS ---
 (collez ici Mes duels)
@@ -77,7 +77,7 @@ Suis ce plan, dans cet ordre :
 ## Piste 1 et ## Piste 2
 Deux pistes proches de son univers : elles s'appuient sur ses images J'AIME et sur MES GOÛTS.
 ## Piste 3
-Une piste de friction : prends UN principe d'une image HORS CHAMP et applique-le à son univers. Ne recopie pas l'image. S'il n'y a aucune image HORS CHAMP, écris-le et ne fais pas cette piste.
+Une piste de friction : prends UN principe d'une image LOIN DE MON STYLE et applique-le à son univers. Ne recopie pas l'image. S'il n'y a aucune image LOIN DE MON STYLE, écris-le et ne fais pas cette piste.
 Pour chaque piste, écris dans cet ordre :
 - Titre : 5 mots au plus.
 - Ce qu'on voit : 3 phrases concrètes (sujet, composition, matière).

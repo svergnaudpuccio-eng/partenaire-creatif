@@ -5,7 +5,7 @@ Le site ne fait qu'automatiser une méthode. On peut la suivre à la main avec L
 ## Ce qu'il faut
 
 - LM Studio (gratuit, lmstudio.ai) et le modèle Qwen3-VL-8B-Instruct en Q4_K_M, qui lit les images. Le fichier `08-tout-en-local.md` explique l'installation. Sur un Mac à processeur Intel, LM Studio ne fonctionne pas : prenez Ollama et `qwen3-vl:4b-instruct` (fichier `09-avec-ollama.md`).
-- Vos images rangées en quatre dossiers : `1-j-aime` (8 à 20 images), `2-je-n-aime-pas` (4 à 20), `3-hors-champ` (4 à 20), `4-mes-creations` (3 à 20).
+- Vos images rangées en quatre dossiers : `1-j-aime` (8 à 20 images), `2-je-n-aime-pas` (4 à 20), `3-loin-de-mon-style` (4 à 20), `4-mes-creations` (3 à 20).
 - Les fichiers `01` à `07` de ce dossier.
 
 ## Étape 1. Décrire chaque image
