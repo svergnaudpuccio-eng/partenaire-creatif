@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="lienPolice" rel="stylesheet">
+<script>try { if (localStorage.getItem("pc-intro-vue")) document.documentElement.classList.add("intro-vue"); } catch (e) {}</script>
 <style>
 :root{
   --bg:#ffffff; --ink:#151515;
@@ -1389,6 +1390,9 @@ details[open] > summary::after{transform:rotate(180deg)}
   :is(#tuto,#demarche) .doc-sommaire a{padding:8px 10px !important}
   :is(#tuto,#demarche) .doc-sommaire .p-role{display:none}
 }
+
+/* L'animation d'ouverture ne se joue qu'à la première visite */
+.intro-vue .intro{display:none}
 </style>
 </head>
 <body>
@@ -1644,7 +1648,7 @@ details[open] > summary::after{transform:rotate(180deg)}
     <div class="doc-corps">
     <article class="doc-partie" id="t-prise"><div>
       <h3><span class="n">1.</span> Prise en main du site</h3>
-      <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>La configuration s'ouvre <b>juste après l'animation d'ouverture</b> (plus tard : <b>Accueil → Configuration de l'outil</b>). Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.mp4"><figcaption>Juste après l'ouverture : Tester, choisir le niveau, puis « Accéder au site ».</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>À la première visite, la configuration s'ouvre <b>juste après l'animation d'ouverture</b>. Une fois l'outil relié à LM Studio, le site s'ouvre directement sur l'accueil, et la configuration reste dans <b>Accueil → Configuration de l'outil</b>. Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.mp4"><figcaption>Juste après l'ouverture : Tester, choisir le niveau, puis « Accéder au site ».</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description. Pour tout reprendre d'un coup, <b>Mon univers → Fiches</b> : chaque caractéristique se corrige dans un tableau, et vous choisissez quelles fiches <b>comptent</b> (ou comptent <b>double</b>) dans le profil.</p><figure class="capture" data-src="captures/tuto-03-fiche.mp4"><figcaption>Ouvrir une fiche, écrire le pourquoi, signaler une erreur de l'IA.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
@@ -2144,6 +2148,7 @@ details[open] > summary::after{transform:rotate(180deg)}
       <details style="margin-top:20px"><summary>Fichiers texte et remise à zéro</summary>
         <div class="rangee" id="telechargements" style="margin:12px 0"></div>
         <button class="btn discret" id="btnEffacer">Tout effacer de ce navigateur</button>
+        <button class="btn discret" id="btnRevoirIntro" type="button">Revoir l'animation d'ouverture</button>
       </details>
     </div>
   </div>
@@ -3105,7 +3110,7 @@ async function tester(auto){
     $("#modele").value = g;
     const lm = etat.lm;
     $("#connexionMessage").textContent = `${lm.serveur} détecté · modèle ${g}` + (lm.quant ? ` (${lm.quant})` : "") + (lm.ctxCharge ? ` · ${nf(lm.ctxCharge)} tokens chargés` : "") + (lm.vision === true ? " · lit les images" : "") + ".";
-    etat.dejaConnecte = true;
+    etat.dejaConnecte = true; try { localStorage.setItem("pc-config-ok", "1"); } catch (e) {}
     if (!silencieux) { sauver(); dessinerMachine(); dessinerFamilles(); }
     if (etat.connecte) { etat.projet.fiches.filter(f => f.statut === "attente" && f.image && !etat.file.some(q => q.id === f.id)).forEach(f => etat.file.push({id:f.id})); lancerFile(); }
   } catch (e) {
@@ -3126,6 +3131,12 @@ async function tester(auto){
 
 /* ===== Mise en route : la configuration s'ouvre juste après l'intro, puis on accède au site ===== */
 let configRetour = null;
+/* La configuration ne s'ouvre au démarrage que si l'outil n'a encore jamais été relié à LM Studio */
+function configFaite(){ try { if (localStorage.getItem("pc-config-ok")) return true; } catch (e) {} return !!etat.projet.reglages.modele; }
+function apresIntro(){
+  if (!configFaite()) return ouvrirMiseEnRoute();
+  window.scrollTo({top:0}); animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
+}
 function majMiseEnRoute(){
   const e = $("#mrEtat"); if (!e || $("#miseEnRoute").hidden) return;
   e.className = "mr-etat" + (etat.connecte ? " ok" : "");
@@ -3160,6 +3171,7 @@ function fermerMiseEnRoute(){
   m.classList.add("part"); setTimeout(fin, 760);
 }
 $("#mrEntrer").addEventListener("click", fermerMiseEnRoute);
+$("#btnRevoirIntro").addEventListener("click", () => { try { localStorage.removeItem("pc-intro-vue"); } catch (e) {} location.reload(); });
 $("#miseEnRoute").addEventListener("keydown", e => { if (e.key === "Escape") fermerMiseEnRoute(); });
 function majStatut(){
   $("#pastille").className = "pastille " + (etat.connecte ? "ok" : "err");
@@ -4624,7 +4636,8 @@ if ("IntersectionObserver" in window) {
 /* ===== Animation d'ouverture ===== */
 function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); ouvrirMiseEnRoute(); return; }
+  let vue = false; try { vue = !!localStorage.getItem("pc-intro-vue"); localStorage.setItem("pc-intro-vue", "1"); } catch (e) {}
+  if (vue || matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); apresIntro(); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
   const PHRASES = ["Des pages blanches à longueur de journée\u00A0?", "La peur de perdre votre patte artistique\u00A0?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
   const scenes = PHRASES.map((t, s) => {
@@ -4687,7 +4700,7 @@ function jouerIntro(){
     document.body.classList.remove("intro-active"); document.body.classList.add("ouverture");
     intro.classList.add("part"); setTimeout(() => intro.classList.add("fini"), 420);
     setTimeout(() => document.body.classList.remove("ouverture"), 1600);
-    ouvrirMiseEnRoute();
+    apresIntro();
   };
   const boucle = maintenant => {
     if (fini) return;
