@@ -1465,7 +1465,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
   </div></div>
 </div>
 <header class="barre">
-  <button class="marque" data-aller="accueil"><img id="avatar" alt="" hidden><span id="nomSite">Partenaire Créatif</span></button>
+  <button class="marque" id="btnMarque" type="button" title="Revoir l'ouverture"><img id="avatar" alt="" hidden><span id="nomSite">Partenaire Créatif</span></button>
   <nav class="onglets" role="tablist" aria-label="Sections">
     <span class="indicateur" id="indicateur" aria-hidden="true"></span>
     <button role="tab" data-onglet="accueil" aria-selected="true">Accueil</button>
@@ -1570,7 +1570,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
       <div><dt>Créé par</dt><dd>Elisa (l'idée et la référence), Charlotte (le site), Stan (la technique)</dd></div>
       <div><dt>Workshop</dt><dd>Designers du nouveau monde industriel<br><span>L3 Design · Université Bordeaux Montaigne · décembre 2026</span></dd></div>
       <div><dt>Intervenant</dt><dd>Anthony Ferretti</dd></div>
-      <div><dt>Référence</dt><dd>Anthony Masure, <i>Design sous artifice</i>, HEAD – Genève, 2023</dd></div>
+      <div><dt>Référence</dt><dd>Anthony Masure, <i>Design sous artifice</i>, HEAD – Publishing, 2023</dd></div>
       <div><dt>Code source</dt><dd><a href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener">github.com/svergnaudpuccio-eng/partenaire-creatif</a><br><span>GPL-3.0, documentation CC BY-SA 4.0</span></dd></div>
     </dl>
   </div>
@@ -4881,6 +4881,10 @@ function jouerIntro(){
     if (fini) return; fini = true;
     window.removeEventListener("wheel", molette, {passive:false}); window.removeEventListener("touchstart", toucheDebut); window.removeEventListener("touchmove", toucheMove, {passive:false}); window.removeEventListener("keydown", clavier);
     document.body.classList.remove("intro-active"); document.body.classList.add("ouverture");
+    /* l'élan de la molette de l'intro ne doit pas faire défiler l'accueil */
+    window.scrollTo(0, 0); const bloque = e => e.preventDefault();
+    window.addEventListener("wheel", bloque, {passive:false}); window.addEventListener("touchmove", bloque, {passive:false});
+    setTimeout(() => { window.removeEventListener("wheel", bloque, {passive:false}); window.removeEventListener("touchmove", bloque, {passive:false}); }, 900);
     intro.classList.add("part"); setTimeout(() => intro.classList.add("fini"), 420);
     setTimeout(() => document.body.classList.remove("ouverture"), 1600);
     apresIntro();
@@ -4898,10 +4902,23 @@ function jouerIntro(){
   window.addEventListener("touchstart", toucheDebut, {passive:true});
   window.addEventListener("touchmove", toucheMove, {passive:false});
   window.addEventListener("keydown", clavier);
-  $("#introPasser").addEventListener("click", () => { cible = 1; });
+  $("#introPasser").onclick = () => { cible = 1; };
   dessiner(); requestAnimationFrame(boucle);
 }
+/* Un clic sur « Partenaire Créatif », en haut à gauche, rejoue l'ouverture */
+function rejouerIntro(){
+  const intro = $("#intro"); if (!intro || document.body.classList.contains("intro-active")) return;
+  if (!$("#miseEnRoute").hidden) { $("#miseEnRoute").hidden = true; $("#miseEnRoute").classList.remove("joue", "part"); document.body.classList.remove("mise-active"); $("#btnConfig").classList.remove("actif"); }
+  aller("accueil"); window.scrollTo({top:0});
+  intro.style.transition = "none"; intro.querySelectorAll("*").forEach(x => x.style.transition = "none");
+  intro.classList.remove("part", "fini", "avance");
+  $("#introRideau").style.transform = "translateY(105%)"; $("#introBarre").style.transform = "scaleX(0)"; $(".intro-bas").style.opacity = "1";
+  void intro.offsetWidth;
+  intro.style.transition = ""; intro.querySelectorAll("*").forEach(x => x.style.transition = "");
+  jouerIntro();
+}
 
+$("#btnMarque").addEventListener("click", rejouerIntro);
 /* ===== Démarrage ===== */
 (async () => {
   try { await navigator.storage?.persist?.(); } catch (e) {}

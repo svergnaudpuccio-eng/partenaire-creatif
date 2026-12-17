@@ -33,7 +33,7 @@ La documentation complète (situation et intention, tutoriel, fichiers, services
 
 Projet réalisé par Elisa (l'idée et la référence), Charlotte (le site, du point de vue de l'utilisateur) et Stan (la technique), dans le cadre du workshop « Designers du nouveau monde industriel » (L3 Design, Université Bordeaux Montaigne, décembre 2026), avec Anthony Ferretti.
 
-Référence : Anthony Masure, *Design sous artifice : la création au risque du machine learning*, HEAD – Genève, 2023.
+Référence : Anthony Masure, *Design sous artifice : la création au risque du machine learning*, HEAD – Publishing, 2023.
 
 Contenus générés : le code du site et les premiers jets de la documentation ont été générés avec Claude (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions et les réponses sont générées par Qwen3-VL-8B-Instruct (Q4_K_M) dans LM Studio, ou par Qwen3-VL-4B-Instruct dans Ollama sur Mac Intel. Aucune image n'est générée.
 
