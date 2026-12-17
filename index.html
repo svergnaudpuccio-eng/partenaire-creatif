@@ -1418,6 +1418,9 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 /* L'état de l'IA est une simple information : la configuration s'ouvre avec le bouton puce */
 #btnEtat{cursor:default;white-space:nowrap;flex:none}
 #btnEtat .pastille{flex:none}
+
+/* Plus de texte d'état dans la barre : le point sur le bouton puce suffit */
+#btnEtat{display:none !important}
 </style>
 </head>
 <body>
@@ -1454,7 +1457,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
     <button role="tab" data-onglet="demarche" aria-selected="false" aria-label="Documentation"><span class="o-long">Documentation</span><span class="o-court" aria-hidden="true">Doc</span></button>
   </nav>
   <div class="droite">
-    <span class="etat" id="btnEtat" role="status"><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></span>
+    <span class="etat" id="btnEtat" role="status" hidden><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></span>
     <button class="theme" id="btnConfig" type="button" aria-label="Configuration de l'outil" title="Configuration de l'outil"><svg class="puce" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg><span class="puce-etat" id="puceEtat" aria-hidden="true"></span></button>
     <button class="theme" id="btnReglages" aria-label="Réglages et sauvegarde" title="Réglages et sauvegarde"><svg class="engrenage" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="theme" id="btnTheme" aria-label="Passer en mode sombre" title="Mode clair / sombre">
@@ -3329,6 +3332,7 @@ function afficherProblemes(){
   $("#pastille").className = "pastille " + (grave ? "err" : alerte ? "alerte" : etat.connecte ? "ok" : "err");
   $("#puceEtat").className = "puce-etat " + (grave ? "err" : alerte ? "alerte" : etat.connecte ? "ok" : "err");
   $("#btnConfig").title = "Configuration de l'outil : " + (grave ? "problème avec l'IA" : alerte ? "à vérifier" : etat.connecte ? "IA connectée" : "IA non connectée");
+  $("#btnConfig").setAttribute("aria-label", $("#btnConfig").title);
   $("#statutTexte").textContent = grave ? "Problème avec l'IA" : alerte ? "IA connectée · à vérifier" : etat.connecte ? "IA connectée" : "IA non connectée";
 }
 /* Surveillance : le site relit LM Studio régulièrement et se met à jour tout seul */
