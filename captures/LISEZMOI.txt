@@ -18,4 +18,10 @@ pas-02-modele.mp4           trouver et télécharger le modèle
 pas-03-chargement.mp4       charger le modèle avec les bons réglages
 pas-04-serveur-cors.mp4     démarrer le serveur et activer CORS
 
+
+Avec Ollama (onglet Tuto, partie 3) :
+ollama-01-installer.mp4     installer Ollama
+ollama-02-autoriser.mp4     autoriser le site (OLLAMA_ORIGINS)
+ollama-03-modele.mp4        télécharger le modèle
+
 Conseil : 1280 px de large, quelques secondes, format MP4 (H.264), sans informations personnelles à l'écran.

@@ -113,7 +113,11 @@ Image envoyée : 1 536 px (12 Go et plus), 1 280 px (8 Go), 1 024 px (petite car
 | Réponses très lentes | Le modèle déborde de la carte | Context Length ≤ 16 384, GPU Offload au maximum, fermer les logiciels lourds |
 | Le site en ligne ne trouve pas LM Studio | Autorisation « réseau local » refusée, ou Safari | Autoriser l'accès au réseau local dans les paramètres du site, ou ouvrir `index.html` |
 
-## 11. Le code source
+## 11. Sur un Mac à processeur Intel
+
+LM Studio ne fonctionne pas sur ces Mac. Suivez `09-avec-ollama.md` : Ollama le remplace, et le site sait lui parler.
+
+## 12. Le code source
 
 Tout le projet est sur GitHub : https://github.com/svergnaudpuccio-eng/partenaire-creatif
 

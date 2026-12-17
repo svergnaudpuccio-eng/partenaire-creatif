@@ -1421,6 +1421,10 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 
 /* Plus de texte d'état dans la barre : le point sur le bouton puce suffit */
 #btnEtat{display:none !important}
+
+#installation .cmd{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+#installation .cmd code{font-size:13px;padding:6px 10px;background:var(--surface);border-radius:6px;user-select:all}
+#logiciels{margin-top:4px}
 </style>
 </head>
 <body>
@@ -1501,7 +1505,9 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
       <li class="cfg" id="cfg2">
         <span class="cfg-num">2</span>
         <div class="cfg-corps">
-          <h3>Installer LM Studio et le modèle conseillé</h3>
+          <h3 id="cfg2Titre">Installer LM Studio et le modèle conseillé</h3>
+          <div class="choix-seg" id="logiciels" role="group" aria-label="Logiciel"></div>
+          <p class="petit" id="logicielNote" style="margin:8px 0 14px"></p>
           <div class="reco" id="reco"></div>
           <ol class="pas-a-pas" id="installation"></ol>
           <p class="petit" style="margin:10px 0 0">Le tutoriel complet, avec tous les réglages, est dans l'onglet <button class="lien-mini" type="button" data-aller="tuto">Tuto</button>.</p>
@@ -1510,7 +1516,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
       <li class="cfg" id="cfg3">
         <span class="cfg-num">3</span>
         <div class="cfg-corps">
-          <h3>Connecter le site à LM Studio</h3>
+          <h3 id="cfg3Titre">Connecter le site à LM Studio</h3>
           <p id="connexionMessage" aria-live="polite">Pas encore testée.</p>
           <div class="rangee"><input type="url" id="url" value="http://localhost:1234" style="max-width:300px" aria-label="Adresse du serveur"><button class="btn plein" id="btnTester">Tester</button><button class="btn" id="btnChercher" title="Essaie les adresses habituelles de LM Studio, Ollama et llama.cpp">Chercher automatiquement</button></div>
           <p class="petit" style="margin:8px 0 0"><b>Collez l'adresse de votre serveur</b> : le site détecte tout seul le logiciel, le modèle chargé et sa mémoire.</p>
@@ -1674,6 +1680,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
     <nav class="doc-sommaire" aria-label="Sommaire du tutoriel"><p class="doc-sommaire-titre">Tuto</p>
       <a href="#t-prise"><b>Prise en main du site</b><span class="p-role">De la configuration au bilan</span></a>
       <a href="#d-local"><b>Tout faire en local</b><span class="p-role">Installer et régler LM Studio</span></a>
+      <a href="#d-ollama"><b>Avec Ollama</b><span class="p-role">Pour les Mac Intel</span></a>
     </nav>
     <div class="doc-corps">
     <article class="doc-partie" id="t-prise"><div>
@@ -1796,6 +1803,60 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
         <p>Taille de l'image envoyée au modèle : 1 536 px avec 12 Go et plus, 1 280 px avec 8 Go, 1 024 px sur une petite carte ou en niveau Léger, 896 px sans carte. Lecture en deux temps à partir de 12 Go, ou en niveau Approfondi. Les consignes complètes sont dans les fichiers <code>01</code> et <code>04</code> à <code>07</code>.</p>
         <p style="margin-top:16px !important"><a class="btn" href="fichiers/08-tout-en-local.md" download>Télécharger ce tutoriel (Markdown)</a></p></div>
     </div></article>
+
+    <article class="doc-partie" id="d-ollama"><div>
+      <h3><span class="n">3.</span> Avec Ollama : la deuxième option, pour les Mac Intel</h3>
+      <div class="etape-tuto"><h4><span>Avant de commencer</span> Quand choisir Ollama</h4><p>LM Studio ne fonctionne que sur les Mac à puce Apple. Sur un <b>Mac à processeur Intel</b>, Ollama le remplace : il est gratuit, libre, et le site sait lui parler. Il marche aussi sur Windows et Linux, si vous le préférez. Sur un Mac Intel, l'IA tourne sur le <b>processeur</b> : c'est lent (une à plusieurs minutes par image), alors on prend un modèle plus petit et le niveau Léger. Comptez 20 minutes la première fois.</p></div>
+
+      <div class="etape-tuto"><h4><span>Étape 1</span> Vérifier son matériel</h4>
+        <div class="tableau-d"><table>
+          <thead><tr><th>Élément</th><th>Minimum</th><th>Conseillé</th></tr></thead>
+          <tbody>
+            <tr><td>Système</td><td colspan="2">macOS 14 Sonoma ou plus récent (menu Pomme, « À propos de ce Mac »)</td></tr>
+            <tr><td>Mémoire</td><td>8 Go</td><td>16 Go ou plus</td></tr>
+            <tr><td>Espace disque libre</td><td>5 Go</td><td>10 Go</td></tr>
+            <tr><td>Navigateur</td><td colspan="2">Chrome, Edge ou Firefox. Safari marche avec le fichier <code>index.html</code>, pas avec le site en ligne.</td></tr>
+          </tbody>
+        </table></div></div>
+
+      <div class="etape-tuto"><h4><span>Étape 2</span> Installer Ollama</h4>
+        <p>Téléchargez Ollama sur <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a>, ouvrez le fichier et glissez l'application dans le dossier Applications. Ouvrez-la : une petite icône de lama apparaît dans la barre des menus, en haut de l'écran. Si Ollama propose d'installer sa commande dans le Terminal, acceptez.</p>
+        <figure class="capture" data-src="captures/ollama-01-installer.mp4"><figcaption>Installer Ollama.</figcaption></figure></div>
+
+      <div class="etape-tuto"><h4><span>Étape 3</span> Autoriser le site</h4>
+        <p>Par défaut, Ollama refuse les demandes d'une page web. Ouvrez le <b>Terminal</b> (Applications, Utilitaires) et tapez cette ligne, puis Entrée :</p>
+<pre class="arbo">launchctl setenv OLLAMA_ORIGINS "*"</pre>
+        <p>Quittez Ollama (icône lama, « Quit Ollama ») et rouvrez-le. Cette commande est à refaire après chaque redémarrage du Mac. Sur Windows, ajoutez une variable d'environnement <code>OLLAMA_ORIGINS</code> avec la valeur <code>*</code> (Paramètres, « Modifier les variables d'environnement pour votre compte »), puis relancez Ollama.</p>
+        <figure class="capture" data-src="captures/ollama-02-autoriser.mp4"><figcaption>Autoriser le site dans Ollama.</figcaption></figure></div>
+
+      <div class="etape-tuto"><h4><span>Étape 4</span> Télécharger le modèle</h4>
+        <p>Toujours dans le Terminal, tapez la ligne qui correspond à la mémoire de votre Mac :</p>
+        <div class="tableau-d"><table>
+          <thead><tr><th>Mémoire du Mac</th><th>Commande</th><th>Taille</th></tr></thead>
+          <tbody>
+            <tr><td>16 Go ou plus</td><td><code>ollama pull qwen3-vl:4b-instruct</code></td><td>3,3 Go</td></tr>
+            <tr><td>8 Go</td><td><code>ollama pull qwen3-vl:2b-instruct</code></td><td>1,9 Go</td></tr>
+          </tbody>
+        </table></div>
+        <p>Prenez bien la version <b>instruct</b>. Les noms courts (<code>qwen3-vl:4b</code>) désignent des versions qui réfléchissent longuement avant de répondre : beaucoup trop lent sur un processeur. Avec une carte graphique NVIDIA (Windows ou Linux), <code>qwen3-vl:8b-instruct</code> fonctionne aussi.</p>
+        <figure class="capture" data-src="captures/ollama-03-modele.mp4"><figcaption>Télécharger le modèle.</figcaption></figure></div>
+
+      <div class="etape-tuto"><h4><span>Étape 5</span> Relier le site à Ollama</h4>
+        <p>Ouvrez le site, ou le fichier <code>index.html</code>. Dans la configuration (bouton puce en haut à droite), choisissez <b>Mac avec processeur Intel</b> à l'étape 1 si le site ne l'a pas reconnu, puis <b>Ollama</b> à l'étape 2. À l'étape 3, l'adresse devient <code>http://localhost:11434</code> : cliquez sur <b>Tester</b>. Choisissez le niveau <b>Léger</b>.</p>
+        <p>Il n'y a rien d'autre à régler dans Ollama : le site lui indique lui-même, à chaque demande, la mémoire de travail du modèle, la température et la longueur des réponses.</p></div>
+
+      <div class="etape-tuto"><h4><span>Si besoin</span> Si ça ne marche pas</h4>
+        <div class="tableau-d"><table>
+          <thead><tr><th>Ce que vous voyez</th><th>Cause probable</th><th>Que faire</th></tr></thead>
+          <tbody>
+            <tr><td>« Ollama ne répond pas »</td><td>Ollama est fermé</td><td>Rouvrir l'application : l'icône lama doit être dans la barre des menus</td></tr>
+            <tr><td>« Ollama bloque le site »</td><td>OLLAMA_ORIGINS absent, ou Mac redémarré</td><td>Refaire la commande de l'étape 3, puis quitter et rouvrir Ollama</td></tr>
+            <tr><td>« Aucun modèle dans Ollama »</td><td>Modèle pas téléchargé</td><td>Refaire la commande de l'étape 4</td></tr>
+            <tr><td>Une image prend plus de cinq minutes</td><td>Le processeur est lent</td><td>Prendre <code>qwen3-vl:2b-instruct</code>, garder le niveau Léger, fermer les autres logiciels</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:16px !important"><a class="btn" href="fichiers/09-avec-ollama.md" download>Télécharger ce tutoriel (Markdown)</a></p></div>
+    </div></article>
     </div>
   </div>
 </section>
@@ -1892,7 +1953,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
 
     <article class="doc-partie" id="d-tuto"><div>
       <h3><span class="n">3.</span> Tutoriel</h3>
-      <p>Le tutoriel complet (prise en main du site, puis installation et réglages de LM Studio, entièrement en local) est dans l'onglet <button class="lien-mini" type="button" data-aller="tuto">Tuto</button>. Il est aussi téléchargeable en Markdown : <a href="fichiers/08-tout-en-local.md" download>08-tout-en-local.md</a>.</p>
+      <p>Le tutoriel complet (prise en main du site, puis installation et réglages de LM Studio, entièrement en local) est dans l'onglet <button class="lien-mini" type="button" data-aller="tuto">Tuto</button>. Il est aussi téléchargeable en Markdown : <a href="fichiers/08-tout-en-local.md" download>08-tout-en-local.md</a>. Pour un Mac à processeur Intel, la deuxième option passe par Ollama : <a href="fichiers/09-avec-ollama.md" download>09-avec-ollama.md</a>.</p>
     </div></article>
 
     <article class="doc-partie" id="d-fichiers"><div>
@@ -1909,6 +1970,7 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
         <li><a href="fichiers/06-assistant-contradicteur.md" download><b>06</b> · Le Contradicteur</a><span>prompt système</span></li>
         <li><a href="fichiers/07-assistant-critique.md" download><b>07</b> · Le Critique</a><span>prompt système</span></li>
         <li><a href="fichiers/08-tout-en-local.md" download><b>08</b> · Tout faire en local : le tutoriel complet</a><span>Markdown</span></li>
+        <li><a href="fichiers/09-avec-ollama.md" download><b>09</b> · Avec Ollama, pour les Mac Intel</a><span>Markdown</span></li>
         <li><a href="https://github.com/svergnaudpuccio-eng/partenaire-creatif" target="_blank" rel="noopener"><b>Code source</b> sur GitHub</a><span>dépôt public</span></li>
       </ul>
     </div></article>
@@ -1922,7 +1984,8 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
           <tr><td><b>Qwen3-VL-8B-Instruct</b> (Q4_K_M)</td><td>Décrire les images, tenir les quatre rôles</td><td>Modèle ouvert qui voit les images et tient dans 12 Go</td><td>Qwen (Alibaba Cloud) · Apache 2.0 · gratuit</td></tr>
           <tr><td><b>Claude</b></td><td>Écrire le code du site et les premiers jets de cette documentation</td><td>Fabriquer un outil sans savoir programmer (axe 1)</td><td>Anthropic · service en ligne payant · aucune image ni donnée personnelle envoyée</td></tr>
           <tr><td><b>GitHub Pages</b></td><td>Publier le site et les fichiers</td><td>Gratuit, sans compte pour consulter, code ouvert</td><td>GitHub (Microsoft) · gratuit</td></tr>
-          <tr class="ecarte"><td>Ollama, AnythingLLM</td><td>Premiers tests sur Mac</td><td>Écartés au profit de LM Studio sur PC</td><td>Libres · gratuits</td></tr>
+          <tr><td><b>Ollama</b> avec <b>qwen3-vl:4b-instruct</b></td><td>Deuxième option, pour les Mac à processeur Intel</td><td>LM Studio ne fonctionne pas sur ces Mac ; Ollama si, sur le processeur. Le site lui envoie lui-même la mémoire de travail</td><td>Ollama · licence MIT · gratuit</td></tr>
+          <tr class="ecarte"><td>AnythingLLM</td><td>Premiers tests sur Mac</td><td>Écarté au profit de LM Studio sur PC</td><td>Libre · gratuit</td></tr>
         </tbody>
       </table></div>
     </div></article>
@@ -2620,7 +2683,9 @@ function detecterMateriel(){
     m.gpu = (a ? a[1] : r).replace(/ANGLE Metal Renderer:\s*/i, "").replace(/\s+/g, " ").trim();
   } catch (e) {}
   const g = normCarte(m.gpu);
-  if (/apple m\d/.test(g)) m.apple = true;
+  const mac = /Mac/i.test(navigator.platform || "") || /Macintosh/.test(navigator.userAgent);
+  if (/apple m\d|apple gpu/.test(g)) m.apple = true;
+  else if (mac) { m.macIntel = true; m.integre = true; }   /* Mac à processeur Intel : pas de LM Studio, l'IA tourne sur le processeur avec Ollama */
   else { const k = CARTES.slice().sort((x, y) => y[0].length - x[0].length).find(([n]) => g.includes(normCarte(n))); if (k) { m.carte = k[0]; m.vram = k[1]; } }
   if (m.vram == null && !m.apple && /intel|uhd|iris|radeon graphics|vega \d|swiftshader|llvmpipe/.test(g)) m.integre = true;
   return m;
@@ -2629,6 +2694,7 @@ function materiel(){
   const M = etat.projet.reglages.materiel, d = etat.detecte || {};
   if (!M || M.carte === "auto") return d;
   if (M.carte === "mac") return {gpu:"Mac Apple Silicon", apple:true, ram:+M.ram || 16};
+  if (M.carte === "macintel") return {gpu:"Mac Intel", integre:true, macIntel:true, ram:+M.ram || 16};
   if (M.carte === "aucune") return {gpu:"Pas de carte graphique dédiée", integre:true};
   return {gpu:M.carte === "autre" ? "Autre carte" : M.carte, vram:+M.vram || null};
 }
@@ -2641,6 +2707,7 @@ const ctxMax = (u, mo) => (u - mo.poids) / mo.parK * 1000;
 const sousPas = x => PAS_CONTEXTE.filter(p => p <= x).pop() || null;
 function recommandation(){
   const m = materiel(), u = memoireUtile(m);
+  if (m.macIntel) return {modele:(m.ram || 16) >= 16 ? MODELES[5] : MODELES[6], ctx:8192, niveau:"leger", cpu:true, macIntel:true};
   if (u == null) return m.integre ? {modele:MODELES[6], ctx:8192, niveau:"leger", cpu:true} : null;
   let mo = MODELES.find(x => ctxMax(u, x) >= 16384) || MODELES.find(x => ctxMax(u, x) >= 8192);
   if (!mo) return {modele:MODELES[6], ctx:8192, niveau:"leger", cpu:true};
@@ -2653,7 +2720,7 @@ function contexteEffectif(){
   if (r.contexte !== "auto" && +r.contexte) return +r.contexte;
   return contexteEffectifAuto();
 }
-function contexteEffectifAuto(){ return etat.lm?.ctxCharge || contexteConseille().conseil || 8192; }
+function contexteEffectifAuto(){ return (etat.lm?.serveur !== "Ollama" && etat.lm?.ctxCharge) || contexteConseille().conseil || 8192; }
 const niveau = () => NIVEAUX[etat.projet.reglages.niveau] || NIVEAUX.equilibre;
 function limites(){
   const ctx = contexteEffectif(), n = niveau();
@@ -2730,7 +2797,7 @@ function avertissements(){
     actions:[L.n !== NIVEAUX.leger ? ["Passer au niveau Léger", () => { r.niveau = "leger"; r.niveauChoisi = true; majTout(); }] : null,
       ["Augmenter la mémoire", () => ouvrirConfig("#cfg4")]].filter(Boolean)});
   if (L.serre) liste.push({titre:"Mémoire trop juste", texte:`Avec ${nf(L.ctx)} tokens, il ne reste presque rien pour les images. Choisissez au moins 8 192 tokens, ou le niveau Léger.`});
-  if (lm?.ctxCharge && r.contexte !== "auto" && +r.contexte > lm.ctxCharge) liste.push({titre:`${lm.serveur} n'a chargé que ${nf(lm.ctxCharge)} tokens`,
+  if (lm?.ctxCharge && lm.serveur !== "Ollama" && r.contexte !== "auto" && +r.contexte > lm.ctxCharge) liste.push({titre:`${lm.serveur} n'a chargé que ${nf(lm.ctxCharge)} tokens`,
     texte:`Vous avez choisi ${nf(+r.contexte)} : les messages trop longs seront coupés. Mettez Context Length à ${nf(+r.contexte)} dans ${lm.serveur} et rechargez le modèle, ou revenez sur « Automatique ».`,
     actions:[["Revenir sur Automatique", () => { r.contexte = "auto"; r.contexteChoisi = false; majTout(); }]]});
   if (lm?.max && contexteEffectif() > lm.max) liste.push({titre:"Au-delà de ce que le modèle accepte", texte:`Ce modèle accepte au plus ${nf(lm.max)} tokens.`});
@@ -2760,40 +2827,56 @@ function dessinerMachine(){
     sel.append(el("optgroup", {label:"NVIDIA"}, CARTES.filter(c => /RTX|GTX/.test(c[0])).map(([n, v]) => el("option", {value:n, text:`${n} · ${v} Go`}))));
     sel.append(el("optgroup", {label:"AMD"}, CARTES.filter(c => /^RX/.test(c[0])).map(([n, v]) => el("option", {value:n, text:`${n} · ${v} Go`}))));
     sel.append(el("optgroup", {label:"Intel"}, CARTES.filter(c => /^Arc/.test(c[0])).map(([n, v]) => el("option", {value:n, text:`${n} · ${v} Go`}))));
-    sel.append(el("optgroup", {label:"Autres"}, el("option", {value:"mac", text:"Mac avec puce Apple (M1, M2, M3, M4…)"}), el("option", {value:"aucune", text:"Pas de carte graphique dédiée"}), el("option", {value:"autre", text:"Autre carte (j'indique sa mémoire)"})));
+    sel.append(el("optgroup", {label:"Autres"}, el("option", {value:"mac", text:"Mac avec puce Apple (M1, M2, M3, M4…)"}), el("option", {value:"macintel", text:"Mac avec processeur Intel"}), el("option", {value:"aucune", text:"Pas de carte graphique dédiée"}), el("option", {value:"autre", text:"Autre carte (j'indique sa mémoire)"})));
   }
-  $("#m_auto").textContent = "Détection automatique" + (d.carte ? ` · ${d.carte}` : d.apple ? " · Mac" : d.integre ? " · pas de carte dédiée" : " · non reconnue");
+  $("#m_auto").textContent = "Détection automatique" + (d.carte ? ` · ${d.carte}` : d.apple ? " · Mac" : d.macIntel ? " · Mac Intel" : d.integre ? " · pas de carte dédiée" : " · non reconnue");
   sel.value = M.carte || "auto";
-  const estMac = m.apple, vramModif = M.carte === "autre" || (M.carte && !["auto","mac","aucune"].includes(M.carte));
+  const estMac = m.apple || m.macIntel, vramModif = M.carte === "autre" || (M.carte && !["auto","mac","aucune"].includes(M.carte));
   $("#m_ramBloc").hidden = !estMac; $("#m_vramBloc").hidden = estMac || m.integre;
   $("#m_vram").value = m.vram ?? ""; $("#m_vram").disabled = !vramModif;
   $("#m_ram").value = m.ram ?? "";
   $("#m_detecte").textContent = d.gpu ? `Le navigateur voit : ${d.gpu}.` + (M.carte && M.carte !== "auto" ? " Vous avez choisi une autre carte." : "") : "Le navigateur n'a pas pu lire votre carte graphique : choisissez-la dans la liste.";
-  /* 2. Installation conseillée */
+  /* 2. Logiciel et installation conseillée */
+  const lg = logiciel(), NL = NOM_LOGICIEL[lg];
+  $("#cfg2Titre").textContent = `Installer ${NL} et le modèle conseillé`;
+  $("#cfg3Titre").textContent = `Connecter le site à ${NL}`;
+  $("#logiciels").replaceChildren(...Object.entries(NOM_LOGICIEL).map(([k, n]) => el("button", {type:"button", "aria-pressed":String(lg === k),
+    text:n + (k === "lmstudio" && !m.macIntel ? " · conseillé" : k === "ollama" && m.macIntel ? " · conseillé" : ""), onclick:() => choisirLogiciel(k)})));
+  $("#logicielNote").textContent = m.macIntel ? "Votre Mac a un processeur Intel : LM Studio ne fonctionne que sur les Mac à puce Apple. Ollama, gratuit, fonctionne sur votre Mac (macOS 14 Sonoma ou plus récent)."
+    : lg === "ollama" ? "Ollama marche aussi sur Windows et Linux. Le site règle lui-même sa mémoire de travail à chaque demande." : "LM Studio est le plus simple à régler. Ollama est la deuxième option, la seule sur un Mac à processeur Intel.";
   if (R) {
-    $("#reco").replaceChildren(el("b", {text:`${R.modele.nom} · ${R.modele.quant}`}),
+    const tag = tagOllama(R);
+    $("#reco").replaceChildren(el("b", {text: lg === "ollama" ? `${tag} · ${TAILLE_OLLAMA[tag]}` : `${R.modele.nom} · ${R.modele.quant}`}),
       el("span", {text:`Contexte conseillé : ${nf(R.ctx)} tokens${R.maxi && R.maxi > R.ctx ? ` (jusqu'à ${nf(R.maxi)} si tout reste fluide)` : ""} · niveau ${NIVEAUX[R.niveau].nom}`}),
       ...(R.cpu ? [el("span", {text:"Sans carte graphique, l'IA tourne sur le processeur : comptez une à plusieurs minutes par image."})] : []));
   } else $("#reco").replaceChildren(el("b", {text:"Indiquez votre carte graphique à l'étape 1"}), el("span", {text:"Le modèle et la mémoire conseillés s'afficheront ici."}));
-  const nomRecherche = R ? R.modele.nom.replace(/ /g, "-").replace("Qwen3-VL-", "Qwen3-VL-") : "Qwen3-VL-8B-Instruct";
-  const cleInstall = nomRecherche + "|" + (R ? R.modele.quant + R.ctx : "");
+  const nomRecherche = R ? R.modele.nom.replace(/ /g, "-") : "Qwen3-VL-8B-Instruct";
+  const cleInstall = lg + "|" + nomRecherche + "|" + (R ? R.modele.quant + R.ctx : "") + "|" + (m.macIntel ? "mi" : "");
   if ($("#installation").dataset.cle !== cleInstall) {
     $("#installation").dataset.cle = cleInstall;
     const cap = (src, legende) => el("figure", {class:"capture", "data-src":"captures/" + src}, el("figcaption", {text:legende}));
-    $("#installation").replaceChildren(...[
-      [el("b", {text:"Installer LM Studio."}), " Téléchargez-le sur ", el("a", {href:"https://lmstudio.ai", target:"_blank", rel:"noopener", text:"lmstudio.ai"}), " (gratuit, Windows, Mac ou Linux), installez-le et ouvrez-le. Vous pouvez passer l'écran d'accueil.", cap("pas-01-lmstudio.png", "LM Studio installé.")],
-      [el("b", {text:"Télécharger le modèle."}), " Dans l'onglet de recherche (la loupe), tapez ", el("code", {text:nomRecherche}), R ? [" et téléchargez la version ", el("b", {text:R.modele.quant}), "."] : ".", " Comptez quelques minutes : le fichier pèse plusieurs gigaoctets.", cap("pas-02-modele.png", "Le modèle dans la recherche de LM Studio.")],
-      [el("b", {text:"Charger le modèle."}), " En haut de LM Studio, choisissez le modèle. Avant de valider, réglez ", el("b", {text:"Context Length"}), ` sur ${R ? nf(R.ctx) : "16 384"} et `, el("b", {text:"GPU Offload"}), " au maximum. Si les réponses deviennent très lentes, baissez le Context Length.", cap("pas-03-chargement.png", "Les réglages de chargement.")],
-      [el("b", {text:"Démarrer le serveur."}), " Onglet ", el("b", {text:"Developer"}), " (icône verte à gauche) : passez le serveur sur ", el("b", {text:"Running"}), ", puis dans ses réglages cochez ", el("b", {text:"Enable CORS"}), ". Sans CORS, le site ne peut pas parler à LM Studio.", cap("pas-04-serveur-cors.png", "Serveur démarré, CORS coché.")],
-      [el("b", {text:"Connecter le site."}), " Revenez ici et cliquez sur « Tester » à l'étape 3. Si le site en ligne n'arrive pas à joindre LM Studio, enregistrez cette page (Ctrl + S) et ouvrez le fichier depuis votre ordinateur."]
-    ].map(x => el("li", {}, x)));
+    const cmd = t => el("span", {class:"cmd"}, el("code", {text:t}), el("button", {class:"lien-mini", type:"button", text:"Copier", onclick:e => { navigator.clipboard?.writeText(t).then(() => toast("Commande copiée")).catch(() => {}); }}));
+    const tag = tagOllama(R);
+    const etapes = lg === "ollama" ? [
+      [el("b", {text:"Installer Ollama."}), " Téléchargez-le sur ", el("a", {href:"https://ollama.com/download", target:"_blank", rel:"noopener", text:"ollama.com/download"}), " (gratuit, Mac, Windows ou Linux), installez-le et ouvrez-le. Sur Mac, une icône de lama apparaît dans la barre des menus.", cap("ollama-01-installer.mp4", "Installer Ollama.")],
+      [el("b", {text:"Autoriser le site."}), " Ollama refuse par défaut les demandes d'une page web. Sur Mac, ouvrez le Terminal et tapez :", cmd('launchctl setenv OLLAMA_ORIGINS "*"'), "Sur Windows : Paramètres, « Modifier les variables d'environnement pour votre compte », Nouvelle variable ", el("b", {text:"OLLAMA_ORIGINS"}), " avec la valeur ", el("b", {text:"*"}), ". Puis quittez Ollama (icône lama, Quit Ollama) et rouvrez-le. Sur Mac, la commande est à refaire après chaque redémarrage.", cap("ollama-02-autoriser.mp4", "Autoriser le site dans Ollama.")],
+      [el("b", {text:"Télécharger le modèle."}), " Dans le Terminal (PowerShell sur Windows), tapez :", cmd("ollama pull " + tag), `Le fichier pèse ${TAILLE_OLLAMA[tag]} environ. Prenez bien la version « instruct » : les noms courts (qwen3-vl:4b) sont des versions qui réfléchissent longuement avant de répondre.`, cap("ollama-03-modele.mp4", "Télécharger le modèle.")],
+      [el("b", {text:"Connecter le site."}), " À l'étape 3, l'adresse est ", el("code", {text:"http://localhost:11434"}), ". Cliquez sur « Tester ». Le site règle lui-même la mémoire de travail du modèle : rien d'autre à régler dans Ollama."]
+    ] : [
+      [el("b", {text:"Installer LM Studio."}), " Téléchargez-le sur ", el("a", {href:"https://lmstudio.ai", target:"_blank", rel:"noopener", text:"lmstudio.ai"}), " (gratuit, Windows, Linux, et Mac à puce Apple), installez-le et ouvrez-le. Vous pouvez passer l'écran d'accueil.", cap("pas-01-lmstudio.mp4", "Installer LM Studio.")],
+      [el("b", {text:"Télécharger le modèle."}), " Dans l'onglet de recherche (la loupe), tapez ", el("code", {text:nomRecherche}), R ? [" et téléchargez la version ", el("b", {text:R.modele.quant}), "."] : ".", " Comptez quelques minutes : le fichier pèse plusieurs gigaoctets.", cap("pas-02-modele.mp4", "Télécharger le modèle.")],
+      [el("b", {text:"Charger le modèle."}), " En haut de LM Studio, choisissez le modèle. Avant de valider, réglez ", el("b", {text:"Context Length"}), ` sur ${R ? nf(R.ctx) : "16 384"} et `, el("b", {text:"GPU Offload"}), " au maximum. Si les réponses deviennent très lentes, baissez le Context Length.", cap("pas-03-chargement.mp4", "Charger le modèle.")],
+      [el("b", {text:"Démarrer le serveur."}), " Onglet ", el("b", {text:"Developer"}), " (icône verte à gauche) : passez le serveur sur ", el("b", {text:"Running"}), ", puis dans ses réglages cochez ", el("b", {text:"Enable CORS"}), ". Sans CORS, le site ne peut pas parler à LM Studio.", cap("pas-04-serveur-cors.mp4", "Démarrer le serveur.")],
+      [el("b", {text:"Connecter le site."}), " Revenez ici et cliquez sur « Tester » à l'étape 3."]
+    ];
+    $("#installation").replaceChildren(...etapes.map(x => el("li", {}, x)));
     preparerCaptures();
   }
   /* 3. Connexion */
   const lignes = [["Modèle", (r.modele || "aucun") + (etat.lm?.quant ? ` · ${etat.lm.quant}` : "")],
     ["Logiciel", etat.lm?.serveur || "—"],
     ["Lit les images", etat.lm?.vision === true ? "oui" : etat.lm?.vision === false ? "non : modèle texte seul" : "non communiqué"],
-    ["Contexte chargé", etat.lm?.ctxCharge ? nf(etat.lm.ctxCharge) + " tokens" + (etat.lm.max ? ` (maximum du modèle : ${nf(etat.lm.max)})` : "") : "non communiqué par " + (etat.lm?.serveur || "le serveur")],
+    ["Contexte chargé", etat.lm?.serveur === "Ollama" ? nf(contexteEffectif()) + " tokens, réglé par le site à chaque demande" : etat.lm?.ctxCharge ? nf(etat.lm.ctxCharge) + " tokens" + (etat.lm.max ? ` (maximum du modèle : ${nf(etat.lm.max)})` : "") : "non communiqué par " + (etat.lm?.serveur || "le serveur")],
     ["Vitesse", r.vitesse ? `${Math.round(r.vitesse)} tokens par seconde` : "mesurée à la première analyse"]];
   $("#machineInfos").hidden = !etat.connecte;
   $("#machineInfos").replaceChildren(...lignes.map(([a, b]) => el("li", {}, el("span", {text:a}), el("span", {text:b}))));
@@ -2827,7 +2910,7 @@ function dessinerMachine(){
 }
 /* ===== État et stockage ===== */
 const projetVide = () => ({version:4, fiches:[], adnChamps:adnDefaut(), perso:persoDefaut(), duels:[], journal:"", fils:{}, style:STYLE_DEFAUT(),
-  reglages:{url:"http://localhost:1234", modele:"", contexte:"auto", niveau:"equilibre", niveauChoisi:false}});
+  reglages:{url:"http://localhost:1234", modele:"", contexte:"auto", niveau:"equilibre", niveauChoisi:false, logiciel:""}});
 const etat = {detecte:{gpu:""}, lm:null, projet:projetVide(), cat:"aime", role:"cartographe", etape:0, imageEssai:null, ficheOuverte:null, connecte:false, file:[], analyseEnCours:false, duel:null};
 const BASE = {
   db:null,
@@ -3013,6 +3096,14 @@ function animerTitre(h){
 
 /* ===== LM Studio ===== */
 const url = () => etat.projet.reglages.url.replace(/\/+$/, "");
+/* Deux logiciels possibles : LM Studio (conseillé) ou Ollama (seule option sur Mac Intel, aussi sur Windows et Linux) */
+const ADRESSES = {lmstudio:"http://localhost:1234", ollama:"http://localhost:11434"};
+const NOM_LOGICIEL = {lmstudio:"LM Studio", ollama:"Ollama"};
+function logiciel(){ const r = etat.projet.reglages; return r.logiciel || (materiel().macIntel ? "ollama" : "lmstudio"); }
+const estOllama = () => etat.lm?.serveur === "Ollama" || (!etat.lm && logiciel() === "ollama");
+/* Nom du modèle conseillé dans Ollama : toujours la version « instruct » (les étiquettes courtes comme qwen3-vl:4b sont des versions qui « réfléchissent » longuement) */
+function tagOllama(R){ const t = R?.modele?.taille || "4B"; return { "8B":"qwen3-vl:8b-instruct", "4B":"qwen3-vl:4b-instruct", "2B":"qwen3-vl:2b-instruct" }[t] || "qwen3-vl:4b-instruct"; }
+const TAILLE_OLLAMA = {"qwen3-vl:8b-instruct":"6,2 Go", "qwen3-vl:4b-instruct":"3,3 Go", "qwen3-vl:2b-instruct":"1,9 Go"};
 const DUREE_MAX_ANALYSE = 240000, DUREE_MAX_REPONSE = 300000;
 function arret(e){ const x = new Error(e === "delai" ? "trop long : arrêté au bout de 2 minutes" : "arrêté"); x.arret = e === "delai" ? "delai" : "stop"; return x; }
 /* Site en ligne (https) → LM Studio sur l'ordinateur : Chrome et Edge demandent l'autorisation « réseau local ».
@@ -3042,7 +3133,43 @@ async function api(chemin, corps, signal){
   if (!r.ok) { const e = new Error(`Erreur ${r.status} : ${t.slice(0, 200)}`); e.statut = r.status; throw e; }
   return JSON.parse(t);
 }
+function versOllama(corps){
+  const messages = corps.messages.map(m => {
+    if (!Array.isArray(m.content)) return {role:m.role, content:m.content};
+    const texte = m.content.filter(x => x.type === "text").map(x => x.text).join("\n");
+    const images = m.content.filter(x => x.type === "image_url").map(x => String(x.image_url?.url || "").replace(/^data:[^,]*,/, ""));
+    return images.length ? {role:m.role, content:texte, images} : {role:m.role, content:texte};
+  });
+  const o = {model:corps.model, messages, stream:true, keep_alive:"30m", options:{num_ctx:contexteEffectif()}};
+  if (corps.temperature != null) o.options.temperature = corps.temperature;
+  if (corps.top_p != null) o.options.top_p = corps.top_p;
+  if (corps.max_tokens) o.options.num_predict = corps.max_tokens;
+  const sc = corps.response_format?.json_schema?.schema;
+  if (sc) o.format = sc; else if (corps.response_format?.type === "json_object") o.format = "json";
+  return o;
+}
+async function fluxOllama(corps, signal, sur){
+  let r;
+  try { r = await versLocal(url() + "/api/chat", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(versOllama(corps)), signal}); }
+  catch (e) { if (signal?.aborted) throw arret(signal.reason); throw new Error("Ollama ne répond pas à cette adresse. Vérifiez qu'Ollama est ouvert (icône dans la barre des menus) et que la variable OLLAMA_ORIGINS est réglée."); }
+  if (!r.ok) { const t = await r.text(); const e = new Error(`Erreur ${r.status} : ${t.slice(0, 200)}`); e.statut = r.status; throw e; }
+  const lecteur = r.body.getReader(), dec = new TextDecoder(); let tampon = "", texte = "", n = 0;
+  const lire = l => { const x = l.trim(); if (!x) return; let j; try { j = JSON.parse(x); } catch (e) { return; }
+    if (j.error) { const e = new Error("Erreur Ollama : " + j.error); e.statut = 500; throw e; }
+    const c = j.message?.content; if (c) { texte += c; n++; sur?.(texte, n); } };
+  try {
+    for (;;) {
+      const {value, done} = await lecteur.read(); if (done) break;
+      tampon += dec.decode(value, {stream:true});
+      const lignes = tampon.split("\n"); tampon = lignes.pop();
+      lignes.forEach(lire);
+    }
+    lire(tampon);
+  } catch (e) { if (signal?.aborted) throw arret(signal.reason); throw e; }
+  return texte;
+}
 async function flux(corps, signal, sur){
+  if (estOllama()) return fluxOllama(corps, signal, sur);
   let r;
   try { r = await versLocal(url() + "/v1/chat/completions", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({...corps, stream:true}), signal}); }
   catch (e) { if (signal?.aborted) throw arret(signal.reason); throw new Error("Rien ne répond à cette adresse. Vérifiez que LM Studio (ou Ollama) est ouvert, que le serveur est démarré et que CORS est autorisé, ou cliquez sur « Chercher automatiquement »."); }
@@ -3071,7 +3198,7 @@ function noterVitesse(n, ms){
   r.vitesse = r.vitesse ? r.vitesse * .6 + v * .4 : v;
 }
 function choisirModeleVision(ids){
-  for (const m of ["qwen3-vl-8b","qwen3-vl","-vl","vision","gemma"]) { const i = ids.find(x => x.toLowerCase().includes(m)); if (i) return i; }
+  for (const m of ["qwen3-vl-8b","qwen3-vl:8b-instruct","qwen3-vl:4b-instruct","qwen3-vl:2b-instruct","qwen3-vl","-vl","vision","gemma"]) { const i = ids.find(x => x.toLowerCase().includes(m)); if (i) return i; }
   return ids[0] || "";
 }
 async function tester(auto){
@@ -3097,6 +3224,7 @@ async function tester(auto){
     etat.projet.reglages.modele = g; etat.connecte = ids.length > 0;
     if (!ids.length) { etat.lm = {serveur:"LM Studio", charges:[]}; throw Object.assign(new Error("aucun"), {code:"aucunModele"}); }
     await lireServeur();
+    if (etat.lm?.serveur === "Ollama") etat.projet.reglages.logiciel = "ollama"; else if (etat.lm?.serveur === "LM Studio") etat.projet.reglages.logiciel = "lmstudio";
     const charges = etat.lm?.charges || [];
     if (charges.length && !charges.includes(g) && !etat.projet.reglages.modeleChoisi) {
       const v = charges.find(x => /vl|vision/i.test(x)) || charges[0];
@@ -3104,7 +3232,7 @@ async function tester(auto){
     } else if (etat.lm?.id && ids.includes(etat.lm.id) && etat.lm.vision !== false && etat.lm.id !== g && !etat.projet.reglages.modeleChoisi) { g = etat.lm.id; etat.projet.reglages.modele = g; await lireServeur(); }
     $("#modele").value = g;
     const lm = etat.lm;
-    $("#connexionMessage").textContent = `${lm.serveur} détecté · modèle ${g}` + (lm.quant ? ` (${lm.quant})` : "") + (lm.ctxCharge ? ` · ${nf(lm.ctxCharge)} tokens chargés` : "") + (lm.vision === true ? " · lit les images" : "") + ".";
+    $("#connexionMessage").textContent = `${lm.serveur} détecté · modèle ${g}` + (lm.quant ? ` (${lm.quant})` : "") + (lm.serveur === "Ollama" ? ` · mémoire réglée par le site : ${nf(contexteEffectif())} tokens` : lm.ctxCharge ? ` · ${nf(lm.ctxCharge)} tokens chargés` : "") + (lm.vision === true ? " · lit les images" : "") + ".";
     etat.dejaConnecte = true; try { localStorage.setItem("pc-config-ok", "1"); } catch (e) {}
     if (!silencieux) { sauver(); dessinerMachine(); dessinerFamilles(); }
     if (etat.connecte) { etat.projet.fiches.filter(f => f.statut === "attente" && f.image && !etat.file.some(q => q.id === f.id)).forEach(f => etat.file.push({id:f.id})); lancerFile(); }
@@ -3113,7 +3241,8 @@ async function tester(auto){
     else {
       if (e.code !== "aucunModele") etat.connecte = false;
       if (e.code === "aucunModele") etat.connecte = false;
-      etat.diag = e.code && PROBLEMES[e.code] ? {...PROBLEMES[e.code]} : {...(expliquerErreur(e.message) || PROBLEMES.eteint), brut:e.message};
+      const P = logiciel() === "ollama" && PROBLEMES_OLLAMA[e.code] ? PROBLEMES_OLLAMA : PROBLEMES;
+      etat.diag = e.code && P[e.code] ? {...P[e.code]} : {...(expliquerErreur(e.message) || (logiciel() === "ollama" ? PROBLEMES_OLLAMA.eteint : PROBLEMES.eteint)), brut:e.message};
       $("#connexionMessage").textContent = etat.diag.titre + ".";
     }
   }
@@ -3235,6 +3364,23 @@ async function analyserAvec(image, signal, sur){
 
 
 /* ===== Surveillance de LM Studio, problèmes et solutions ===== */
+const PROBLEMES_OLLAMA = {
+  eteint:{grav:"erreur", titre:"Ollama ne répond pas", texte:"Le site n'arrive pas à joindre Ollama à cette adresse.", etapes:[
+    "Ouvrez l'application Ollama : sur Mac, une petite icône de lama apparaît dans la barre des menus.",
+    "Vérifiez que l'adresse ici est http://localhost:11434.",
+    "Cliquez sur « Vérifier à nouveau »."]},
+  cors:{grav:"erreur", titre:"Ollama bloque le site", texte:"Ollama est allumé, mais il refuse les demandes venant de cette page : il faut l'autoriser une fois.", etapes:[
+    "Sur Mac : ouvrez le Terminal et tapez  launchctl setenv OLLAMA_ORIGINS \"*\"  puis Entrée.",
+    "Sur Windows : Paramètres, « Modifier les variables d'environnement pour votre compte », Nouvelle : nom OLLAMA_ORIGINS, valeur *.",
+    "Quittez Ollama (icône lama, Quit Ollama), puis rouvrez-le.",
+    "Sur Mac, la commande est à refaire après chaque redémarrage de l'ordinateur."]},
+  adresse:{grav:"erreur", titre:"Cette adresse n'est pas celle d'Ollama", texte:"Quelque chose répond, mais ce n'est pas Ollama.", etapes:[
+    "L'adresse d'Ollama est http://localhost:11434, sans /v1 à la fin."]},
+  aucunModele:{grav:"erreur", titre:"Aucun modèle dans Ollama", texte:"Ollama tourne, mais aucun modèle n'est téléchargé.", etapes:[
+    "Ouvrez le Terminal (sur Windows : PowerShell).",
+    "Tapez  ollama pull qwen3-vl:4b-instruct  puis Entrée (ou qwen3-vl:2b-instruct avec 8 Go de mémoire).",
+    "Attendez la fin du téléchargement, puis cliquez sur « Vérifier à nouveau »."]},
+};
 const PROBLEMES = {
   eteint:{grav:"erreur", titre:"LM Studio ne répond pas", texte:"Le site n'arrive pas à joindre LM Studio à cette adresse.", etapes:[
     "Ouvrez LM Studio sur cet ordinateur.",
@@ -4523,6 +4669,12 @@ $("#url").addEventListener("input", () => { clearTimeout(minuterieUrl); minuteri
 $("#url").addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(minuterieUrl); tester(); } });
 $("#config").addEventListener("click", e => { if (e.target.closest("summary")) etat.configTouchee = true; });
 $("#aideFermer").addEventListener("click", () => $("#aide").close());
+function choisirLogiciel(k){
+  const r = etat.projet.reglages, avant = r.url;
+  r.logiciel = k;
+  if (!avant || Object.values(ADRESSES).includes(avant.replace(/\/+$/, ""))) { r.url = ADRESSES[k]; $("#url").value = r.url; }
+  etat.lm = null; sauver(); dessinerMachine(); tester();
+}
 $("#m_carte").addEventListener("change", e => {
   const r = etat.projet.reglages, v = e.target.value, k = CARTES.find(c => c[0] === v);
   r.materiel = {carte:v, vram:k ? k[1] : (r.materiel?.vram || ""), ram:r.materiel?.ram || (etat.detecte?.ram >= 8 ? 16 : 16)};

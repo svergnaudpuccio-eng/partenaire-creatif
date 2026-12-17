@@ -14,6 +14,8 @@ La page ne contient aucune IA et n'envoie rien sur Internet. Elle parle seulemen
 3. Sur le site en ligne, Chrome et Edge demandent d'autoriser l'accès au réseau local au premier test : répondez Autoriser. Safari refuse cette connexion : utilisez un autre navigateur ou le fichier `index.html`.
 4. Ajoutez vos images, vérifiez les fiches, parlez de vous, faites des duels, puis lancez une séance.
 
+Sur un Mac à processeur Intel, où LM Studio ne fonctionne pas, le site marche avec Ollama : choisissez-le dans la configuration et suivez `fichiers/09-avec-ollama.md`.
+
 Vos données restent dans votre navigateur. Exportez votre projet après chaque séance (engrenage en haut à droite).
 
 ## Le profil est compté, pas deviné
@@ -22,7 +24,7 @@ Une seule mesure : le score d'une valeur = part de vos images J'aime qui l'ont, 
 
 ## Dossiers
 
-- `fichiers/` : tout pour suivre la méthode sans le site, avec LM Studio seul (consigne d'analyse d'image, modèle de fiche, modèle « Moi et mes goûts », les prompts des quatre assistants, le tutoriel complet).
+- `fichiers/` : tout pour suivre la méthode sans le site, avec LM Studio seul (consigne d'analyse d'image, modèle de fiche, modèle « Moi et mes goûts », les prompts des quatre assistants, le tutoriel complet, et la version Ollama pour les Mac Intel).
 - `captures/` : les vidéos du tutoriel. Les noms attendus sont dans `captures/LISEZMOI.txt`.
 
 La documentation complète (situation et intention, tutoriel, fichiers, services, carnet de recherche, analyse critique) est dans les onglets Tuto et Documentation du site.
@@ -33,7 +35,7 @@ Projet réalisé par Charlotte, Stan et Elisa, dans le cadre du workshop « Desi
 
 Référence : Anthony Masure, *Design sous artifice : la création au risque du machine learning*, HEAD – Genève, 2023.
 
-Contenus générés : le code du site et les premiers jets de la documentation ont été générés avec Claude (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions et les réponses sont générées par Qwen3-VL-8B-Instruct (Q4_K_M) dans LM Studio. Aucune image n'est générée.
+Contenus générés : le code du site et les premiers jets de la documentation ont été générés avec Claude (Anthropic), puis relus et corrigés par l'équipe. Dans l'outil, les descriptions et les réponses sont générées par Qwen3-VL-8B-Instruct (Q4_K_M) dans LM Studio, ou par Qwen3-VL-4B-Instruct dans Ollama sur Mac Intel. Aucune image n'est générée.
 
 ## Licences
 
