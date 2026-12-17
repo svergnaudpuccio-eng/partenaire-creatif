@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="lienPolice" rel="stylesheet">
-<script>try { if (localStorage.getItem("pc-intro-vue")) document.documentElement.classList.add("intro-vue"); } catch (e) {}</script>
 <style>
 :root{
   --bg:#ffffff; --ink:#151515;
@@ -1391,8 +1390,6 @@ details[open] > summary::after{transform:rotate(180deg)}
   :is(#tuto,#demarche) .doc-sommaire .p-role{display:none}
 }
 
-/* L'animation d'ouverture ne se joue qu'à la première visite */
-.intro-vue .intro{display:none}
 
 /* ===== Bouton « puce » : la configuration de l'outil ===== */
 #btnConfig{display:grid;place-items:center}
@@ -2231,7 +2228,6 @@ body.mise-active .barre .onglets{opacity:1;transform:none;pointer-events:auto}
       <details style="margin-top:20px"><summary>Fichiers texte et remise à zéro</summary>
         <div class="rangee" id="telechargements" style="margin:12px 0"></div>
         <button class="btn discret" id="btnEffacer">Tout effacer de ce navigateur</button>
-        <button class="btn discret" id="btnRevoirIntro" type="button">Revoir l'animation d'ouverture</button>
       </details>
     </div>
   </div>
@@ -3334,7 +3330,6 @@ function fermerMiseEnRoute(){
 $("#mrEntrer").addEventListener("click", fermerMiseEnRoute);
 $("#mrFermer").addEventListener("click", fermerMiseEnRoute);
 $("#btnConfig").addEventListener("click", () => $("#miseEnRoute").hidden ? ouvrirConfig() : fermerMiseEnRoute());
-$("#btnRevoirIntro").addEventListener("click", () => { try { localStorage.removeItem("pc-intro-vue"); } catch (e) {} location.reload(); });
 $("#miseEnRoute").addEventListener("keydown", e => { if (e.key === "Escape") fermerMiseEnRoute(); });
 function majStatut(){
   $("#pastille").className = "pastille " + (etat.connecte ? "ok" : "err");
@@ -4824,8 +4819,8 @@ if ("IntersectionObserver" in window) {
 /* ===== Animation d'ouverture ===== */
 function jouerIntro(){
   const intro = $("#intro"); if (!intro) return;
-  let vue = false; try { vue = !!localStorage.getItem("pc-intro-vue"); localStorage.setItem("pc-intro-vue", "1"); } catch (e) {}
-  if (vue || matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); apresIntro(); return; }
+  try { localStorage.removeItem("pc-intro-vue"); } catch (e) {}   /* l'animation d'ouverture se joue à chaque ouverture du site */
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { intro.classList.add("fini"); apresIntro(); return; }
   const nom = etat.projet.style.nom || "Partenaire Créatif";
   const PHRASES = ["Des pages blanches à longueur de journée\u00A0?", "La peur de perdre votre patte artistique\u00A0?", (nom === "Partenaire Créatif" ? "Voici votre partenaire créatif." : `Voici votre ${nom}.`), "Il ne crée pas à votre place. Il vous aide à y voir plus clair."];
   const scenes = PHRASES.map((t, s) => {
