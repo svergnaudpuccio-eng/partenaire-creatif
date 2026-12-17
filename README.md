@@ -10,7 +10,7 @@ La page ne contient aucune IA et n'envoie rien sur Internet. Elle parle seulemen
 ## Utilisation
 
 1. Ouvrez le site en ligne, ou le fichier `index.html` téléchargé, dans Chrome, Edge ou Firefox.
-2. À la première visite, la configuration s'affiche juste après l'animation d'ouverture. Ensuite, le site s'ouvre directement sur l'accueil : votre matériel, le modèle conseillé, la connexion à LM Studio (serveur démarré, Enable CORS coché) et le niveau de détail.
+2. À la première visite, la configuration s'affiche juste après l'animation d'ouverture. Ensuite, elle se rouvre avec le bouton puce en haut à droite : votre matériel, le modèle conseillé, la connexion à LM Studio (serveur démarré, Enable CORS coché) et le niveau de détail.
 3. Sur le site en ligne, Chrome et Edge demandent d'autoriser l'accès au réseau local au premier test : répondez Autoriser. Safari refuse cette connexion : utilisez un autre navigateur ou le fichier `index.html`.
 4. Ajoutez vos images, vérifiez les fiches, parlez de vous, faites des duels, puis lancez une séance.
 

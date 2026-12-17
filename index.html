@@ -1393,6 +1393,22 @@ details[open] > summary::after{transform:rotate(180deg)}
 
 /* L'animation d'ouverture ne se joue qu'à la première visite */
 .intro-vue .intro{display:none}
+
+/* ===== Bouton « puce » : la configuration de l'outil ===== */
+#btnConfig{display:grid;place-items:center}
+#btnConfig svg{position:static;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--fluide)}
+#btnConfig:hover svg{transform:scale(1.1)}
+#btnConfig.actif{background:var(--ink);color:var(--bg)}
+#btnConfig{overflow:visible}
+.puce-etat{position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;border:2px solid var(--bg);background:var(--muted);transition:background-color .3s}
+.puce-etat.ok{background:var(--ok)}.puce-etat.err{background:var(--err)}.puce-etat.alerte{background:#d4a017}
+#accueil #config{display:none}
+.mise-en-route{z-index:60}
+body.mise-active .barre{z-index:61}
+.mise-en-route .mr-cadre{padding-top:clamp(96px,14vh,140px)}
+.mr-fermer{position:fixed;top:84px;right:max(20px,calc((100vw - 880px) / 2 - 64px));z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background-color .2s,color .2s}
+.mr-fermer:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:640px){.mr-fermer{top:120px;right:16px}.droite .etat{display:none}}
 </style>
 </head>
 <body>
@@ -1406,15 +1422,16 @@ details[open] > summary::after{transform:rotate(180deg)}
   <div class="intro-rideau" id="introRideau" aria-hidden="true"></div>
 </div>
 <div class="mise-en-route" id="miseEnRoute" hidden role="dialog" aria-labelledby="mrTitre">
+  <button class="mr-fermer" id="mrFermer" type="button" aria-label="Fermer la configuration" title="Fermer (Échap)"><span aria-hidden="true">×</span></button>
   <div class="mr-cadre">
-    <p class="mr-sur">Avant de commencer</p>
+    <p class="mr-sur" id="mrSur">Avant de commencer</p>
     <h2 class="mr-titre" id="mrTitre">Configurer l'outil</h2>
     <p class="mr-chapo">Quatre réglages, une seule fois. Le site parle ensuite à l'IA installée sur <b>votre</b> ordinateur : rien ne part en ligne.</p>
     <div class="mr-place" id="mrPlace"></div>
   </div>
   <div class="mr-bas"><div class="mr-bas-in">
     <p class="mr-etat" id="mrEtat"></p>
-    <button class="btn plein grand" id="mrEntrer" type="button">Accéder au site <span aria-hidden="true">→</span></button>
+    <button class="btn plein grand" id="mrEntrer" type="button"><span id="mrEntrerTxt">Accéder au site</span> <span aria-hidden="true">→</span></button>
   </div></div>
 </div>
 <header class="barre">
@@ -1429,6 +1446,7 @@ details[open] > summary::after{transform:rotate(180deg)}
   </nav>
   <div class="droite">
     <button class="etat" id="btnEtat" title="Configuration de l'IA"><span class="pastille" id="pastille"></span><span id="statutTexte">IA non connectée</span></button>
+    <button class="theme" id="btnConfig" type="button" aria-label="Configuration de l'outil" title="Configuration de l'outil"><svg class="puce" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg><span class="puce-etat" id="puceEtat" aria-hidden="true"></span></button>
     <button class="theme" id="btnReglages" aria-label="Réglages et sauvegarde" title="Réglages et sauvegarde"><svg class="engrenage" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="theme" id="btnTheme" aria-label="Passer en mode sombre" title="Mode clair / sombre">
       <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
@@ -1648,7 +1666,7 @@ details[open] > summary::after{transform:rotate(180deg)}
     <div class="doc-corps">
     <article class="doc-partie" id="t-prise"><div>
       <h3><span class="n">1.</span> Prise en main du site</h3>
-      <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>À la première visite, la configuration s'ouvre <b>juste après l'animation d'ouverture</b>. Une fois l'outil relié à LM Studio, le site s'ouvre directement sur l'accueil, et la configuration reste dans <b>Accueil → Configuration de l'outil</b>. Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.mp4"><figcaption>Juste après l'ouverture : Tester, choisir le niveau, puis « Accéder au site ».</figcaption></figure></div>
+      <div class="etape-tuto"><h4><span>Étape 1</span> Configurer l'outil</h4><p>À la première visite, la configuration s'ouvre <b>juste après l'animation d'ouverture</b>. Ensuite, elle se rouvre avec le <b>bouton puce</b> en haut à droite (son point indique si l'IA est connectée). Vérifiez la carte graphique détectée, gardez l'adresse <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> : le site affiche le modèle, s'il lit les images et sa mémoire. Choisissez ensuite le niveau de détail (<b>Équilibré</b> pour une carte de 12 Go). LM Studio doit être prêt avant : voir la partie 2.</p><figure class="capture" data-src="captures/tuto-01-configuration.mp4"><figcaption>Juste après l'ouverture : Tester, choisir le niveau, puis « Accéder au site ».</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 2</span> Déposer vos images</h4><p><b>Mon univers → Images.</b> Choisissez une famille, puis glissez vos images ou cliquez sur « choisir des fichiers ». Il en faut au moins <b>8</b> « J'aime », <b>4</b> « Je n'aime pas », <b>4</b> « Hors champ » et <b>3</b> « Mes créations », 20 au maximum par famille. L'IA les décrit une à une, toute seule.</p><figure class="capture" data-src="captures/tuto-02-images.mp4"><figcaption>Choisir une famille, puis déposer ses images.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 3</span> Vérifier chaque fiche</h4><p>Cliquez sur une image : la fiche s'ouvre. Écrivez <b>pourquoi</b> vous l'avez choisie, avec vos mots. Vérifiez ce que l'IA a vu et corrigez ce qui est faux ; si elle s'est trompée sur le fond, cliquez sur « L'IA s'est trompée ? ». Votre correction passe avant sa description. Pour tout reprendre d'un coup, <b>Mon univers → Fiches</b> : chaque caractéristique se corrige dans un tableau, et vous choisissez quelles fiches <b>comptent</b> (ou comptent <b>double</b>) dans le profil.</p><figure class="capture" data-src="captures/tuto-03-fiche.mp4"><figcaption>Ouvrir une fiche, écrire le pourquoi, signaler une erreur de l'IA.</figcaption></figure></div>
       <div class="etape-tuto"><h4><span>Étape 4</span> Parler de vous</h4><p><b>Mon univers → Moi.</b> Qui vous êtes, votre <b>projet en cours</b> (titre, brief, format, public, contraintes) et vos goûts. Cliquez les mots proposés sous les champs, puis complétez avec les vôtres. Le menu « Projet » permet d'en avoir plusieurs, avec les mêmes images et les mêmes goûts.</p><figure class="capture" data-src="captures/tuto-04-moi.mp4"><figcaption>Écrire, puis cliquer les mots proposés.</figcaption></figure></div>
@@ -1755,7 +1773,7 @@ details[open] > summary::after{transform:rotate(180deg)}
       <h4 class="sous-titre">2.7 Ouvrir et régler le site</h4>
       <ol class="pas">
         <li>Double-cliquez sur <code>partenaire-creatif/index.html</code>. L'adresse commence par <code>file:///</code>. Ajoutez-la aux favoris.</li>
-        <li>Accueil → Configuration de l'outil :
+        <li>Bouton puce en haut à droite, Configuration de l'outil :
           <ul>
             <li><b>Votre matériel</b> : vérifiez la carte détectée, corrigez si besoin ;</li>
             <li><b>Connecter</b> : laissez <code>http://localhost:1234</code> et cliquez sur <b>Tester</b> ; le site affiche le modèle, s'il lit les images et le contexte chargé ;</li>
@@ -2124,7 +2142,7 @@ details[open] > summary::after{transform:rotate(180deg)}
 
 <!-- RÉGLAGES -->
 <section id="reglages" hidden>
-  <div class="tete"><h2>Réglages</h2><p>Sauvegarde et synchronisation de votre travail. La configuration de l'IA se fait sur <button class="lien" data-aller="accueil">l'accueil</button>.</p></div>
+  <div class="tete"><h2>Réglages</h2><p>Sauvegarde et synchronisation de votre travail. La configuration de l'IA est derrière le <button class="lien" type="button" onclick="ouvrirConfig()">bouton puce</button>, en haut à droite.</p></div>
   <div class="reglages">
 
         <div class="panneau">
@@ -2733,7 +2751,7 @@ function avertissements(){
   if (trop.length) liste.push({titre:`Trop d'images pour ${nf(L.ctx)} tokens`,
     texte:`${trop.map(x => `« ${nomCat(x.c)} » : ${x.n} pour ${L.max} lues`).join(" · ")}. L'IA ne lira que les ${L.max} premières de chaque famille (celles avec un « pourquoi » d'abord).`,
     actions:[L.n !== NIVEAUX.leger ? ["Passer au niveau Léger", () => { r.niveau = "leger"; r.niveauChoisi = true; majTout(); }] : null,
-      ["Augmenter la mémoire", () => { aller("accueil"); $("#config").open = true; setTimeout(() => $("#cfg4").scrollIntoView({behavior:"smooth", block:"center"}), 60); }]].filter(Boolean)});
+      ["Augmenter la mémoire", () => ouvrirConfig("#cfg4")]].filter(Boolean)});
   if (L.serre) liste.push({titre:"Mémoire trop juste", texte:`Avec ${nf(L.ctx)} tokens, il ne reste presque rien pour les images. Choisissez au moins 8 192 tokens, ou le niveau Léger.`});
   if (lm?.ctxCharge && r.contexte !== "auto" && +r.contexte > lm.ctxCharge) liste.push({titre:`${lm.serveur} n'a chargé que ${nf(lm.ctxCharge)} tokens`,
     texte:`Vous avez choisi ${nf(+r.contexte)} : les messages trop longs seront coupés. Mettez Context Length à ${nf(+r.contexte)} dans ${lm.serveur} et rechargez le modèle, ou revenez sur « Automatique ».`,
@@ -3125,8 +3143,6 @@ async function tester(auto){
   if (!silencieux) $("#btnTester").classList.remove("attente");
   majStatut(); afficherProblemes();
   if (!silencieux) { dessinerAccueil(); dessinerMachine(); }
-  if (auto === true && etat.connecte && !etat.configTouchee && $("#miseEnRoute").hidden) $("#config").open = false;
-  if (auto === true && !etat.connecte) $("#config").open = true;
 }
 
 /* ===== Mise en route : la configuration s'ouvre juste après l'intro, puis on accède au site ===== */
@@ -3140,37 +3156,44 @@ function apresIntro(){
 function majMiseEnRoute(){
   const e = $("#mrEtat"); if (!e || $("#miseEnRoute").hidden) return;
   e.className = "mr-etat" + (etat.connecte ? " ok" : "");
-  e.textContent = etat.connecte ? "IA connectée : tout est prêt." : "IA pas encore connectée. Vous pourrez finir depuis l'accueil.";
+  e.textContent = etat.connecte ? "IA connectée : tout est prêt." : "IA pas encore connectée. Vous pourrez y revenir avec le bouton en haut à droite.";
 }
-function ouvrirMiseEnRoute(){
+/* La configuration vit dans cette fenêtre : au premier démarrage, puis par le bouton « puce » en haut à droite */
+let mrMode = "demarrage";
+function ouvrirMiseEnRoute(mode = "demarrage", cible){
   const m = $("#miseEnRoute"), c = $("#config");
   if (!m || !c) { animerTitre($("#titreAccueil")); revelerPage($("#accueil")); return; }
-  configRetour = {parent:c.parentNode, suivant:c.nextSibling};
-  $("#mrPlace").append(c); c.open = true;
-  m.hidden = false; m.scrollTop = 0; document.body.classList.add("mise-active", "mr-fige");
-  /* l'élan de la molette de l'intro ne doit pas faire défiler la configuration */
-  setTimeout(() => { m.scrollTop = 0; document.body.classList.remove("mr-fige"); }, 1100);
+  mrMode = mode;
+  if (c.parentNode !== $("#mrPlace")) $("#mrPlace").append(c);
+  c.open = true;
+  $("#mrSur").textContent = mode === "bouton" ? "Configuration" : "Avant de commencer";
+  $("#mrEntrerTxt").textContent = mode === "bouton" ? "Revenir au site" : "Accéder au site";
+  m.classList.remove("joue", "part");
+  m.hidden = false; m.scrollTop = 0; document.body.classList.add("mise-active");
+  if (mode === "demarrage") { document.body.classList.add("mr-fige"); setTimeout(() => { m.scrollTop = 0; document.body.classList.remove("mr-fige"); }, 1100); }
   c.querySelectorAll(".cfg").forEach((x, k) => x.style.setProperty("--k", k));
   animerTitre($("#mrTitre"));
   void m.offsetWidth; m.classList.add("joue");
-  majMiseEnRoute();
+  majMiseEnRoute(); $("#btnConfig").classList.add("actif");
+  if (cible) setTimeout(() => { const x = $(cible); if (x) m.scrollTo({top:x.offsetTop - 80, behavior:"smooth"}); }, 900);
 }
+const ouvrirConfig = cible => ouvrirMiseEnRoute("bouton", cible);
 function fermerMiseEnRoute(){
-  const m = $("#miseEnRoute"), c = $("#config"); if (!m || m.hidden) return;
-  const fin = () => {
-    m.hidden = true; m.classList.remove("joue", "part"); document.body.classList.remove("mise-active");
-    if (configRetour) configRetour.parent.insertBefore(c, configRetour.suivant);
-    c.open = !etat.connecte;
-    document.body.classList.remove("mr-sortie"); c.classList.add("de-retour"); setTimeout(() => c.classList.remove("de-retour"), 1000);
-  };
-  /* l'accueil s'anime pendant que le rideau se lève (comme après l'intro), pas après : sinon le titre clignote */
-  window.scrollTo({top:0}); document.body.classList.add("mr-sortie");
-  document.body.classList.add("ouverture"); setTimeout(() => document.body.classList.remove("ouverture"), 1600);
-  animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
+  const m = $("#miseEnRoute"); if (!m || m.hidden) return;
+  const fin = () => { m.hidden = true; m.classList.remove("joue", "part"); document.body.classList.remove("mise-active"); };
+  $("#btnConfig").classList.remove("actif");
+  if (mrMode === "demarrage") {
+    /* l'accueil s'anime pendant que le rideau se lève, comme après l'intro */
+    window.scrollTo({top:0});
+    document.body.classList.add("ouverture"); setTimeout(() => document.body.classList.remove("ouverture"), 1600);
+    animerTitre($("#titreAccueil")); revelerPage($("#accueil"));
+  }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fin();
   m.classList.add("part"); setTimeout(fin, 760);
 }
 $("#mrEntrer").addEventListener("click", fermerMiseEnRoute);
+$("#mrFermer").addEventListener("click", fermerMiseEnRoute);
+$("#btnConfig").addEventListener("click", () => $("#miseEnRoute").hidden ? ouvrirConfig() : fermerMiseEnRoute());
 $("#btnRevoirIntro").addEventListener("click", () => { try { localStorage.removeItem("pc-intro-vue"); } catch (e) {} location.reload(); });
 $("#miseEnRoute").addEventListener("keydown", e => { if (e.key === "Escape") fermerMiseEnRoute(); });
 function majStatut(){
@@ -3330,6 +3353,8 @@ function afficherProblemes(){
   } else b.hidden = true;
   /* Pastille */
   $("#pastille").className = "pastille " + (grave ? "err" : alerte ? "alerte" : etat.connecte ? "ok" : "err");
+  $("#puceEtat").className = "puce-etat " + (grave ? "err" : alerte ? "alerte" : etat.connecte ? "ok" : "err");
+  $("#btnConfig").title = "Configuration de l'outil : " + (grave ? "problème avec l'IA" : alerte ? "à vérifier" : etat.connecte ? "IA connectée" : "IA non connectée");
   $("#statutTexte").textContent = grave ? "Problème avec l'IA" : alerte ? "IA connectée · à vérifier" : etat.connecte ? "IA connectée" : "IA non connectée";
 }
 /* Surveillance : le site relit LM Studio régulièrement et se met à jour tout seul */
@@ -4210,7 +4235,7 @@ function actionsMessage(m){
 async function envoyer(t){
   if (etat.envoiCtrl) { etat.envoiCtrl.abort("stop"); return; }
   t = (t ?? $("#message").value).trim(); if (!t && !etat.imageEssai) return;
-  if (!etat.connecte) { alert("Configurez d'abord l'outil : page d'accueil, étape 3."); return; }
+  if (!etat.connecte) { ouvrirConfig("#cfg3"); toast("Configurez d'abord l'outil : reliez le site à LM Studio."); return; }
   const role = etat.role, fil = etat.projet.fils[role], image = etat.imageEssai;
   fil.push({role:"user", texte:t, image}); $("#message").value = ""; ajusterHauteur($("#message")); etat.imageEssai = null; $("#imageJointe").textContent = ""; $("#btnImage").classList.remove("actif");
   const hist = fil.filter(m => m.role !== "erreur").map(m => m.role === "user" ? {role:"user", content:m.image ? [{type:"text", text:m.texte || "Voici l'image."}, {type:"image_url", image_url:{url:m.image}}] : m.texte} : {role:"assistant", content:m.texte});
@@ -4292,12 +4317,12 @@ function dessinerAccueil(){
     ["Vos choix", "Des **duels** pour montrer ce qui compte.", p.duels.length >= 10 ? `${p.duels.length} duels` : `${p.duels.length}/10 duels`, p.duels.length >= 10, "duels"],
     ["Votre séance", "Quatre assistants, une étape sans IA. **Vous décidez.**", etat.connecte ? "Prête" : "Configurez d'abord l'outil", false, "seance"],
     ["Garder une trace", "Le **bilan imprimable** et l'**export**.", "", false, "reglages"]];
-  $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s2, ok, id], k) => el("li", {}, el("button", {class:"ligne" + (ok ? " fait" : ""), onclick:() => id === "config" ? ($("#config").open = true, $("#config").scrollIntoView({behavior:"smooth", block:"start"})) : aller(id)},
+  $("#etapesAccueil").replaceChildren(...etapes.map(([h, d, s2, ok, id], k) => el("li", {}, el("button", {class:"ligne" + (ok ? " fait" : ""), onclick:() => id === "config" ? ouvrirConfig() : aller(id)},
     el("span", {class:"num", "aria-hidden":"true", text:String(k + 1).padStart(2, "0")}), el("div", {}, el("h3", {text:h}), el("p", {text:d})),
     el("span", {class:"etat-l"}, ok ? el("span", {class:"coche", "aria-hidden":"true"}) : null, s2), el("span", {class:"fleche", "aria-hidden":"true"})))));
   /* Bouton principal : la prochaine chose utile */
   const cta = $("#ctaPrincipal");
-  const suite = !etat.connecte ? ["Configurer l'outil", () => { $("#config").open = true; etat.configTouchee = true; $("#config").scrollIntoView({behavior:"smooth", block:"start"}); }]
+  const suite = !etat.connecte ? ["Configurer l'outil", () => ouvrirConfig()]
     : !assez ? ["Ajouter mes images", () => aller("images")]
     : r < t ? ["Parler de moi", () => aller("moi")]
     : ["Lancer une séance", () => aller("seance")];
@@ -4520,7 +4545,7 @@ $("#url").addEventListener("input", () => { clearTimeout(minuterieUrl); minuteri
 $("#url").addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(minuterieUrl); tester(); } });
 $("#config").addEventListener("click", e => { if (e.target.closest("summary")) etat.configTouchee = true; });
 $("#aideFermer").addEventListener("click", () => $("#aide").close());
-$("#btnEtat").addEventListener("click", () => { aller("accueil"); $("#config").open = true; setTimeout(() => $("#config").scrollIntoView({behavior:"smooth", block:"start"}), 60); });
+$("#btnEtat").addEventListener("click", () => ouvrirConfig("#cfg3"));
 $("#m_carte").addEventListener("change", e => {
   const r = etat.projet.reglages, v = e.target.value, k = CARTES.find(c => c[0] === v);
   r.materiel = {carte:v, vram:k ? k[1] : (r.materiel?.vram || ""), ram:r.materiel?.ram || (etat.detecte?.ram >= 8 ? 16 : 16)};

@@ -78,7 +78,7 @@ Pour vérifier, ouvrez le Gestionnaire des tâches, onglet Performances, GPU, pe
 ## 7. Ouvrir et régler le site
 
 1. Double-cliquez sur `partenaire-creatif/index.html` (adresse en `file:///`), ajoutez-la aux favoris.
-2. À la première visite, la configuration s'ouvre juste après l'animation d'ouverture (ensuite, elle reste sur l'accueil) : vérifiez la carte détectée, cliquez sur Tester, choisissez le niveau. Équilibré pour 12 Go, Léger pour une petite carte, Approfondi seulement avec 32 768 de contexte.
+2. À la première visite, la configuration s'ouvre juste après l'animation d'ouverture (ensuite, elle se rouvre avec le bouton puce en haut à droite) : vérifiez la carte détectée, cliquez sur Tester, choisissez le niveau. Équilibré pour 12 Go, Léger pour une petite carte, Approfondi seulement avec 32 768 de contexte.
 3. Le site en ligne marche aussi : https://svergnaudpuccio-eng.github.io/partenaire-creatif/. Au premier test, Chrome et Edge demandent d'autoriser l'accès au réseau local : répondez Autoriser. Firefox ne demande rien. Safari refuse : utilisez un autre navigateur ou le fichier.
 
 ## 8. Les réglages utilisés par l'outil
