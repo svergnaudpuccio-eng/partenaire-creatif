@@ -31,7 +31,7 @@ La documentation complète (situation et intention, tutoriel, fichiers, services
 
 ## Crédits
 
-Projet réalisé par Charlotte, Stan et Elisa, dans le cadre du workshop « Designers du nouveau monde industriel » (L3 Design, Université Bordeaux Montaigne, décembre 2026), avec Anthony Ferretti.
+Projet réalisé par Elisa (l'idée et la référence), Charlotte (le site, du point de vue de l'utilisateur) et Stan (la technique), dans le cadre du workshop « Designers du nouveau monde industriel » (L3 Design, Université Bordeaux Montaigne, décembre 2026), avec Anthony Ferretti.
 
 Référence : Anthony Masure, *Design sous artifice : la création au risque du machine learning*, HEAD – Genève, 2023.
 
